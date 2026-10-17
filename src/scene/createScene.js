@@ -28,6 +28,7 @@ import {sofa} from '../navigation/sofa.js';
 import {prepareFacadeFinish,fillFacadeLight} from './facadeFinish.js';
 import {softenLibraryLighting} from './libraryLighting.js';
 import {stabilizeAtelierCeiling} from './ceilingLighting.js';
+import {ceilingEmitter} from './ceilingFixtures.js';
 import { space, facadeColumns, OUTDOOR, LIBRARY, exteriorZ, stairPoint, flightPoint, inPolygon, routeBetween, canStand, RADIUS, eastBoundary } from '../navigation/layout.js';
 
 const base = import.meta.env.BASE_URL;
@@ -164,8 +165,8 @@ export async function createScene(canvas,content,callbacks,signal){
         const finish=mat.name==='Warm_Oak'?'oak':mat.name==='Ivory_Mineral_Plaster'?'plaster':mat.name==='Warm_Pale_Limestone'?'stone':null;
         mat.onBeforeCompile=shader=>{filterFoliageLight(shader);if(finish)applyAgedFinish(shader,finish,finishNoise);if(mat.name==='Warm_Pale_Limestone')shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb = pow(diffuseColor.rgb,vec3(1.08));');shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse += material.diffuseContribution * texture2D(lightMap,vLightMapUv).rgb * lightMapIntensity * (1.0 - RECIPROCAL_PI);');if(finish==='plaster')shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, material.diffuseContribution * vec3(0.50,0.38,0.24));');};
         if(mat.userData.facadeBand){const shade=mat.onBeforeCompile;mat.onBeforeCompile=shader=>{shade(shader);fillFacadeLight(shader);};}
-        const beforeLibrary=mat.onBeforeCompile;mat.onBeforeCompile=shader=>{beforeLibrary(shader);if(mat.name==='White_Satin_Ceiling')stabilizeAtelierCeiling(shader,space);if(!mat.userData.facadeBand)softenLibraryLighting(shader,space.upperFloor*space.worldScale[1],mat.name==='White_Satin_Ceiling');};
-        mat.customProgramCacheKey=()=>`library-ceiling-match-v3-atelier-indirect-aged-${finish||'plain'}-v5${mat.userData.facadeBand?'-facade-fill-v1':''}${mat.name==='White_Satin_Ceiling'?'-stable-atelier-ceiling-v2':''}`;
+        const beforeLibrary=mat.onBeforeCompile;mat.onBeforeCompile=shader=>{beforeLibrary(shader);if(mat.name==='White_Satin_Ceiling')stabilizeAtelierCeiling(shader,space);if(!mat.userData.facadeBand&&mat.name!=='Ceiling_Opal')softenLibraryLighting(shader,space.upperFloor*space.worldScale[1],mat.name==='White_Satin_Ceiling');};
+        mat.customProgramCacheKey=()=>`library-ceiling-match-v3-atelier-indirect-aged-${finish||'plain'}-v5${mat.userData.facadeBand?'-facade-fill-v1':''}${mat.name==='White_Satin_Ceiling'?'-stable-atelier-ceiling-v2':''}${mat.name==='Ceiling_Opal'?'-unmasked-opal-v1':''}`;
       });
     });scene.add(architecture.scene);
     // A solid mortar bed under the individually bevelled tiles. The pool cutout
@@ -200,9 +201,11 @@ export async function createScene(canvas,content,callbacks,signal){
     for(const [x,y,z,rotation] of decor.lamps){const gain=x<-2.3&&y<space.upperFloor&&z<.16?lighting.studioFixtureGain:1;const light=new THREE.PointLight(0xffb45f,.95*gain,1.85,2);light.position.set(x+Math.sin(rotation)*.09,y-.22,z+Math.cos(rotation)*.09);fixtures.push(light);}
     for(const [x,y,z] of decor.stairLamps){const light=new THREE.PointLight(0xffbd75,1.15,2.4,2);light.position.set(x-.12,y-.20,z);fixtures.push(light);}
     for(const [x,y,z] of decor.stepLights){const light=new THREE.PointLight(0xffcc8a,.25,.62,2);light.position.set(x-.07,y,z);fixtures.push(light);}
-    const galleryGlow=new THREE.PointLight(0xffd59b,9*lighting.studioFixtureGain,5.5,2);galleryGlow.position.fromArray(decor.galleryLight);fixtures.push(galleryGlow);
-    const pendant=new THREE.PointLight(0xffd5a2,decor.ceilingLight.intensity,decor.ceilingLight.range,2);pendant.position.fromArray(decor.ceilingLight.position);pendant.position.y-=.10;fixtures.push(pendant);
-    for(const fitting of decor.ceilingSpots){const light=new THREE.PointLight(0xffe4bf,fitting.intensity,3.2,2);light.position.fromArray(fitting.position);light.position.y-=.018;fixtures.push(light);}
+    for(const fitting of decor.ceilingFixtures){
+      const emitter=ceilingEmitter(fitting),gain=fitting.name==='Studio'?lighting.studioFixtureGain:fitting.name==='Library'?.45:1;
+      const light=new THREE.RectAreaLight(0xffffff,fitting.intensity*gain,emitter.width,emitter.width);light.name=`${fitting.name}_Flush_Disk_Emitter`;light.color.setRGB(1,.88,.70);
+      light.position.fromArray(emitter.position);light.rotation.x=emitter.rotationX;scene.add(light);
+    }
     const ceilingGroups=new Map();
     for(const fixture of [...decor.interiorStrips,...decor.interiorFill]){
       const key=fixture.position[1]>4?'upper':fixture.position[0]<-2.3?'left':'right';

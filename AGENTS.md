@@ -1,5 +1,28 @@
 # Prototype Instructions
 
+## Matching flush round ceiling lights, 2026-10-17
+
+Use four identical shallow bronze/opal round fittings: one above the left
+studio, two at the right atelier's former light pools, and one in the upper
+library. The library fixture now mounts against the ceiling, without a stem.
+Replace the studio's former hanging cylinder and unmodeled amber fill with
+its flush round light. Every housing touches its true ceiling plane; rotate
+the rear atelier fitting and emitter together to follow the roof pitch.
+wall-decor.json roundCeiling/ceilingFixtures share the mount, exposed opal
+underside, hollow rounded bronze lip and light origin across native geometry,
+Cycles baking and runtime. Emit immediately below the opal face and downward,
+without floating point lights or the former solid rim hiding the diffuser.
+Keep each round housing clear of the linear channels and ceiling ribs; the
+library fitting is on a clear satin field at x=-.25, z=-.15. Exempt Ceiling_Opal from the upper
+furniture dimming mask so actual light faces stay visibly lit.
+Retain the existing four-point/two-area live pools, line lighting, softer
+studio, readable upper furniture, stable atelier ceiling, content and movement.
+Rebuild native architecture, indirect light and its sharp runtime derivative;
+keep garden/tree assets unchanged. Run tools/check_ceiling_fixtures.py on both
+native and runtime geometry to verify actual face/rim/ceiling ray hits.
+This supersedes the suspended upper pendant, hanging studio light, small right
+ceiling spots and separately placed central point-light glows.
+
 ## Original website projects and center-line tablet wake, 2026-10-15
 
 Restore project details from their exact originalHtml and the original project

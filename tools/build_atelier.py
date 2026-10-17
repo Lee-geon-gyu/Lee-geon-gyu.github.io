@@ -521,9 +521,6 @@ def recessed_ceiling(name,polygon,height,zone,thickness=.10):
     for strip in decor['interiorStrips']:
         if strip['name']!=zone:continue
         x,y,z=strip['position'];channels.append((x-strip['width']/2-.0175,x+strip['width']/2+.0175,z-.032,z+.032))
-    if zone=='Atelier':
-        for spot in decor['ceilingSpots']:
-            x,y,z=spot['position'];channels.append((x-.118,x+.118,z-.118,z+.118))
     xa,xb=min(p[0] for p in polygon),max(p[0] for p in polygon);za,zb=min(p[1] for p in polygon),max(p[1] for p in polygon)
     xs=sorted(set([xa,xb]+[v for cut in channels for v in cut[:2] if xa<v<xb]));zs=sorted(set([za,zb]+([-3.4] if za<-3.4<zb else [])+[v for cut in channels for v in cut[2:] if za<v<zb]))
     for a,b in zip(xs,xs[1:]):
@@ -542,9 +539,6 @@ def continuous_recessed_ceiling(name,polygon,height,zone,thickness=.10):
         if strip['name']!=zone:continue
         x,y,z=strip['position']
         channels.append((x-strip['width']/2-.0175,x+strip['width']/2+.0175,z-.032,z+.032))
-    if zone=='Atelier':
-        for spot in decor['ceilingSpots']:
-            x,y,z=spot['position'];channels.append((x-.118,x+.118,z-.118,z+.118))
     xa,xb=min(p[0] for p in polygon),max(p[0] for p in polygon)
     za,zb=min(p[1] for p in polygon),max(p[1] for p in polygon)
     xs=sorted(set([xa,xb]+[v for cut in channels for v in cut[:2] if xa<v<xb]))
@@ -886,10 +880,6 @@ for lamp in decor['lamps']:
     obj=cylinder('Antique_Wall_Sconce',(x,y,z),.071,.33,metal,vertices=24)
     cylinder('Sconce_Luminous_Upper',(x,y+.168,z),.049,.009,warm_light,vertices=24)
     cylinder('Sconce_Luminous_Lower',(x,y-.168,z),.049,.009,warm_light,vertices=24)
-    if lamp==decor['studioPendant']:
-        top=ground_finish(z)
-        cylinder('Studio_Pendant_Ceiling_Rose',(x,top-.020,z),.060,.040,metal)
-        rod('Studio_Pendant_Suspension_Cord',(x,top-.040,z),(x,y+.166,z),.006,charcoal)
 for x,y,z,angle in decor['stepLights']:
     box('Stair_Embedded_Light',(x,y,z),(.025,.085,.12),warm_light,.005,rot=angle)
 for x,y,z,rotation in decor['stairLamps']:
@@ -901,20 +891,23 @@ for strip in decor['interiorStrips']:
     box(strip['name']+'_Recessed_Linear_Housing',(x,y+.010,z),(strip['width']+.035,.024,.060),metal,.002)
     box(strip['name']+'_Warm_Linear_Diffuser',(x,y-.004,z),(strip['width'],.010,.035),ceiling_opal if strip['name']=='Library' else studio_ceiling_opal if strip['name']=='Studio' else ground_ceiling_opal,.001)
 
-# Every visible pool of ceiling light has a modeled fitting, flush to the roof.
-for fitting in decor['ceilingSpots']:
-    x,y,z=fitting['position']
-    cylinder('Atelier_Flush_White_Spot_Rim',(x,y-.010,z),.117,.014,ceiling_white,vertices=32)
-    cylinder('Atelier_Recessed_Spot_Back',(x,y+.015,z),.106,.015,metal,vertices=32)
-    cylinder('Atelier_Recessed_Spot_Opal',(x,y-.004,z),.079,.008,ground_ceiling_opal,vertices=32)
-
-# One antique ceiling pendant, centered above the upper reading room.
-px,py,pz=decor['ceilingLight']['position']
-cylinder('Pendant_Ceiling_Rose',(px,ceiling-.035,pz),.11,.055,metal,vertices=32)
-rod('Pendant_Bronze_Stem',(px,ceiling-.06,pz),(px,py+.15,pz),.010,metal)
-cylinder('Pendant_Bronze_Shade',(px,py+.12,pz),.27,.17,metal,vertices=48,radius_top=.11)
-cylinder('Pendant_Opal_Diffuser',(px,py+.022,pz),.245,.05,warm_light,vertices=48)
-cylinder('Pendant_Bronze_Rim',(px,py-.004,pz),.253,.022,metal,vertices=48)
+# Identical shallow round fittings, touching each actual ceiling plane.
+# Their real opal underside stays exposed inside an annular bronze lip.
+round_light=decor['roundCeiling']
+for fitting in decor['ceilingFixtures']:
+    x,y,z=fitting['position'];name=fitting['name'];before=set(bpy.data.objects)
+    opal=ceiling_opal if name=='Library' else studio_ceiling_opal if name=='Studio' else ground_ceiling_opal
+    cylinder(name+'_Flush_Mount',(x,y-round_light['mountOffset'],z),round_light['topRadius'],round_light['mountHeight'],metal,vertices=48)
+    cylinder(name+'_Round_Bronze_Housing',(x,y-round_light['bodyOffset'],z),round_light['radius'],round_light['bodyHeight'],metal,vertices=48,radius_top=round_light['topRadius'])
+    cylinder(name+'_Round_Opal_Face',(x,y-round_light['opalOffset'],z),round_light['opalRadius'],round_light['opalDepth'],opal,vertices=48)
+    bpy.ops.mesh.primitive_torus_add(major_segments=48,minor_segments=8,major_radius=round_light['ringRadius'],minor_radius=round_light['ringTube'],location=xyz((x,y-round_light['ringOffset'],z)))
+    ring=bpy.context.object;ring.name=name+'_Hollow_Bronze_Lip';ring.data.materials.append(metal)
+    for poly in ring.data.polygons:poly.use_smooth=True
+    if fitting['tilt']:
+        from mathutils import Matrix
+        anchor=Vector(xyz((x,y,z)));rotation=Matrix.Translation(anchor)@Matrix.Rotation(fitting['tilt'],4,'X')@Matrix.Translation(-anchor)
+        for obj in set(bpy.data.objects)-before:obj.matrix_world=rotation@obj.matrix_world
+print('FLUSH_CEILING_FIXTURES',len(decor['ceilingFixtures']),flush=True)
 
 # Angle only the outside gallery timber and furniture; the inner gallery stays
 # square to its original artwork wall and shared passage.

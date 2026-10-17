@@ -93,14 +93,12 @@ for i,(x,y,z,angle) in enumerate(decor['stairLamps']):
 for i,(x,y,z,angle) in enumerate(decor['stepLights']):
     data=bpy.data.lights.new('Step_Glow_'+str(i),'POINT');data.energy=14;data.color=(1,.72,.40);data.shadow_soft_size=.05
     light=bpy.data.objects.new(data.name,data);scene.collection.objects.link(light);light.location=(x-.07,-z,y)
-x,y,z=decor['galleryLight'];data=bpy.data.lights.new('Gallery_Amber_Fill','POINT');data.energy=150*LIGHT['studioFixtureGain'];data.color=(1,.78,.49);data.shadow_soft_size=.35
-light=bpy.data.objects.new(data.name,data);scene.collection.objects.link(light);light.location=(x,-z,y)
-ceiling=decor['ceilingLight'];x,y,z=ceiling['position']
-data=bpy.data.lights.new('Library_Central_Pendant','POINT');data.energy=110;data.color=(1,.80,.53);data.shadow_soft_size=.16
-light=bpy.data.objects.new(data.name,data);scene.collection.objects.link(light);light.location=(x,-z,y-.07)
-for i,fitting in enumerate(decor['ceilingSpots']):
-    x,y,z=fitting['position'];data=bpy.data.lights.new('Modeled_Ceiling_Spot_'+str(i),'POINT');data.energy=fitting['power'];data.color=(1,.80,.53);data.shadow_soft_size=.064
-    light=bpy.data.objects.new(data.name,data);scene.collection.objects.link(light);light.location=(x,-z,y-.018)
+for fitting in decor['ceilingFixtures']:
+    x,y,z=fitting['position'];tilt=fitting['tilt'];offset=decor['roundCeiling']['lightOffset']
+    data=bpy.data.lights.new(fitting['name']+'_Flush_Disk_Emitter','AREA');data.shape='DISK';data.size=decor['roundCeiling']['opalRadius']*2
+    data.energy=fitting['power']*(LIGHT['studioFixtureGain'] if fitting['name']=='Studio' else 1);data.color=(1,.88,.70)
+    light=bpy.data.objects.new(data.name,data);scene.collection.objects.link(light)
+    light.location=(x,-z+offset*math.sin(tilt),y-offset*math.cos(tilt));light.rotation_euler[0]=tilt
 for i,fixture in enumerate([*decor['interiorStrips'],*decor['interiorFill']]):
     x,y,z=fixture['position'];data=bpy.data.lights.new('Interior_Fixture_'+str(i),'AREA')
     data.energy=fixture['power']*(LIGHT['studioFixtureGain'] if x<-2.3 and y<SPACE['upperFloor'] else 1);data.color=fixture['color'];data.shape='RECTANGLE'

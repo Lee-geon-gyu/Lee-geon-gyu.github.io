@@ -49,12 +49,6 @@
       0
     ],
     [
-      -3.3,
-      2.4,
-      -0.39,
-      0
-    ],
-    [
       -5.32,
       2.45,
       1.1,
@@ -241,15 +235,6 @@
       -1.2838514186024592
     ]
   ],
-  "ceilingLight": {
-    "position": [
-      -0.7,
-      6.05,
-      -0.45
-    ],
-    "intensity": 12,
-    "range": 7
-  },
   "stepLights": [
     [
       4.759788846939124,
@@ -319,11 +304,6 @@
       2.170433422159435,
       -1.5707963267948966
     ]
-  ],
-  "galleryLight": [
-    -4.02,
-    3.25,
-    -0.55
   ],
   "interiorStrips": [
     {
@@ -553,30 +533,66 @@
       ]
     }
   ],
-  "studioPendant": [
-    -3.3,
-    2.4,
-    -0.39,
-    0
-  ],
-  "ceilingSpots": [
+  "roundCeiling": {
+    "radius": 0.27,
+    "topRadius": 0.255,
+    "mountHeight": 0.018,
+    "mountOffset": 0.006,
+    "bodyHeight": 0.082,
+    "bodyOffset": 0.047,
+    "opalRadius": 0.244,
+    "opalDepth": 0.018,
+    "opalOffset": 0.091,
+    "ringRadius": 0.254,
+    "ringTube": 0.011,
+    "ringOffset": 0.1,
+    "lightOffset": 0.106,
+    "emitterWidth": 0.432
+  },
+  "ceilingFixtures": [
     {
+      "name": "Studio",
       "position": [
-        -0.3,
-        3.514,
-        -2.5
+        -4.02,
+        3.5,
+        -0.55
       ],
-      "intensity": 1.377,
-      "power": 21.42
+      "tilt": 0,
+      "power": 75,
+      "intensity": 18
     },
     {
+      "name": "Atelier_Front",
+      "position": [
+        -0.3,
+        3.5,
+        -2.5
+      ],
+      "tilt": 0,
+      "power": 10.71,
+      "intensity": 5.8
+    },
+    {
+      "name": "Atelier_Rear",
       "position": [
         0.65,
-        3.7161,
+        3.7021,
         -5.55
       ],
-      "intensity": 1.377,
-      "power": 21.42
+      "tilt": 0.09372459727395507,
+      "power": 10.71,
+      "intensity": 5.8
+    },
+    {
+      "name": "Library",
+      "position": [
+        -0.25,
+        6.75,
+        -0.15
+      ],
+      "tilt": 0,
+      "power": 55,
+      "intensity": 25
     }
   ]
 }
