@@ -5,7 +5,12 @@
 Show only the three transparent progress rows with their real counts and
 completion marks. Remove the exploration heading, overall total, fold button
 and collapse state. On mobile, anchor the list at the top right below restart
-and BGM, using the same safe-area and short-screen scrolling behavior. Keep
+and BGM, using the same safe-area and short-screen scrolling behavior. Align
+each row's title and description flush right, with its leading mark and copy
+group packed against that edge. Share the icon and copy grid columns across
+all three rows, keeping every circular mark vertically aligned with the top
+row's mark while the text stays flush right. Keep only an 8px mobile / 18px desktop text
+inset from the screen, in addition to mobile safe-area insets. Keep
 the other mobile controls and desktop tracker position as approved. This
 supersedes the heading and folding requirements below.
 
