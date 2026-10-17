@@ -1,5 +1,16 @@
 # Prototype Instructions
 
+## Centered 80-percent portrait and bottom-aligned identity, 2026-10-18
+
+Size the profile portrait to 80% of its available identity area height and
+center it vertically, retaining its aspect ratio and the approved copy gap.
+Use semibold 600 for Name, Mail and Phone to distinguish these labels from
+their values. Bottom-align the identity text block beside the portrait;
+retain the readable compact phone arrangement. This supersedes the former
+full-height portrait and vertically centered identity text. Keep all profile
+copy, typography and other sections, and refresh the matching physical
+tablet screen capture at 1280x720 without changing its UV crop or motion.
+
 ## Airier profile and Urbanist English, 2026-10-18
 
 Use the locally hosted Urbanist for English throughout the profile tablet,
