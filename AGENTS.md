@@ -5,8 +5,9 @@
 Size the profile portrait to 80% of its available identity area height and
 center it vertically, retaining its aspect ratio and the approved copy gap.
 Use semibold 600 for Name, Mail and Phone to distinguish these labels from
-their values. Bottom-align the identity text block beside the portrait;
-retain the readable compact phone arrangement. This supersedes the former
+their values. Align the identity text block's bottom exactly with the portrait's
+bottom edge, rather than the card's floor. Retain the readable compact phone
+arrangement. This supersedes the former
 full-height portrait and vertically centered identity text. Keep all profile
 copy, typography and other sections, and refresh the matching physical
 tablet screen capture at 1280x720 without changing its UV crop or motion.

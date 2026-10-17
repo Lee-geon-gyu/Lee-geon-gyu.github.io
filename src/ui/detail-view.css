@@ -195,7 +195,7 @@
 .detail-dialog--tablet .mission-identity__body{display:flex;flex:1;min-height:0;align-items:stretch;gap:28px}
 .detail-dialog--tablet .mission-profile{flex:0 0 auto;width:auto;height:80%;max-width:45%;aspect-ratio:1110/1417;align-self:center}
 .detail-dialog--tablet .mission-profile img{width:100%;height:100%;object-fit:cover}
-.detail-dialog--tablet .mission-identity__data{display:flex;align-items:flex-end;min-width:0;flex:1}
+.detail-dialog--tablet .mission-identity__data{display:flex;align-items:flex-end;align-self:center;height:80%;min-width:0;flex:1}
 .detail-dialog--tablet :is(.mission-log ol,.mission-achievement__body ul){display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:12px}
 .detail-dialog--tablet :is(.mission-log li,.mission-achievement__body li){display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;column-gap:inherit}
 .detail-dialog--tablet .mission-log li+li,.detail-dialog--tablet .mission-achievement__body li+li{margin-top:0}
