@@ -381,8 +381,10 @@ water_inset=SPACE['poolWaterInset']
 box('Pool_Basin_Bottom',(pool_x,pool_bottom-.0325,pool_z),(pool_width,.065,pool_length),poolstone,.008)
 # A single flush graphite grate, with real narrow slots over a dark recess.
 box('Pool_Center_Drain_Recess',(pool_x,pool_bottom+.003,pool_z),(.32,.006,.32),charcoal,.004)
-for dx,dz,sx,sz in [(-.155,0,.025,.32),(.155,0,.025,.32),(0,-.155,.285,.025),(0,.155,.285,.025)]:
-    box('Pool_Center_Drain_Frame',(pool_x+dx,pool_bottom+.010,pool_z+dz),(sx,.014,sz),blacksteel,.002)
+closed_rim('Pool_Center_Drain_Frame',
+    [(pool_x+dx,pool_z+dz) for dx,dz in [(-.1675,-.1675),(.1675,-.1675),(.1675,.1675),(-.1675,.1675)]],
+    [(pool_x+dx,pool_z+dz) for dx,dz in [(-.1425,-.1425),(.1425,-.1425),(.1425,.1425),(-.1425,.1425)]],
+    pool_bottom+.003,pool_bottom+.017,blacksteel,.002)
 for i in range(9):box('Pool_Center_Drain_Grate',(pool_x-.12+i*.03,pool_bottom+.009,pool_z),(.013,.012,.278),blacksteel,.002)
 for x in [pool_left+.015,pool_right-.015]: box('Pool_Basin_Wall',(x,(pool_bottom+.04)/2,pool_z),(.06,.04-pool_bottom,pool_length),poolstone)
 for z in [pool_back+.015,pool_front-.015]: box('Pool_Basin_Wall',(pool_x,(pool_bottom+.04)/2,z),(pool_width,.04-pool_bottom,.06),poolstone)

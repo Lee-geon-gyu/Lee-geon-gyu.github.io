@@ -65,6 +65,7 @@
 .controls-close:hover{color:#111;background:#fff;border-color:#fff}.controls-keys kbd{font-family:var(--ui-copy);color:#fff;border-color:#ffffff70;background:#ffffff0a;box-shadow:none}.controls-tip p{font-family:var(--ui-copy)}
 .water-instructions{bottom:118px;background:#111111d9;color:#fff;border-color:#ffffff70;backdrop-filter:none;font-family:var(--ui-copy);padding:14px 18px 24px;gap:22px}
 .water-instructions strong{color:#fff}.water-instructions button{width:44px;height:44px}.water-instructions .control-caption{font-size:12px;top:calc(100% + 4px)}.water-instructions>span{padding-bottom:10px}
+.water-instructions .water-exit-line{white-space:nowrap}
 .detail-dialog{color:#111}.detail-sheet,.detail-dialog--card .detail-sheet{background:#fff;color:#111;border-color:#111}
 .detail-dialog--book .detail-sheet{background:linear-gradient(90deg,#fff 0%,#fff 47%,#ededed 49.7%,#c7c7c7 50%,#f1f1f1 50.5%,#fff 54%);border-color:#111;box-shadow:0 3px 0 #eee,0 7px 0 #ccc,0 30px 100px #0006}
 .detail-header,.detail-dialog--book .detail-header{background:#ffffffed;border-bottom-color:#00000018}.detail-header h2{font-family:var(--ui-font);letter-spacing:.04em}

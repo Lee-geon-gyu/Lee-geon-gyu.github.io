@@ -1,5 +1,15 @@
 # Prototype Instructions
 
+## Square drain finish and pool-instruction wrapping, 2026-10-17
+
+Build the pool center drain frame as one continuous closed square rim, retaining
+its .335 outer size, .285 opening, graphite finish and nine existing grate bars.
+Its four corners must be fully joined, without the old shortened-bar notches.
+Rebuild the native/runtime architecture and indirect map without changing other
+geometry, lighting budgets, entrance-triggered library lights or pool physics.
+In the swimming status, force a line break after 이동하면 and keep 올라올 수 있어요.
+together on the next line, preserving the circular exit button and existing UI.
+
 ## Entry-controlled, steady upper-library lights, 2026-10-17
 
 Use the real opening between the upper closure wall and right column as the
