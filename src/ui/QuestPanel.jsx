@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Check, Plus, Minus, MoreHorizontal } from 'lucide-react';
 
-const mobileLayoutQuery='(max-width: 760px)';
+const mobileLayoutQuery='(width < 768px)';
 function subscribeMobileLayout(onChange) {
   const query=window.matchMedia(mobileLayoutQuery);
   query.addEventListener('change',onChange);

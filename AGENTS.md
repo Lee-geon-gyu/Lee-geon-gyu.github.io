@@ -2,12 +2,13 @@
 
 ## Desktop exploration heading, mobile list only, 2026-10-17
 
-At viewport widths above 760 CSS pixels, restore the exploration heading,
+At viewport widths of at least 768 CSS pixels, restore the exploration heading,
 overall count and circular minus/plus fold button, with 16px heading insets
 and the faint bottom gradient. Anchor the heading when folding the list.
-At widths of 760px or less, retain the approved right-aligned list only, with
+At widths below 768px, retain the approved right-aligned list only, with
 centered icons and the 12px column gap. The JS media subscription and CSS must
-share this exact boundary. A desktop-collapsed list must become visible and
+share this exact boundary, using (width < 768px) for the mobile layout.
+A desktop-collapsed list must become visible and
 accessible immediately on mobile; preserve the desktop fold choice on return.
 This supersedes the global removal of the heading and fold controls below.
 
@@ -30,7 +31,7 @@ supersedes the heading and folding requirements below.
 
 ## Mobile controls at the screen edges, 2026-10-17
 
-On screens up to 760px wide, keep the guide at the top left and move restart
+On screens below 768px wide, keep the guide at the top left and move restart
 and BGM to the top right. The transparent progress list now sits below these
 top-right controls, without a heading or fold button. Lower the direction pad
 and action row into the space above the

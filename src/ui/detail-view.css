@@ -101,7 +101,7 @@
  .mission-panel li+li{margin-top:14px}.mission-panel .skill-card+.skill-card{margin-top:0}
  .mission-panel__body{margin:auto 0}.mission-panel__title{margin-bottom:14px}
 }
-@media(max-width:760px){
+@media(width < 768px){
  .detail-dialog--tablet .detail-sheet{margin:6px;width:calc(100vw - 12px);height:calc(100dvh - 12px);border-width:7px;border-radius:20px}
  .detail-dialog--tablet .detail-header{padding:12px 14px;gap:14px}.detail-header .eyebrow{font-size:12px;line-height:17px;letter-spacing:.04em}
  .detail-dialog--tablet .detail-body{padding:12px}.detail-dialog--tablet .profile-introduction{font-size:15px;line-height:1.5}
