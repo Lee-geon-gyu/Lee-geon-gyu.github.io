@@ -13,7 +13,7 @@ const url=path=>`${base}${path}`;
 const guideDestinations=[['gallery','프로필 태블릿',Tablet],['atelier','작업 전시',Images],['library','2층 서재',Library],['terrace','테라스',Armchair]];
 const ignoreSceneHint=()=>{};
 export function App(){
-  const canvasRef=useRef(null),sceneRef=useRef(null),openRef=useRef(null),closeTimer=useRef(null),closingRef=useRef(false),sessionRef=useRef({viewed:new Set(),paused:false});
+  const canvasRef=useRef(null),sceneRef=useRef(null),openRef=useRef(null),closingRef=useRef(false),sessionRef=useRef({viewed:new Set(),paused:false});
   const [content,setContent]=useState(null),[viewed,setViewed]=useState(()=>new Set()),[detail,setDetail]=useState(null);
   const [area,setArea]=useState('atelier'),[route,setRoute]=useState(false),[controlsOpen,setControlsOpen]=useState(false);
   const [waterActive,setWaterActive]=useState(false),[seated,setSeated]=useState(false),[hovered,setHovered]=useState('');
@@ -23,8 +23,9 @@ export function App(){
   const exitedLoading=useCallback(()=>{setLoadingVisible(false);if(!sessionRef.current.paused)canvasRef.current?.focus({preventScroll:true});},[]);
   const retryLoading=()=>{setError('');setContent(null);setReady(false);setLoadingVisible(true);setProgress(initialLoadingProgress());setRetry(value=>value+1);};
   const open=useCallback(id=>{if(content){sceneRef.current?.pause(true);setDetail(id);}},[content]);openRef.current=open;
-  const close=useCallback(()=>{if(closingRef.current)return;closingRef.current=true;setClosing(true);sceneRef.current?.closeContent();closeTimer.current=setTimeout(()=>{setDetail(null);setClosing(false);closingRef.current=false;sceneRef.current?.pause(false);},240);},[]);
-  useEffect(()=>()=>clearTimeout(closeTimer.current),[]);
+  const close=useCallback(()=>{if(closingRef.current)return;closingRef.current=true;setClosing(true);if(!sceneRef.current?.closeContent()){setDetail(null);setClosing(false);closingRef.current=false;}},[]);
+  const present=useCallback(kind=>{setPresentation(kind);if(!kind){setDetail(null);setClosing(false);closingRef.current=false;}},[]);
+  const connectMotion=useCallback(reader=>sceneRef.current?.observeContent(reader),[]);
   const opened=useCallback(id=>{
     const previous=sessionRef.current.viewed,next=complete(previous,id,content.projects);
     const completed=newlyCompletedQuests(previous,next,content.projects);
@@ -40,12 +41,12 @@ export function App(){
   useEffect(()=>{
     if(!content)return;
     const controller=new AbortController();setReady(false);setLoadingVisible(true);setError('');setProgress(initialLoadingProgress());
-    import('./scene/createScene.js').then(({createScene})=>{if(controller.signal.aborted)return null;return createScene(canvasRef.current,content,{onProgress:event=>{if(!controller.signal.aborted)setProgress(previous=>advanceLoading(previous,event));},onError:message=>{if(!controller.signal.aborted){setReady(false);setLoadingVisible(true);setError(message);}},onArea:setArea,onWater:setWaterActive,onRoute:setRoute,onHint:ignoreSceneHint,onHover:setHovered,onNearby:setNearby,onSeated:setSeated,onPresentation:setPresentation,onGallery:setGallery,onOpen:id=>openRef.current(id)},controller.signal);}).then(scene=>{if(scene&&!controller.signal.aborted){sceneRef.current=scene;scene.setViewed(sessionRef.current.viewed);scene.pause(sessionRef.current.paused);setProgress(previous=>advanceLoading(previous,{stage:'ready',phase:'공간이 준비됐어요'}));setReady(true);}}).catch(e=>{if(!controller.signal.aborted){console.error(e);setError(e.message||'WebGL을 시작하지 못했어요.');}});
+    import('./scene/createScene.js').then(({createScene})=>{if(controller.signal.aborted)return null;return createScene(canvasRef.current,content,{onProgress:event=>{if(!controller.signal.aborted)setProgress(previous=>advanceLoading(previous,event));},onError:message=>{if(!controller.signal.aborted){setReady(false);setLoadingVisible(true);setError(message);}},onArea:setArea,onWater:setWaterActive,onRoute:setRoute,onHint:ignoreSceneHint,onHover:setHovered,onNearby:setNearby,onSeated:setSeated,onPresentation:present,onGallery:setGallery,onReveal:id=>openRef.current(id),onOpen:id=>openRef.current(id)},controller.signal);}).then(scene=>{if(scene&&!controller.signal.aborted){sceneRef.current=scene;scene.setViewed(sessionRef.current.viewed);scene.pause(sessionRef.current.paused);setProgress(previous=>advanceLoading(previous,{stage:'ready',phase:'공간이 준비됐어요'}));setReady(true);}}).catch(e=>{if(!controller.signal.aborted){console.error(e);setError(e.message||'WebGL을 시작하지 못했어요.');}});
     return()=>{controller.abort();sceneRef.current=null;};
-  },[content,retry]);
+  },[content,retry,present]);
   useEffect(()=>{sessionRef.current.viewed=viewed;sceneRef.current?.setViewed(viewed);},[viewed,ready]);
   useEffect(()=>{sessionRef.current.paused=Boolean(detail||controlsOpen);sceneRef.current?.pause(sessionRef.current.paused);},[detail,controlsOpen,ready]);
-  const reset=()=>{clearTimeout(closeTimer.current);closingRef.current=false;setClosing(false);setDetail(null);setControlsOpen(false);const empty=new Set();sessionRef.current.viewed=empty;setViewed(empty);setQuestScans([]);setGuideTarget('');sceneRef.current?.setViewed(empty);sceneRef.current?.reset();setNearby('');setPresentation('');setWaterActive(false);setSeated(false);};
+  const reset=()=>{closingRef.current=false;setClosing(false);setDetail(null);setControlsOpen(false);const empty=new Set();sessionRef.current.viewed=empty;setViewed(empty);setQuestScans([]);setGuideTarget('');sceneRef.current?.setViewed(empty);sceneRef.current?.reset();setNearby('');setPresentation('');setWaterActive(false);setSeated(false);};
   const totals=counts(viewed,content?.projects??[]),movement=(x,z)=>sceneRef.current?.touch(x,z),projectCount=content?.projects.length??0;
   const nearbySeat=['terrace-bench','library-sofa'].includes(nearby);
   const nearbyTitle=nearby==='terrace-bench'?'벤치에 앉기':nearby==='library-sofa'?'소파에 앉기':nearby==='profile'?'책상 위의 프로필 태블릿':nearby==='contact'?'책상 위의 명함':content?.projects.find(p=>p.id===nearby)?.title;
@@ -66,7 +67,7 @@ export function App(){
     </>:null}
     <WorldCursor canvasRef={canvasRef} targetId={ready&&!loadingVisible?hovered:''} enabled={!detail&&!controlsOpen&&!presentation}/>
     {loadingVisible?<LoadingScreen progress={progress} ready={ready} error={error} onRetry={retryLoading} onExited={exitedLoading} obscured={Boolean(detail)}/>:null}
-    {detail&&content?<Detail key={detail} id={detail} content={content} onClose={close} onOpened={opened} closing={closing}/>:null}
+    {detail&&content?<Detail key={detail} id={detail} content={content} onClose={close} onOpened={opened} closing={closing} connectMotion={connectMotion}/>:null}
     <span className="sr-only" aria-live="polite">현재 공간: {area==='atelier'?'공방':area==='library'?'2층 서재':'수영장 테라스'}. 프로필 {totals.profile}/1, 작업물 {totals.portfolio}/{projectCount}, 연락처 {totals.contact}/1.</span>
   </main>;
 }

@@ -62,7 +62,7 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   const cardCue=outline(card,.452,cardDepth+.012,.007);
   const entries=[
     {id:'profile',kind:'tablet',root:tablet,floor:0,focus:new THREE.Vector3(0,.018,0),size:tabletSize,cue:tabletCue,setPower:value=>{const state=tabletWakeState(value);screen.material.color.setScalar(state.power);wake.set(state.width,state.height,state.line);}},
-    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.006,0),cue:cardCue},
+    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.006,0),size:{width:.44,depth:cardDepth,thickness:.006},cue:cardCue},
   ];
   for(const entry of entries){entry.meshes=[];entry.root.traverse(mesh=>{if(mesh.isMesh&&mesh.material!==entry.cue.material){mesh.userData.contentId=entry.id;entry.meshes.push(mesh);}});}
   return entries;

@@ -1,5 +1,20 @@
 # Prototype Instructions
 
+## Continuous prop-to-reader approach, 2026-10-18
+
+E/click on the profile tablet, project frames or contact card must carry the
+actual object continuously toward the screen. Mount the live reader during
+the same scene timeline, match its four corners to the prop's projected plane,
+and grow that plane into the existing final reader bounds. Do not replay a
+separate dialog arrival/scale animation or restart the tablet's center-line
+wake. Keep camera motion continuous, drive transient DOM styles directly from
+the scene observer without per-frame React state, and credit viewing only when
+the reader reaches its final pose. Close/Escape reverses that same path until
+the prop, visibility, power, camera and body are restored; cancel/reset must
+never deliver a late open. Retain reduced motion, resize/phone fit, focus and
+links, all existing profile/project designs and the transparent contact backdrop.
+No native assets, lighting or physical routes change for this transition.
+
 ## Compact desktop tracker, custom mobile tracker, 2026-10-18
 
 Above 768px, retain the exploration styling from 50fa383 with a narrower 224px

@@ -1,4 +1,12 @@
 .detail-dialog{font-family:var(--ui-font);overflow:hidden}
+/* One scene timeline carries the reader from the prop all the way to the glass. */
+.detail-dialog--tracked{perspective:none;--content-backdrop:0}
+.detail-dialog.detail-dialog--tracked .detail-sheet{transform-origin:0 0;animation:none!important;opacity:0}
+.detail-dialog--tracked[data-motion=opening] .detail-sheet,.detail-dialog--tracked[data-motion=closing] .detail-sheet{will-change:transform,opacity}
+.detail-dialog--tracked::backdrop{animation:none!important;background:rgb(8 11 16 / calc(.42 * var(--content-backdrop)));backdrop-filter:blur(calc(16px * var(--content-backdrop))) saturate(calc(1 - .35 * var(--content-backdrop)))}
+.detail-dialog--tracked.detail-dialog--card::backdrop{background:transparent;backdrop-filter:none}
+.detail-dialog--tracked .tablet-display{animation:none}
+.detail-dialog--tracked.detail-dialog--tablet .detail-sheet::before{animation:none;opacity:var(--tablet-line-opacity,0);transform:scaleX(var(--tablet-line-width,0))}
 .detail-dialog .detail-header h2,.detail-dialog .profile-introduction,.arrival-percent,.arrival-error,.arrival-error button{font-family:var(--ui-font)}
 .detail-dialog--tablet,.detail-dialog--artwork{padding:0;background:transparent}
 .detail-dialog--tablet .detail-sheet,.detail-dialog--artwork .detail-sheet{display:flex;flex-direction:column;position:relative;max-width:none;min-height:0;overflow:hidden;backdrop-filter:none;color:#111;background:#fff}

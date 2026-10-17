@@ -1,10 +1,14 @@
 import * as THREE from 'three';
 import {canInteract,ease,Presentation,visibleTargets} from './interactionModel.js';
+import {DETAIL_HANDOFF} from './presentationMotion.js';
+import {projectPresentationSurface} from './presentationSurface.js';
 
 export function createContentInteraction({camera,controller,entries,targets,callbacks,signal,reducedMotion}){
   const timeline=new Presentation(reducedMotion?.18:1.55),ray=new THREE.Raycaster();ray.firstHitOnly=true;
   const point=new THREE.Vector3(),direction=new THREE.Vector3(),offset=new THREE.Vector3();
-  let nearby='',active=null,origin=null,destination=null,rest=null;
+  let nearby='',active=null,origin=null,destination=null,rest=null,revealed=false,frame=null;
+  const readers=new Set();
+  function publish(value){frame=value;for(const reader of readers)reader(value);}
   function eligible(entry){
     if(!entry.root.visible||controller.seated||(entry.kind==='seat'&&!controller.canSit(entry.seat)))return false;
     point.copy(entry.proximity??entry.focus);entry.root.localToWorld(point);
@@ -33,20 +37,21 @@ export function createContentInteraction({camera,controller,entries,targets,call
     else if(entry.kind==='card')eye=point.clone().add(new THREE.Vector3(.1,.88,1.35));
     else{const normal=new THREE.Vector3(0,0,1).transformDirection(entry.root.matrixWorld);eye=point.clone().addScaledVector(normal,camera.aspect<.8?2.25:1.9);eye.y+=.05;}
     const look=new THREE.Matrix4().lookAt(eye,point,new THREE.Vector3(0,1,0));destination={position:eye,quaternion:new THREE.Quaternion().setFromRotationMatrix(look)};
-    rest={position:entry.root.position.clone(),quaternion:entry.root.quaternion.clone(),scale:entry.root.scale.clone()};
+    rest={position:entry.root.position.clone(),quaternion:entry.root.quaternion.clone(),scale:entry.root.scale.clone(),visible:entry.root.visible};
+    revealed=false;
     nearby='';callbacks.onPresentation?.(entry.kind);callbacks.onNearby?.('');return true;
   }
   function restore(){
     active?.setPower?.(0);
-    if(active&&rest){active.root.position.copy(rest.position);active.root.quaternion.copy(rest.quaternion);active.root.scale.copy(rest.scale);}
+    if(active&&rest){active.root.position.copy(rest.position);active.root.quaternion.copy(rest.quaternion);active.root.scale.copy(rest.scale);active.root.visible=rest.visible;}
     if(origin){camera.position.copy(origin.position);camera.quaternion.copy(origin.quaternion);}
-    active=null;origin=null;rest=null;destination=null;timeline.reset();controller.setPaused(false);callbacks.onPresentation?.('');
+    active=null;origin=null;rest=null;destination=null;revealed=false;publish(null);timeline.reset();controller.setPaused(false);callbacks.onPresentation?.('');
   }
   function step(delta){
     if(timeline.phase==='idle')return;
     const event=timeline.step(delta);
     if(event==='restored'){restore();return;}
-    const p=timeline.progress,approach=ease(p/.52),reveal=ease((p-.42)/.58);
+    const p=timeline.progress,approach=ease(p),reveal=ease((p-.16)/.84);
     camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
     active.setPower?.(ease((p-.22)/.6));
     if(active.kind==='tablet'||active.kind==='card'){
@@ -60,6 +65,12 @@ export function createContentInteraction({camera,controller,entries,targets,call
       const heldRotation=parentRotation.multiply(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2));
       active.root.quaternion.slerpQuaternions(rest.quaternion,heldRotation,reveal);active.root.scale.copy(rest.scale).multiplyScalar(active.kind==='tablet'?1:1+.4*reveal);
     }
+    // The same timeline drives the physical approach and the live reader.
+    // Mount while still moving, then expand from the actual projected surface.
+    const handoff=p>=DETAIL_HANDOFF;
+    active.root.visible=rest.visible&&p<DETAIL_HANDOFF+.18;
+    publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,power:ease((p-.22)/.6),corners:projectPresentationSurface(active,camera)});
+    if(handoff&&!revealed&&timeline.phase!=='closing'){revealed=true;callbacks.onReveal?.(active.id,active.kind);}
     if(event==='open')callbacks.onOpen(active.id,active.kind);
   }
   function updateNearby(){
@@ -73,5 +84,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
     if(event.code==='Escape'&&timeline.phase==='opening'){event.preventDefault();timeline.close();}
     if(event.code==='KeyE'&&!event.repeat&&!event.target?.closest?.('input,textarea,select,dialog,[contenteditable="true"]')){if(begin()){event.preventDefault();}}
   },{signal});
-  return {begin,canActivate:id=>Boolean(availableEntry(id)),step,updateNearby,eligible,close:()=>timeline.close(),reset:restore,get phase(){return timeline.phase;},get id(){return active?.id??'';}};
+  return {begin,canActivate:id=>Boolean(availableEntry(id)),step,updateNearby,eligible,
+    observe:reader=>{readers.add(reader);if(frame)reader(frame);return()=>readers.delete(reader);},
+    close:()=>{if(timeline.phase==='idle')return false;timeline.close();return true;},reset:restore,get phase(){return timeline.phase;},get id(){return active?.id??'';}};
 }

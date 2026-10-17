@@ -1,5 +1,7 @@
-import {useEffect,useRef,useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import {X,ArrowLeft,ArrowRight,UserRound,Layers,GraduationCap,Award,Trophy,FileText,Image as ImageIcon} from 'lucide-react';
+import {readerMotion} from './contentMotion.js';
+import {tabletWakeState} from '../scene/tabletWake.js';
 
 const base=import.meta.env.BASE_URL;
 const url=path=>`${base}${path}`;
@@ -33,15 +35,39 @@ function Project({project}){
  </>;
 }
 
-export function Detail({id,content,onClose,onOpened,closing}){
+export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  const dialogRef=useRef(null),openedRef=useRef(false);
  const profile=id==='profile',contact=id==='contact';
  const [projectIndex,setProjectIndex]=useState(()=>Math.max(0,content.projects.findIndex(p=>p.id===id)));
  const project=content.projects[projectIndex],title=profile?'Profile':contact?'Contact':project?.title;
  const selectProject=index=>{if(index===projectIndex)return;setProjectIndex(index);onOpened(content.projects[index].id);};
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(!title)return;
   const previous=document.activeElement,dialog=dialogRef.current;dialog.showModal();
+  const sheet=dialog.querySelector('.detail-sheet'),display=profile?dialog.querySelector('.tablet-display'):null;
+  let box,viewport,lastFrame;
+  const apply=frame=>{
+   lastFrame=frame;if(!frame){sheet.style.opacity='0';return;}
+   const motion=readerMotion(frame,box,viewport);
+   sheet.style.transform=motion.transform;sheet.style.opacity=String(motion.opacity);
+   sheet.inert=frame.phase!=='reading';dialog.dataset.motion=frame.phase;
+   dialog.style.setProperty('--content-backdrop',String(motion.expansion));
+   if(display){
+    const wake=tabletWakeState(frame.power);
+    display.style.clipPath=`inset(${(1-wake.height)*50}% ${(1-wake.width)*50}%)`;
+    sheet.style.setProperty('--tablet-line-opacity',String(wake.line));
+    sheet.style.setProperty('--tablet-line-width',String(wake.width));
+   }
+   if(frame.phase==='reading'&&!openedRef.current){openedRef.current=true;onOpened(profile||contact?id:project.id);dialog.querySelector('.close-button')?.focus({preventScroll:true});}
+  };
+  const measure=()=>{
+   box={x:sheet.offsetLeft,y:sheet.offsetTop,width:sheet.offsetWidth,height:sheet.offsetHeight};
+   viewport={width:dialog.clientWidth,height:dialog.clientHeight};if(lastFrame)apply(lastFrame);
+  };
+  measure();
+  const disconnect=connectMotion?.(apply);
+  if(!connectMotion)apply({phase:'reading',progress:1,power:1,corners:[]});
+  const observer=new ResizeObserver(measure);observer.observe(dialog);observer.observe(sheet);
   const onKey=event=>{
    if(event.key==='Escape'){event.preventDefault();onClose();}
    if(event.key==='Tab'){
@@ -50,11 +76,10 @@ export function Detail({id,content,onClose,onOpened,closing}){
    }
   };
   dialog.addEventListener('keydown',onKey);
-  if(!openedRef.current){openedRef.current=true;onOpened(profile||contact?id:project.id);}
-  return()=>{dialog.removeEventListener('keydown',onKey);dialog.close();if(previous?.isConnected)previous.focus();else document.querySelector('canvas')?.focus();};
- },[id,onClose,onOpened]);
+  return()=>{disconnect?.();observer.disconnect();dialog.removeEventListener('keydown',onKey);dialog.close();if(previous?.isConnected)previous.focus();else document.querySelector('canvas')?.focus();};
+ },[id,onClose,onOpened,connectMotion]);
  if(!title)return null;
- return <dialog ref={dialogRef} className={`detail-dialog detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
+ return <dialog ref={dialogRef} className={`detail-dialog detail-dialog--tracked detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
   <div className="detail-sheet">
    <div className={profile?'tablet-display':'detail-display'}>
    <header className="detail-header"><div><p className="eyebrow">LEE GEON-GYU / AFTERNOON ATELIER</p><h2 id="detail-title">{title}</h2></div>
