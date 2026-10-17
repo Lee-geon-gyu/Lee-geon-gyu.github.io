@@ -29,6 +29,8 @@ No native assets, lighting or physical routes change for this transition.
 
 ## Compact desktop tracker, custom mobile tracker, 2026-10-18
 
+Label the artwork progress row "작업물 감상하기" on both desktop and mobile.
+
 Above 768px, retain the exploration styling from 50fa383 with a narrower 224px
 panel, anchored 28px from the right. This removes 48px of heading space and
 moves the heading and all progress rows 48px right together. Retain
