@@ -16,8 +16,9 @@ function preservedHtml(html){
 
 function Profile({profile}){
  const [active,setActive]=useState(profileTabs[0][0]);
+ const breakAt=profile.introduction.indexOf(',')+1;
  return <>
-  <div className="profile-lead"><p className="profile-introduction">{profile.introduction}</p><p className="profile-role">{profile.role}</p></div>
+  <div className="profile-lead"><p className="profile-introduction">{breakAt?<>{profile.introduction.slice(0,breakAt)}<br/>{profile.introduction.slice(breakAt).trimStart()}</>:profile.introduction}</p><p className="profile-role">{profile.role}</p></div>
   <nav className="profile-tabs" role="tablist" aria-label="프로필 항목">{profileTabs.map(([key,label,Icon],index)=><button key={key} role="tab" id={`profile-tab-${key}`} aria-label={label} aria-selected={active===key} aria-controls={`profile-panel-${key}`} tabIndex={active===key?0:-1} onClick={()=>setActive(key)} onKeyDown={event=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
    event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?profileTabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+profileTabs.length)%profileTabs.length;

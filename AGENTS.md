@@ -1,5 +1,18 @@
 # Prototype Instructions
 
+## Readable profile typography, 2026-10-18
+
+In the profile tablet, insert a real line break immediately after the first
+comma in the existing introduction. Keep all copy below it at least 16 CSS
+pixels, including role, section headings, identity labels/English name,
+contacts, skills, dates, education, certificates, awards and section-tab labels.
+Preserve the original data and white bordered cards. Keep the full tablet
+viewport, using the existing section tabs below 1200px wide or 720px high and
+readable skill columns on phones. Allow an individual card to scroll only
+where a very small viewport cannot fit enlarged copy; never shrink the font
+or clip content. Refresh the matching physical tablet face at 1280x720 without
+changing its UV crop, animation, project details, contact card or world HUD.
+
 ## Project frames lift off the wall, 2026-10-18
 
 For artwork E/click, move the complete existing frame root (oak rim, backing

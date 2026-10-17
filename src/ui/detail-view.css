@@ -97,7 +97,7 @@
  .mission-panel li+li{margin-top:6px}.mission-panel li{font-size:12px}.mission-modules__columns{gap:6px 12px}
  .project-detail__intro{gap:9px}.project-logo{max-height:46px}.project-detail h3{font-size:21px}.project-description{font-size:13px}.project-metadata{gap:8px}
 }
-@media(max-width:900px),(max-height:620px){
+@media(max-width:1199px),(max-height:719px){
  .detail-dialog--tablet .detail-header{padding:12px 18px}.detail-dialog--tablet .detail-header h2{font-size:25px}
  .detail-dialog--tablet .detail-body{padding:14px;gap:12px}.detail-dialog--tablet .profile-introduction{font-size:16px;line-height:1.5}
  .profile-role{font-size:12px;line-height:17px;margin-top:5px}
@@ -134,4 +134,51 @@
  .detail-dialog--tablet .mission-panel{padding:12px}.mission-panel__title{margin-bottom:8px}.mission-panel .skill-card{flex-direction:row;gap:7px}.mission-panel li+li{margin-top:8px}
  .mission-name{font-size:18px;margin:4px 0 7px}.mission-operational-data{gap:5px}.mission-operational-data dt{line-height:15px;margin:0}.mission-operational-data dd{font-size:12px;line-height:16px}
  .project-detail__intro{gap:7px}.project-detail h3{font-size:19px}.project-description{font-size:12px;line-height:1.5}.project-logo{max-height:38px}.project-metadata{gap:6px}
+}
+/* Keep profile copy readable at every breakpoint, including dates and tabs. */
+.detail-dialog--tablet .detail-body{font-size:16px}
+.detail-dialog--tablet .detail-body :where(p,dt,dd,li,span,time,h3,strong,button){font-size:max(1em,16px);line-height:1.5}
+.detail-dialog--tablet .profile-introduction{font-size:clamp(20px,1.8vw,26px);line-height:1.45;word-break:keep-all}
+.detail-dialog--tablet .profile-role{font-size:16px;line-height:24px}
+.detail-dialog--tablet .mission-name{font-size:22px;margin:4px 0 10px}
+.detail-dialog--tablet .mission-name span{font-size:16px}
+.detail-dialog--tablet .mission-panel__title{font-size:16px;margin-bottom:8px}
+.detail-dialog--tablet .mission-panel{padding:clamp(12px,1.6vh,18px) clamp(14px,1.5vw,22px);overflow:auto}
+.detail-dialog--tablet .mission-panel li+li{margin-top:6px}
+.detail-dialog--tablet .mission-panel .skill-card+.skill-card{margin-top:0}
+.detail-dialog--tablet .mission-cert-list li{grid-template-columns:42px minmax(0,1fr)}
+.detail-dialog--tablet .profile-tabs{height:66px;padding-bottom:24px}
+.detail-dialog--tablet .profile-tabs button{width:38px;height:38px}
+@media(min-width:1200px) and (min-height:720px){
+ .detail-dialog--tablet .detail-header{padding:8px 22px}
+ .detail-dialog--tablet .detail-body{padding:14px;gap:12px}
+ .detail-dialog--tablet .preserved-profile{gap:10px;grid-template-rows:minmax(0,1.08fr) minmax(0,1fr)}
+ .detail-dialog--tablet .mission-panel{padding-top:10px;padding-bottom:10px}
+ .detail-dialog--tablet .mission-profile{width:90px}
+ .detail-dialog--tablet .mission-profile img{height:120px}
+}
+@media(max-width:1199px),(max-height:719px){
+ .detail-dialog--tablet .profile-introduction{font-size:18px}
+ .detail-dialog--tablet .mission-modules__columns{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}
+ .detail-dialog--tablet .mission-panel .skill-card{flex-direction:row;gap:6px}
+}
+@media(max-width:600px){
+ .detail-dialog--tablet .profile-introduction{font-size:16px;line-height:24px}
+ .detail-dialog--tablet .profile-tabs{gap:clamp(16px,5vw,28px)}
+ .detail-dialog--tablet .mission-modules__columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+ .detail-dialog--tablet .mission-identity__body{display:grid;grid-template-columns:90px minmax(0,1fr);align-content:center;gap:12px}
+ .detail-dialog--tablet .mission-profile{grid-column:1;grid-row:1/3}
+ .detail-dialog--tablet .mission-identity__data,.detail-dialog--tablet .mission-identity__data>dl{display:contents}
+ .detail-dialog--tablet .mission-identity .status{grid-column:2;align-self:end}
+ .detail-dialog--tablet .mission-name{grid-column:2;align-self:start;margin:0}
+ .detail-dialog--tablet .mission-operational-data{grid-column:1/-1;display:grid;gap:8px}
+ .detail-dialog--tablet .mission-operational-data>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px}
+ .detail-dialog--tablet .mission-operational-data dt{margin:0}
+}
+@media(max-width:600px) and (max-height:600px){
+ .detail-dialog--tablet .detail-header{padding:8px 14px}
+ .detail-dialog--tablet .detail-header .eyebrow{display:none}
+ .detail-dialog--tablet .detail-body{padding:10px;gap:8px}
+ .detail-dialog--tablet .profile-tabs{height:60px}
+ .detail-dialog--tablet .mission-modules__columns{row-gap:2px}
 }
