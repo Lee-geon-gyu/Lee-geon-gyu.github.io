@@ -19,7 +19,7 @@ function preservedHtml(html,{profile=false,role='',contact=false}={}){
   doc.querySelectorAll('.mission-log time').forEach(time=>{time.textContent=time.textContent.replace(/(\d{4})\.\s+(\d{2})/g,'$1.\u00a0$2');});
  }
  if(contact){
-  doc.querySelector('.footer-contact__title')?.replaceChildren('GET IN TOUCH');
+  doc.querySelector('.footer-contact-title-position')?.remove();
   doc.querySelectorAll('a.footer-contact__item').forEach(link=>{
    const item=doc.createElement('div');item.className=link.className;item.append(...link.childNodes);link.replaceWith(item);
   });

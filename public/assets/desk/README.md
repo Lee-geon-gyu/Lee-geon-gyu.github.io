@@ -7,7 +7,7 @@ DeskObjects.js crops the screen/card in UV space, so no surrounding scene is
 printed on either prop.
 
 Profile screen bounds: x 18, y 18, width 1244, height 684.
-Contact face bounds: x 260, y 90.5, width 760, height 539.
+Contact face bounds: x 260, y 100.5, width 760, height 519.
 
 When changing either UI or its content, capture its settled desktop dialog
 again at 1280 x 720, replace the corresponding PNG, and update its UV crop if

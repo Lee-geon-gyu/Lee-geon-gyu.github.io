@@ -83,7 +83,7 @@
 .detail-dialog--card .footer-thankyou__message-main{font-size:23px;line-height:1.5;font-weight:500;letter-spacing:-.035em}
 .detail-dialog--card .footer-thankyou__message-sub{font-size:16px;color:#121212;margin-top:4px}
 .detail-dialog--card .footer-contact__label{font-size:16px;color:#121212}
-.detail-dialog--card .footer-contact__title{font-size:16px;color:#121212;margin:8px 0 12px}
+.detail-dialog--card .footer-contact{padding-top:24px}
 .detail-dialog--card .footer-contact__info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
 .detail-dialog--card .footer-contact__item{min-width:0;padding:8px 0;background:none;color:#121212;border:0;box-shadow:none;cursor:default}
 .detail-dialog--card .footer-contact__value{font-size:16px;overflow-wrap:anywhere}
@@ -136,7 +136,7 @@
  .detail-dialog--card .detail-header{padding:16px var(--contact-inset);gap:14px}.detail-dialog--card .detail-body{padding:16px var(--contact-inset) 20px}
  .detail-dialog--card .footer-thankyou__message-main{font-size:20px}.detail-dialog--card .footer-thankyou__message-sub{font-size:16px}
  .detail-dialog--card .footer-thankyou__messages{padding-bottom:4px}.detail-dialog--card .footer-thankyou__message{margin-bottom:8px}
- .detail-dialog--card .footer-contact__title{margin:4px 0 8px}.detail-dialog--card .footer-contact__item{padding:6px 0}
+ .detail-dialog--card .footer-contact__item{padding:6px 0}
  .detail-dialog--card .footer-contact__info{grid-template-columns:1fr;gap:8px}.detail-dialog--card .footer-contact__item{width:100%}
 }
 @media(max-height:560px){

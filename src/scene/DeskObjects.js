@@ -36,7 +36,7 @@ function outline(parent,width,depth,y){
 export function createDeskObjects({profileScreen,contactFace},upperFloor){
   // Crop in UV space to the actual screen/card bounds of the 1280x720 capture.
   profileScreen.offset.set(18/1280,18/720);profileScreen.repeat.set(1244/1280,684/720);
-  contactFace.offset.set(260/1280,90.5/720);contactFace.repeat.set(760/1280,539/720);
+  contactFace.offset.set(260/1280,100.5/720);contactFace.repeat.set(760/1280,519/720);
   const graphite=new THREE.MeshStandardMaterial({color:0x151515,roughness:.3,metalness:.42});
   const tablet=new THREE.Group();tablet.name='Interactive_Profile_Tablet';tablet.position.set(-3.70,.912,-2.0);
   tablet.add(roundedBody(tabletSize.width,tabletSize.depth,tabletSize.thickness,tabletSize.radius,graphite));
@@ -56,7 +56,7 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   lens.rotation.x=-Math.PI/2;lens.position.set(0,.0183,-.25);tablet.add(lens);
   const tabletCue=outline(tablet,.922,.528,.019);
   const card=new THREE.Group();card.name='Interactive_Contact_Card';card.position.set(-2.8+garden.library.deskShift[0],upperFloor+.846,-1.45+garden.library.deskShift[1]);card.rotation.y=.08;
-  const cardDepth=.44*539/760;
+  const cardDepth=.44*519/760;
   card.add(roundedBody(.44,cardDepth,.006,.008,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7})));
   const printedCard=face(contactFace,.438,cardDepth-.002,.0062,.007);printedCard.name='Contact_Card_Face';card.add(printedCard);
   const cardCue=outline(card,.452,cardDepth+.012,.007);

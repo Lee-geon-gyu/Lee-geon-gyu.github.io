@@ -4,8 +4,10 @@
 
 Use a white card and black text, retaining the 760px desktop width and the
 transparent backdrop showing the actual room. Remove its header eyebrow and
-header separator, and show CONTACT in capitals. Label the inner contact-details
-section GET IN TOUCH so it does not repeat the main heading. Every visible
+header separator, and show CONTACT in capitals. Remove the inner contact-details
+heading entirely; do not display CONTACT or GET IN TOUCH there. Keep 24px of
+space before the contact section, lifting the details slightly while keeping
+them comfortably separated from the bilingual introduction. Every visible
 contact string, including English translations, labels and legal copy, must
 be at least 16px.
 Render Mobile and E-mail as plain non-interactive details; only GitHub and
