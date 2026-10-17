@@ -75,7 +75,7 @@
 .project-index a:hover{background:none;border:0}.project-index a:hover .project-index__number{background:#111;color:#fff}
 .project-links a{border:0;border-bottom:1px solid #0005;border-radius:0;background:none;color:#111;padding:5px 0;font-family:var(--ui-copy)}.project-links a:hover{background:none;border-color:#111}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;outline-offset:5px}.detail-dialog button:focus-visible,.detail-dialog a:focus-visible{outline-color:#111}
-@media(width < 768px){
+@media(width <= 768px){
  .controls-menu{top:calc(18px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left))}.controls-toggle{width:40px;height:40px}
  .quest-panel{top:calc(92px + env(safe-area-inset-top));left:auto;right:calc(4px + env(safe-area-inset-right));width:246px;padding:0;transform:none;display:flex;flex-direction:column;max-height:calc(100dvh - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}
  .quest-fold{min-height:0;flex-shrink:1;overflow:hidden}.quest-fold__content{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff8 transparent}
@@ -89,7 +89,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
  .water-instructions{left:18px;right:18px;bottom:calc(232px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;padding:12px 14px 22px;font-size:12px}.water-instructions strong{font-size:12px}.water-instructions button{width:40px;height:40px;font-size:12px;padding:0}
  .controls-dialog{inset:90px auto auto 18px;width:354px;max-width:calc(100vw - 36px);max-height:calc(100dvh - 108px)}.detail-dialog--book .detail-sheet{background:linear-gradient(90deg,#ddd,#fff 15px,#fff)}
 }
-@media(width < 768px) and (max-height:560px){
+@media(width <= 768px) and (max-height:560px){
  .world-controls{bottom:calc(30px + env(safe-area-inset-bottom))}.restart-actions{gap:20px}
  .world-controls button,.world-controls .restart-button,.world-controls .music-button,.space-navigation .space-button{width:38px;height:38px}
  .quest-row{min-height:43px;padding:3px 0}
