@@ -1,5 +1,19 @@
 # Prototype Instructions
 
+## Profile portrait, headings and aligned history, 2026-10-18
+
+Remove the displayed two-line introductory sentence, retaining the original
+source data and role. Normalize the identity field label to "Name", removing
+"Profile NAME". Fill the available identity content height with the portrait,
+retaining its aspect ratio where space permits and using a responsive phone
+photo area. Use #121212 for category headings and identity labels, and add a
+24px gap below SKILL MATRIX. Put education and achievement dates in a shared
+left column with their original content on the right, like the certificate
+rows; wrap complete month/year groups on phones. Retain the minimum 16px
+profile typography, all original fields, tabs and full viewport tablet. Refresh
+its matching physical screen capture. This supersedes the visible intro and
+its comma-break requirement below; other UI, content and motion stay approved.
+
 ## Readable profile typography, 2026-10-18
 
 In the profile tablet, insert a real line break immediately after the first
