@@ -1,5 +1,15 @@
 # Prototype Instructions
 
+## Mobile controls at the screen edges, 2026-10-17
+
+On screens up to 760px wide, keep the guide at the top left and move restart
+and BGM to the top right. Anchor the transparent exploration heading and list
+directly below the guide, retaining the heading's 16px inset and fixed position
+when folding. Lower the direction pad and action row into the space above the
+bottom destination buttons; keep their captions and contextual actions clear.
+Respect safe-area insets and use a scrollable tracker on short screens. Keep
+the approved desktop placement, real input handlers and all 3D assets intact.
+
 ## Square drain finish and pool-instruction wrapping, 2026-10-17
 
 Build the pool center drain frame as one continuous closed square rim, retaining

@@ -76,27 +76,23 @@
 .project-links a{border:0;border-bottom:1px solid #0005;border-radius:0;background:none;color:#111;padding:5px 0;font-family:var(--ui-copy)}.project-links a:hover{background:none;border-color:#111}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;outline-offset:5px}.detail-dialog button:focus-visible,.detail-dialog a:focus-visible{outline-color:#111}
 @media(max-width:760px){
- .controls-menu{top:18px;left:22px}.controls-toggle{width:40px;height:40px}
- .quest-panel{top:calc(50% - 100px);right:18px;width:246px;padding:0 14px;transform:none}.quest-heading{min-height:32px}.quest-panel h2{padding:0;font-size:13px}
+ .controls-menu{top:calc(18px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left))}.controls-toggle{width:40px;height:40px}
+ .quest-panel{top:calc(92px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:auto;width:246px;padding:0 14px;transform:none;display:flex;flex-direction:column;max-height:calc(100dvh - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}.quest-heading{min-height:32px;flex-shrink:0}.quest-panel h2{padding:0;font-size:13px}
+ .quest-fold{min-height:0;flex-shrink:1;overflow:hidden}.quest-fold__content{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff8 transparent}
  .quest-row{min-height:49px;padding:6px 0;gap:8px}.quest-row:last-child{padding-bottom:4px}.quest-row strong{font-size:12px;line-height:18px}.quest-row output{font-size:12px;line-height:17px;margin-top:1px}
- .world-controls{bottom:34px;left:22px;right:22px;gap:30px;flex-wrap:wrap}.restart-actions{width:100%;gap:24px}
+ .world-controls{bottom:calc(34px + env(safe-area-inset-bottom));left:calc(22px + env(safe-area-inset-left));right:calc(22px + env(safe-area-inset-right));gap:0;flex-wrap:nowrap}.restart-actions{position:fixed;top:calc(18px + env(safe-area-inset-top));right:calc(22px + env(safe-area-inset-right));width:auto;gap:24px}
  .world-controls button,.world-controls .restart-button,.world-controls .music-button,.space-navigation .space-button{width:42px;height:42px;min-width:0;padding:0}
  .space-navigation{width:100%;display:flex;justify-content:space-between;gap:0;margin-left:0}.control-caption{font-size:12px;line-height:17px;top:calc(100% + 5px)}
- .touch-navigation{display:grid;left:14px;bottom:184px;grid-template-columns:repeat(3,36px);gap:6px}.touch-navigation button{width:36px;height:36px;border-radius:50%}
- .touch-actions{display:flex;flex-direction:row;right:16px;left:auto;bottom:184px;width:auto;gap:12px}.touch-actions button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%}.touch-actions button:last-child{grid-column:auto}
- .scene-actions{bottom:184px;gap:28px}.interaction-prompt{width:44px;height:44px}
- .water-instructions{left:18px;right:18px;bottom:260px;width:auto;max-width:none;transform:none;padding:12px 14px 22px;font-size:12px}.water-instructions strong{font-size:12px}.water-instructions button{width:40px;height:40px;font-size:12px;padding:0}
+ .touch-navigation{display:grid;left:calc(14px + env(safe-area-inset-left));bottom:calc(112px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,36px);gap:6px}.touch-navigation button{width:36px;height:36px;border-radius:50%}
+ .touch-actions{display:flex;flex-direction:row;right:calc(16px + env(safe-area-inset-right));left:auto;bottom:calc(112px + env(safe-area-inset-bottom));width:auto;gap:12px}.touch-actions button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%}.touch-actions button:last-child{grid-column:auto}
+ .scene-actions{bottom:calc(196px + env(safe-area-inset-bottom));gap:28px}.interaction-prompt{width:44px;height:44px}
+ .water-instructions{left:18px;right:18px;bottom:calc(232px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;padding:12px 14px 22px;font-size:12px}.water-instructions strong{font-size:12px}.water-instructions button{width:40px;height:40px;font-size:12px;padding:0}
  .controls-dialog{inset:90px auto auto 18px;width:354px;max-width:calc(100vw - 36px);max-height:calc(100dvh - 108px)}.detail-dialog--book .detail-sheet{background:linear-gradient(90deg,#ddd,#fff 15px,#fff)}
 }
 @media(max-width:760px) and (max-height:560px){
- .world-controls{bottom:30px;flex-wrap:nowrap;gap:20px;left:18px;right:18px}.restart-actions{width:auto;gap:20px}.space-navigation{width:auto;gap:24px;margin-left:auto}
+ .world-controls{bottom:calc(30px + env(safe-area-inset-bottom))}.restart-actions{gap:20px}
  .world-controls button,.world-controls .restart-button,.world-controls .music-button,.space-navigation .space-button{width:38px;height:38px}
- .quest-panel{top:calc(43% - 90px);right:16px;width:246px;max-height:calc(100dvh - 118px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff8 transparent}.quest-row{min-height:43px;padding:3px 0}.quest-heading{min-height:30px}
- .touch-navigation{bottom:112px}.touch-actions{bottom:112px;left:154px;right:auto}.scene-actions{bottom:112px;left:57%}.interaction-prompt{width:40px;height:40px}.water-instructions{bottom:172px;max-width:360px}
-}
-@media(max-width:400px) and (max-height:560px){
- .quest-panel{top:calc(39% - 88px);max-height:calc(100dvh - 238px)}.quest-heading{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,transparent 40%,#00000016)}
- .world-controls{flex-wrap:wrap;gap:25px}.restart-actions{width:100%}.space-navigation{width:100%;gap:0}
- .touch-navigation,.touch-actions{bottom:164px}.touch-actions{left:auto;right:16px}.scene-actions{bottom:164px;left:50%}
+ .quest-row{min-height:43px;padding:3px 0}.quest-heading{min-height:30px}
+ .touch-navigation,.touch-actions{bottom:calc(104px + env(safe-area-inset-bottom))}.scene-actions{bottom:calc(188px + env(safe-area-inset-bottom))}.interaction-prompt{width:40px;height:40px}.water-instructions{bottom:calc(220px + env(safe-area-inset-bottom));max-width:360px}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check,.quest-fold{transition:none}.quest-row.is-scanning .quest-mark{animation-duration:.01s}}
