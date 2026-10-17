@@ -891,23 +891,7 @@ for strip in decor['interiorStrips']:
     box(strip['name']+'_Recessed_Linear_Housing',(x,y+.010,z),(strip['width']+.035,.024,.060),metal,.002)
     box(strip['name']+'_Warm_Linear_Diffuser',(x,y-.004,z),(strip['width'],.010,.035),ceiling_opal if strip['name']=='Library' else studio_ceiling_opal if strip['name']=='Studio' else ground_ceiling_opal,.001)
 
-# Identical shallow round fittings, touching each actual ceiling plane.
-# Their real opal underside stays exposed inside an annular bronze lip.
-round_light=decor['roundCeiling']
-for fitting in decor['ceilingFixtures']:
-    x,y,z=fitting['position'];name=fitting['name'];before=set(bpy.data.objects)
-    opal=ceiling_opal if name=='Library' else studio_ceiling_opal if name=='Studio' else ground_ceiling_opal
-    cylinder(name+'_Flush_Mount',(x,y-round_light['mountOffset'],z),round_light['topRadius'],round_light['mountHeight'],metal,vertices=48)
-    cylinder(name+'_Round_Bronze_Housing',(x,y-round_light['bodyOffset'],z),round_light['radius'],round_light['bodyHeight'],metal,vertices=48,radius_top=round_light['topRadius'])
-    cylinder(name+'_Round_Opal_Face',(x,y-round_light['opalOffset'],z),round_light['opalRadius'],round_light['opalDepth'],opal,vertices=48)
-    bpy.ops.mesh.primitive_torus_add(major_segments=48,minor_segments=8,major_radius=round_light['ringRadius'],minor_radius=round_light['ringTube'],location=xyz((x,y-round_light['ringOffset'],z)))
-    ring=bpy.context.object;ring.name=name+'_Hollow_Bronze_Lip';ring.data.materials.append(metal)
-    for poly in ring.data.polygons:poly.use_smooth=True
-    if fitting['tilt']:
-        from mathutils import Matrix
-        anchor=Vector(xyz((x,y,z)));rotation=Matrix.Translation(anchor)@Matrix.Rotation(fitting['tilt'],4,'X')@Matrix.Translation(-anchor)
-        for obj in set(bpy.data.objects)-before:obj.matrix_world=rotation@obj.matrix_world
-print('FLUSH_CEILING_FIXTURES',len(decor['ceilingFixtures']),flush=True)
+# Continuous satin fields remain clear between the existing recessed lines.
 
 # Angle only the outside gallery timber and furniture; the inner gallery stays
 # square to its original artwork wall and shared passage.

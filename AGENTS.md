@@ -1,5 +1,24 @@
 # Prototype Instructions
 
+## Clear ceilings with preserved room illumination, 2026-10-17
+
+Remove all four round bronze/opal ceiling fittings and their discrete emitters
+from the two ground rooms and upper library. Do not restore hanging fixtures.
+Keep their former footprints as continuous satin ceiling, with the existing
+recessed lines and panel/rib details. Spread their bake power and live emitted
+energy across the existing linear and broad room illumination, preserving each
+room's approved warm brightness, softer studio and readable upper furniture.
+Calibrate the studio's broad live light to 90% of the flux-equivalent total:
+wide sources reach its walls more efficiently than the removed round fitting.
+Keep accent-projector cones off the right room's finished ceiling so bright
+petal-shaped patches do not survive after their round fittings are removed;
+preserve projected foliage on walls/furniture, sunlight and environmental light.
+Retain the four-point/two-area runtime pools, content, physical routes and plants.
+Rebuild and denoise the native indirect map and sharp runtime architecture.
+Run tools/check_clear_ceilings.py on native and runtime geometry and compare
+actual room brightness before/after in the browser. This supersedes the round
+fittings and their four local light sources in the following section.
+
 ## Matching flush round ceiling lights, 2026-10-17
 
 Use four identical shallow bronze/opal round fittings: one above the left
