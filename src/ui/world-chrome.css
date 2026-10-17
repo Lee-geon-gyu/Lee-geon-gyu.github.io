@@ -47,6 +47,7 @@
 .quest-fold__content{min-height:0;overflow:hidden}
 .quest-panel.is-collapsed .quest-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
 .quest-list{list-style:none;margin:0;padding:9px 4px 0}
+@media(width > 768px){.quest-list{padding-left:16px}}
 .quest-row{position:relative;display:grid;grid-template-columns:21px minmax(0,1fr);gap:10px;align-items:start;min-height:55px;padding:7px 0;border:0;background:none;overflow:visible;isolation:isolate}
 .quest-row:last-child{padding-bottom:4px;border:0}.quest-row::before,.quest-row::after{content:none;background:none;animation:none}
 .quest-copy{min-width:0;padding:0;text-align:left}.quest-row strong{display:block;color:#fff;font:400 13px/20px var(--ui-font);letter-spacing:.025em}

@@ -4,7 +4,9 @@
 
 Above 768px, restore the exploration area from 50fa383: right offset 28px,
 14px panel padding, the fixed heading with 16px insets and minus/plus button,
-and left-aligned progress copy beside a shared leading icon column. Keep
+and left-aligned progress copy beside a shared leading icon column. Use 16px
+list left padding on desktop so the icon edges align with the heading text.
+Keep
 the transparent rows and faint heading gradient. Scope the custom flush-right
 copy and subgrid columns to mobile only. At 768px and below, preserve the
 approved list-only layout, 12px icon gap, vertical centering, right-edge inset,
