@@ -35,8 +35,8 @@ export function createContentInteraction({camera,controller,entries,targets,call
     let eye;
     if(entry.kind==='tablet')eye=point.clone().add(new THREE.Vector3(0,1.15,1.5));
     else if(entry.kind==='card')eye=point.clone().add(new THREE.Vector3(.1,.88,1.35));
-    else{const normal=new THREE.Vector3(0,0,1).transformDirection(entry.root.matrixWorld);eye=point.clone().addScaledVector(normal,camera.aspect<.8?2.25:1.9);eye.y+=.05;}
-    const look=new THREE.Matrix4().lookAt(eye,point,new THREE.Vector3(0,1,0));destination={position:eye,quaternion:new THREE.Quaternion().setFromRotationMatrix(look)};
+    else eye=origin.position.clone();
+    const look=new THREE.Matrix4().lookAt(eye,point,new THREE.Vector3(0,1,0));destination={position:eye,quaternion:entry.kind==='project'?origin.quaternion.clone():new THREE.Quaternion().setFromRotationMatrix(look)};
     rest={position:entry.root.position.clone(),quaternion:entry.root.quaternion.clone(),scale:entry.root.scale.clone(),visible:entry.root.visible};
     revealed=false;
     nearby='';callbacks.onPresentation?.(entry.kind);callbacks.onNearby?.('');return true;
@@ -52,18 +52,23 @@ export function createContentInteraction({camera,controller,entries,targets,call
     const event=timeline.step(delta);
     if(event==='restored'){restore();return;}
     const p=timeline.progress,approach=ease(p),reveal=ease((p-.16)/.84);
-    camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
+    if(active.kind!=='project'){
+      camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
+    }
     active.setPower?.(ease((p-.22)/.6));
-    if(active.kind==='tablet'||active.kind==='card'){
+    if(['tablet','card','project'].includes(active.kind)){
+      const project=active.kind==='project',lift=project?ease(p/.72):reveal;
       const scale=active.root.parent.getWorldScale(new THREE.Vector3());
-      const width=active.kind==='tablet'?active.size.width*Math.max(scale.x,scale.y,scale.z):0;
-      const distance=active.kind==='tablet'?Math.max(.88,width*1.08/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)):camera.aspect<.8?1.06:.83;
-      const held=camera.position.clone().add(new THREE.Vector3(0,-.025,-distance).applyQuaternion(camera.quaternion));
+      const worldScale=Math.max(scale.x,scale.y,scale.z),width=(active.size?.width??.44)*worldScale;
+      const lens=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+      const distance=project?Math.max(width/camera.aspect,(active.size?.height??1.47)*worldScale)*1.14/lens:active.kind==='tablet'?Math.max(.88,width*1.08/(lens*camera.aspect)):camera.aspect<.8?1.06:.83;
+      const held=camera.position.clone().add(new THREE.Vector3(0,project?0:-.025,-distance).applyQuaternion(camera.quaternion));
       active.root.parent.worldToLocal(held);
-      active.root.position.lerpVectors(rest.position,held,reveal);
+      active.root.position.lerpVectors(rest.position,held,lift);
       const parentRotation=active.root.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
-      const heldRotation=parentRotation.multiply(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2));
-      active.root.quaternion.slerpQuaternions(rest.quaternion,heldRotation,reveal);active.root.scale.copy(rest.scale).multiplyScalar(active.kind==='tablet'?1:1+.4*reveal);
+      const heldRotation=parentRotation.multiply(camera.quaternion);
+      if(!project)heldRotation.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2));
+      active.root.quaternion.slerpQuaternions(rest.quaternion,heldRotation,lift);active.root.scale.copy(rest.scale).multiplyScalar(active.kind==='card'?1+.4*reveal:1);
     }
     // The same timeline drives the physical approach and the live reader.
     // Mount while still moving, then expand from the actual projected surface.

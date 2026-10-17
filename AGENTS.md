@@ -1,5 +1,17 @@
 # Prototype Instructions
 
+## Project frames lift off the wall, 2026-10-18
+
+For artwork E/click, move the complete existing frame root (oak rim, backing
+and print) off its wall toward the visitor and turn its face toward the camera.
+Keep the visitor's camera/body fixed for projects so the frame itself visibly
+travels. Fit the held portrait frame to both desktop and phone fields of view,
+then continue the existing projected-corner handoff into the fullscreen reader.
+Close/Escape reverses the same frame movement and returns its exact position,
+rotation, scale and visibility on every exhibition wall. Cancel/reset must
+restore it without a late open. Preserve the approved tablet/card animation,
+project content, room lighting, navigation and native assets.
+
 ## Continuous prop-to-reader approach, 2026-10-18
 
 E/click on the profile tablet, project frames or contact card must carry the

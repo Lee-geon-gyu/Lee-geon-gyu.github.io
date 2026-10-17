@@ -6,6 +6,7 @@ import {DETAIL_HANDOFF} from '../src/scene/presentationMotion.js';
 import {quadTransform,readerMotion} from '../src/ui/contentMotion.js';
 import {createDeskObjects} from '../src/scene/DeskObjects.js';
 import {createContentInteraction} from '../src/scene/ContentInteraction.js';
+import {EXHIBITION_SLOTS} from '../src/scene/interactionModel.js';
 
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-6,`${actual} != ${expected}`);
 function transformed(matrix,x,y){
@@ -75,4 +76,43 @@ test('One reversible motion reveals before stopping, credits only at the end, an
  assert.equal(events.filter(event=>event[0]==='open').length,1);assert.equal(controller.paused,false);
  const count=frames.length;disconnect();interaction.begin('profile');interaction.step(.8);interaction.reset();assert.equal(frames.length,count);
  abort.abort();
+});
+
+test('All six complete frames leave their wall while the visitor stays fixed, then return exactly',()=>{
+ for(const aspect of [1280/720,360/670])for(const reducedMotion of [false,true])for(const slot of EXHIBITION_SLOTS){
+  global.window=new EventTarget();
+  const parent=new THREE.Group();parent.matrixAutoUpdate=false;
+  parent.matrix.set(1.12,0,.0504,0,0,1.12,0,0,0,0,1.06,0,0,0,0,1);
+  const root=new THREE.Group();root.position.set(slot.x,slot.y,slot.z);root.rotation.y=slot.rotation;parent.add(root);
+  const rim=new THREE.Mesh(new THREE.BoxGeometry(slot.width+.07,slot.height+.07,.055),new THREE.MeshBasicMaterial());root.add(rim);
+  const print=new THREE.Mesh(new THREE.PlaneGeometry(slot.width,slot.height),new THREE.MeshBasicMaterial());print.position.z=.03;print.userData.contentId='project';root.add(print);
+  const entry={id:'project',kind:'project',root,floor:0,size:slot,focus:new THREE.Vector3(0,0,.03)};
+  root.updateWorldMatrix(true,true);
+  const focus=root.localToWorld(entry.focus.clone()),normal=new THREE.Vector3(0,0,1).transformDirection(root.matrixWorld);
+  const camera=new THREE.PerspectiveCamera(aspect<.8?72:57,aspect,.06,130);camera.position.copy(focus).addScaledVector(normal,2.8);camera.position.y-=.4;camera.lookAt(focus);camera.updateMatrixWorld(true);
+  const controller={position:{y:0},verticalOffset:0,swimming:false,paused:false,setPaused(value){this.paused=value;}};
+  const abort=new AbortController(),opened=[];
+  const interaction=createContentInteraction({camera,controller,entries:[entry],targets:[print],signal:abort.signal,reducedMotion,callbacks:{onOpen:id=>opened.push(id)}});
+  const rest={position:root.position.clone(),quaternion:root.quaternion.clone(),scale:root.scale.clone(),camera:camera.position.clone(),view:camera.quaternion.clone(),world:root.getWorldPosition(new THREE.Vector3())};
+  const duration=reducedMotion?.18:1.55;
+  assert.equal(interaction.begin('project'),true);interaction.step(duration*.28);
+  const moved=root.getWorldPosition(new THREE.Vector3()).sub(rest.world);
+  assert.ok(moved.dot(normal)>.025,'the physical frame detaches from its original wall');
+  assert.equal(root.visible,true);assert.equal(rim.parent,root);assert.equal(print.parent,root);
+  assert.deepEqual(camera.position.toArray(),rest.camera.toArray());assert.deepEqual(camera.quaternion.toArray(),rest.view.toArray());
+  interaction.step(duration*.44);
+  assert.deepEqual(root.scale.toArray(),rest.scale.toArray(),'the frame keeps its original proportions');
+  for(const corner of projectPresentationSurface(entry,camera))assert.ok(corner.x>0&&corner.x<1&&corner.y>0&&corner.y<1,'the held frame fits the viewport');
+  interaction.step(duration*.29);assert.deepEqual(opened,['project']);
+  interaction.close();interaction.step(1);
+  const restored=()=>{
+   assert.deepEqual(root.position.toArray(),rest.position.toArray());assert.deepEqual(root.quaternion.toArray(),rest.quaternion.toArray());assert.deepEqual(root.scale.toArray(),rest.scale.toArray());assert.equal(root.visible,true);
+   assert.deepEqual(camera.position.toArray(),rest.camera.toArray());assert.deepEqual(camera.quaternion.toArray(),rest.view.toArray());assert.equal(controller.paused,false);
+  };
+  restored();root.updateWorldMatrix(true,true);
+  assert.equal(interaction.begin('project'),true);interaction.step(duration*.6);interaction.reset();interaction.step(2);restored();assert.equal(opened.length,1);
+  root.updateWorldMatrix(true,true);assert.equal(interaction.begin('project'),true);interaction.step(duration*.2);
+  const escape=new Event('keydown',{cancelable:true});Object.defineProperty(escape,'code',{value:'Escape'});window.dispatchEvent(escape);interaction.step(1);restored();assert.equal(opened.length,1);
+  abort.abort();rim.geometry.dispose();rim.material.dispose();print.geometry.dispose();print.material.dispose();
+ }
 });
