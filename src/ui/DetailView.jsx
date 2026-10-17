@@ -44,7 +44,7 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  const dialogRef=useRef(null),openedRef=useRef(false);
  const profile=id==='profile',contact=id==='contact';
  const [projectIndex,setProjectIndex]=useState(()=>Math.max(0,content.projects.findIndex(p=>p.id===id)));
- const project=content.projects[projectIndex],title=profile?'Profile':contact?'Contact':project?.title;
+ const project=content.projects[projectIndex],title=profile?'PROFILE':contact?'Contact':project?.title;
  const selectProject=index=>{if(index===projectIndex)return;setProjectIndex(index);onOpened(content.projects[index].id);};
  useLayoutEffect(()=>{
   if(!title)return;
@@ -87,7 +87,7 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  return <dialog ref={dialogRef} className={`detail-dialog detail-dialog--tracked detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
   <div className="detail-sheet">
    <div className={profile?'tablet-display':'detail-display'}>
-   <header className="detail-header"><div><p className="eyebrow">LEE GEON-GYU / AFTERNOON ATELIER</p><h2 id="detail-title">{title}</h2></div>
+   <header className="detail-header"><div>{!profile?<p className="eyebrow">LEE GEON-GYU / AFTERNOON ATELIER</p>:null}<h2 id="detail-title">{title}</h2></div>
     {!profile&&!contact?<nav className="project-switcher" aria-label="작업물 선택"><button onClick={()=>selectProject(projectIndex-1)} disabled={projectIndex===0} aria-label="이전 작업물"><ArrowLeft size={17}/></button><span aria-live="polite">{String(projectIndex+1).padStart(2,'0')} / {String(content.projects.length).padStart(2,'0')}</span><button onClick={()=>selectProject(projectIndex+1)} disabled={projectIndex===content.projects.length-1} aria-label="다음 작업물"><ArrowRight size={17}/></button></nav>:null}
     <button className="close-button" onClick={onClose} aria-label="상세 내용 닫기"><X size={22}/></button>
    </header>

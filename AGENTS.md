@@ -1,5 +1,16 @@
 # Prototype Instructions
 
+## Airier profile and Urbanist English, 2026-10-18
+
+Use the locally hosted Urbanist for English throughout the profile tablet,
+with Atelier Sans for Korean fallback. Remove only the profile header eyebrow
+and display PROFILE in capitals. Align the UI/UX role's left edge with that
+heading at every breakpoint. Increase the four desktop skill rows to 24px
+vertical gaps and widen the portrait-to-copy gap to 28px (16px on phones).
+Retain readable responsive spacing, minimum 16px copy, the existing portrait
+height, white cards, tabs, content and physical tablet animation. Refresh the
+matching 1280x720 desk screen capture; leave other readers and the HUD intact.
+
 ## Profile portrait, headings and aligned history, 2026-10-18
 
 Remove the displayed two-line introductory sentence, retaining the original
