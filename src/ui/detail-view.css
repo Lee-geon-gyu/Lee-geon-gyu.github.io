@@ -139,7 +139,7 @@
 .detail-dialog--tablet .detail-body{font-size:16px}
 .detail-dialog--tablet .detail-body :where(p,dt,dd,li,span,time,h3,strong,button){font-size:max(1em,16px);line-height:1.5}
 .detail-dialog--tablet .profile-introduction{font-size:clamp(20px,1.8vw,26px);line-height:1.45;word-break:keep-all}
-.detail-dialog--tablet .profile-role{font-size:16px;line-height:24px}
+.detail-dialog--tablet .profile-role{font-size:20px;line-height:28px;font-weight:600;color:#121212}
 .detail-dialog--tablet .mission-name{font-size:22px;margin:4px 0 10px}
 .detail-dialog--tablet .mission-name span{font-size:16px}
 .detail-dialog--tablet .mission-panel__title{font-size:16px;margin-bottom:8px}
@@ -194,7 +194,7 @@
 .detail-dialog--tablet .mission-identity__body{display:flex;flex:1;min-height:0;align-items:stretch;gap:28px}
 .detail-dialog--tablet .mission-profile{flex:0 0 auto;width:auto;height:80%;max-width:45%;aspect-ratio:1110/1417;align-self:center}
 .detail-dialog--tablet .mission-profile img{width:100%;height:100%;object-fit:cover}
-.detail-dialog--tablet .mission-identity__data{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;align-self:center;height:80%;min-width:0;flex:1;gap:12px}
+.detail-dialog--tablet .mission-identity__data{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;align-self:center;height:80%;min-width:0;flex:1;gap:10px}
 .detail-dialog--tablet .mission-identity__data>p,.detail-dialog--tablet .mission-identity__data>dl{flex-shrink:0}
 .detail-dialog--tablet :is(.mission-log ol,.mission-achievement__body ul){display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:12px}
 .detail-dialog--tablet :is(.mission-log li,.mission-achievement__body li){display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;column-gap:inherit}
@@ -216,6 +216,7 @@
 }
 @media(width <= 768px){
  .detail-dialog--tablet{--profile-header-inset:14px;--profile-body-inset:12px}
+ .detail-dialog--tablet .profile-role{font-size:18px;line-height:27px}
 }
 @media(max-width:600px){
  .detail-dialog--tablet .mission-identity__body{display:grid;grid-template-columns:minmax(100px,.9fr) minmax(0,1.1fr);align-content:center;gap:16px}

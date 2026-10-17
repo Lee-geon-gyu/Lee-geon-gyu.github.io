@@ -1,5 +1,12 @@
 # Prototype Instructions
 
+## Emphasized UI/UX role, 2026-10-18
+
+Make the profile's UI/UX role a clear typographic accent: 20px/28px on desktop,
+18px/27px at 768px and below, semibold 600 and #121212. Keep its wording,
+word-preserving wrapping and placement at the portrait's top, retaining the
+existing bottom-aligned identity values. Refresh the physical tablet capture.
+
 ## Role beside the portrait and an uninterrupted header, 2026-10-18
 
 Remove the profile header's bottom separator. Move the existing UI/UX role
