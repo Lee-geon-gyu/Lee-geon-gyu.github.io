@@ -1,5 +1,16 @@
 # Prototype Instructions
 
+## Desktop exploration heading, mobile list only, 2026-10-17
+
+At viewport widths above 760 CSS pixels, restore the exploration heading,
+overall count and circular minus/plus fold button, with 16px heading insets
+and the faint bottom gradient. Anchor the heading when folding the list.
+At widths of 760px or less, retain the approved right-aligned list only, with
+centered icons and the 12px column gap. The JS media subscription and CSS must
+share this exact boundary. A desktop-collapsed list must become visible and
+accessible immediately on mobile; preserve the desktop fold choice on return.
+This supersedes the global removal of the heading and fold controls below.
+
 ## Right-aligned, list-only exploration progress, 2026-10-17
 
 Show only the three transparent progress rows with their real counts and
