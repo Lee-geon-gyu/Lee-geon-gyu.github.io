@@ -1,5 +1,15 @@
 # Prototype Instructions
 
+## Printed stationery finish for the contact card, 2026-10-18
+
+Keep every existing contact string and the approved layout, but make the
+card feel like printed stationery: a subtly warm white paper face, static
+monochrome grain, a fine outer edge and inset ink frame with restrained corner
+accents, 6px corners and layered paper-edge shadows. Retain black text, minimum
+16px copy, plain phone/email details, social-link feedback and the clear scene
+backdrop. Decoration must not intercept input or cover copy at phone sizes.
+Refresh the matching physical card face; retain its dimensions and motion.
+
 ## White contact card with readable copy and selective links, 2026-10-18
 
 Use a white card and black text, retaining the 760px desktop width and the

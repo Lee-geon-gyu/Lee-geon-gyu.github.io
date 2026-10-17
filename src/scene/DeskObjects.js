@@ -57,8 +57,8 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   const tabletCue=outline(tablet,.922,.528,.019);
   const card=new THREE.Group();card.name='Interactive_Contact_Card';card.position.set(-2.8+garden.library.deskShift[0],upperFloor+.846,-1.45+garden.library.deskShift[1]);card.rotation.y=.08;
   const cardDepth=.44*519/760;
-  card.add(roundedBody(.44,cardDepth,.006,.008,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7})));
-  const printedCard=face(contactFace,.438,cardDepth-.002,.0062,.007);printedCard.name='Contact_Card_Face';card.add(printedCard);
+  card.add(roundedBody(.44,cardDepth,.006,.0035,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82})));
+  const printedCard=face(contactFace,.438,cardDepth-.002,.0062,.003);printedCard.name='Contact_Card_Face';card.add(printedCard);
   const cardCue=outline(card,.452,cardDepth+.012,.007);
   const entries=[
     {id:'profile',kind:'tablet',root:tablet,floor:0,focus:new THREE.Vector3(0,.018,0),size:tabletSize,cue:tabletCue,setPower:value=>{const state=tabletWakeState(value);screen.material.color.setScalar(state.power);wake.set(state.width,state.height,state.line);}},
