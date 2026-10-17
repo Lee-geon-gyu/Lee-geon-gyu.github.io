@@ -9,7 +9,9 @@ and BGM, using the same safe-area and short-screen scrolling behavior. Align
 each row's title and description flush right, with its leading mark and copy
 group packed against that edge. Share the icon and copy grid columns across
 all three rows, keeping every circular mark vertically aligned with the top
-row's mark while the text stays flush right. Keep only an 8px mobile / 18px desktop text
+row's mark while the text stays flush right. On mobile, vertically center each
+mark and its two-line copy within the row; remove the mark's desktop top offset.
+Keep only an 8px mobile / 18px desktop text
 inset from the screen, in addition to mobile safe-area insets. Keep
 the other mobile controls and desktop tracker position as approved. This
 supersedes the heading and folding requirements below.
