@@ -1,5 +1,19 @@
 # Prototype Instructions
 
+## White contact card with readable copy and selective links, 2026-10-18
+
+Use a white card and black text, retaining the 760px desktop width and the
+transparent backdrop showing the actual room. Remove its header eyebrow and
+header separator, and show CONTACT in capitals. Every visible contact string,
+including English translations, labels and legal copy, must be at least 16px.
+Render Mobile and E-mail as plain non-interactive details; only GitHub and
+Velog retain their original external URLs, with clear underline/lift hover
+and keyboard-focus feedback. Extend the rule above the legal copy across the
+card's full inner width. Keep all existing wording and preserve close/Escape
+and prop motion. Refresh the physical white card's capture, UV crop and aspect
+ratio to match the final reader. This supersedes the black contact face and
+its phone/email links; preserve other UI, including completion scans.
+
 ## Restore the completion scan on desktop and mobile, 2026-10-18
 
 Sweep a brief white scan from left to right across each newly completed

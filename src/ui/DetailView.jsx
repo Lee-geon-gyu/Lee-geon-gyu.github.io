@@ -7,7 +7,7 @@ const base=import.meta.env.BASE_URL;
 const url=path=>`${base}${path}`;
 const profileTabs=[['mission-identity','소개',UserRound],['mission-modules','스킬',Layers],['mission-log','학력',GraduationCap],['mission-certification','자격',Award],['mission-achievement','수상',Trophy]];
 
-function preservedHtml(html,profile=false,role=''){
+function preservedHtml(html,{profile=false,role='',contact=false}={}){
  const doc=new DOMParser().parseFromString(html,'text/html');
  doc.querySelectorAll('[src]').forEach(el=>el.setAttribute('src',url(el.getAttribute('src'))));
  doc.querySelectorAll('a[href="#"]').forEach(el=>{if(el.textContent.includes('010-'))el.href='tel:01087397139';else if(el.textContent.includes('@'))el.href='mailto:gungyu0203@naver.com';});
@@ -18,6 +18,9 @@ function preservedHtml(html,profile=false,role=''){
   if(label){label.querySelector('dt').textContent='Name';label.querySelector('dd')?.remove();}
   doc.querySelectorAll('.mission-log time').forEach(time=>{time.textContent=time.textContent.replace(/(\d{4})\.\s+(\d{2})/g,'$1.\u00a0$2');});
  }
+ if(contact)doc.querySelectorAll('a.footer-contact__item').forEach(link=>{
+  const item=doc.createElement('div');item.className=link.className;item.append(...link.childNodes);link.replaceWith(item);
+ });
  return doc.body.innerHTML;
 }
 
@@ -29,7 +32,7 @@ function Profile({profile}){
    event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?profileTabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+profileTabs.length)%profileTabs.length;
    setActive(profileTabs[next][0]);event.currentTarget.parentElement.children[next].focus();
   }}><Icon size={18}/><span>{label}</span></button>)}</nav>
-  <div className="preserved-profile">{profile.sections.map(section=><div key={section.key} id={`profile-panel-${section.key}`} className={`profile-section${active===section.key?' is-active':''}`} role="tabpanel" aria-labelledby={`profile-tab-${section.key}`} dangerouslySetInnerHTML={{__html:preservedHtml(section.originalHtml,true,profile.role)}}/>)}</div>
+  <div className="preserved-profile">{profile.sections.map(section=><div key={section.key} id={`profile-panel-${section.key}`} className={`profile-section${active===section.key?' is-active':''}`} role="tabpanel" aria-labelledby={`profile-tab-${section.key}`} dangerouslySetInnerHTML={{__html:preservedHtml(section.originalHtml,{profile:true,role:profile.role})}}/>)}</div>
  </>;
 }
 
@@ -45,7 +48,7 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  const dialogRef=useRef(null),openedRef=useRef(false);
  const profile=id==='profile',contact=id==='contact';
  const [projectIndex,setProjectIndex]=useState(()=>Math.max(0,content.projects.findIndex(p=>p.id===id)));
- const project=content.projects[projectIndex],title=profile?'PROFILE':contact?'Contact':project?.title;
+ const project=content.projects[projectIndex],title=profile?'PROFILE':contact?'CONTACT':project?.title;
  const selectProject=index=>{if(index===projectIndex)return;setProjectIndex(index);onOpened(content.projects[index].id);};
  useLayoutEffect(()=>{
   if(!title)return;
@@ -88,12 +91,12 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
  return <dialog ref={dialogRef} className={`detail-dialog detail-dialog--tracked detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
   <div className="detail-sheet">
    <div className={profile?'tablet-display':'detail-display'}>
-   <header className="detail-header"><div>{!profile?<p className="eyebrow">LEE GEON-GYU / AFTERNOON ATELIER</p>:null}<h2 id="detail-title">{title}</h2></div>
+   <header className="detail-header"><div>{!profile&&!contact?<p className="eyebrow">LEE GEON-GYU / AFTERNOON ATELIER</p>:null}<h2 id="detail-title">{title}</h2></div>
     {!profile&&!contact?<nav className="project-switcher" aria-label="작업물 선택"><button onClick={()=>selectProject(projectIndex-1)} disabled={projectIndex===0} aria-label="이전 작업물"><ArrowLeft size={17}/></button><span aria-live="polite">{String(projectIndex+1).padStart(2,'0')} / {String(content.projects.length).padStart(2,'0')}</span><button onClick={()=>selectProject(projectIndex+1)} disabled={projectIndex===content.projects.length-1} aria-label="다음 작업물"><ArrowRight size={17}/></button></nav>:null}
     <button className="close-button" onClick={onClose} aria-label="상세 내용 닫기"><X size={22}/></button>
    </header>
    <div className="detail-body">
-    {profile?<Profile profile={content.profile}/>:contact?<div className="preserved-contact" dangerouslySetInnerHTML={{__html:preservedHtml(content.contact.originalHtml)}}/>:<Project key={project.id} project={project}/>}
+    {profile?<Profile profile={content.profile}/>:contact?<div className="preserved-contact" dangerouslySetInnerHTML={{__html:preservedHtml(content.contact.originalHtml,{contact:true})}}/>:<Project key={project.id} project={project}/>}
    </div>
    </div>
   </div>
