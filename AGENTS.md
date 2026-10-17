@@ -1,8 +1,10 @@
 # Prototype Instructions
 
-## Original desktop tracker, custom mobile tracker, 2026-10-18
+## Compact desktop tracker, custom mobile tracker, 2026-10-18
 
-Above 768px, restore the exploration area from 50fa383: right offset 28px,
+Above 768px, retain the exploration styling from 50fa383 with a narrower 224px
+panel, anchored 28px from the right. This removes 48px of heading space and
+moves the heading and all progress rows 48px right together. Retain
 14px panel padding, the fixed heading with 16px insets and minus/plus button,
 and left-aligned progress copy beside a shared leading icon column. Use 16px
 list left padding on desktop so the icon edges align with the heading text.

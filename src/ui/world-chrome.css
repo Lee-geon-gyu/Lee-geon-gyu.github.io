@@ -34,7 +34,7 @@
 .exhibition-pages button{width:34px;height:34px;font-size:16px}
 /* Desktop has a fixed folding heading; mobile keeps only the progress rows. */
 .quest-panel{
- top:calc(50% - 106px);right:28px;transform:none;width:272px;padding:0 14px;
+ top:calc(50% - 106px);right:28px;transform:none;width:224px;padding:0 14px;
  border:0;border-radius:0;background:none;color:#fff;box-shadow:none;
  -webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--ui-font);text-shadow:0 1px 3px #000,0 0 7px #0006;
 }
