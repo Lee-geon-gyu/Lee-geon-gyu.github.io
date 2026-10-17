@@ -32,20 +32,14 @@
 .interaction-prompt kbd{width:auto;height:auto;min-width:0;padding:0;border:0;background:none;border-radius:0;box-shadow:none;color:currentColor;font:400 19px/1 var(--ui-font)}
 .scene-actions .exhibition-pages{padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;font:12px/18px var(--ui-copy);text-shadow:0 1px 3px #000}
 .exhibition-pages button{width:34px;height:34px;font-size:16px}
-/* No list panel, row fill, blur or sweep. Only the heading has a faint wash. */
+/* Transparent progress rows without a heading or folding controls. */
 .quest-panel{
  top:calc(50% - 106px);right:28px;transform:none;width:272px;padding:0 14px;
  border:0;border-radius:0;background:none;color:#fff;box-shadow:none;
  -webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--ui-font);text-shadow:0 1px 3px #000,0 0 7px #0006;
 }
-.quest-heading{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 16px 4px;border:0;background:linear-gradient(180deg,transparent 40%,#00000016);box-shadow:none}
-.quest-panel h2{flex:1;margin:0;padding:0;border:0;color:#fff;font:400 14px/26px var(--ui-font);letter-spacing:.12em}
-.quest-summary{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap;color:#ffffffb3;font:400 12px/18px var(--ui-copy);font-variant-numeric:tabular-nums}
-.quest-heading button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid #ffffff60;border-radius:50%;background:#00000016;color:#fff;box-shadow:none}
-.quest-heading button:hover{background:#fff;color:#111;border-color:#fff}.quest-panel.is-collapsed .quest-heading{padding-bottom:4px;border:0}
-.quest-fold{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .25s ease,opacity .18s ease}
+.quest-fold{display:grid;grid-template-rows:1fr}
 .quest-fold__content{min-height:0;overflow:hidden}
-.quest-panel.is-collapsed .quest-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
 .quest-list{list-style:none;margin:0;padding:9px 4px 0}
 .quest-row{position:relative;display:grid;grid-template-columns:21px minmax(0,1fr);gap:10px;align-items:start;min-height:55px;padding:7px 0;border:0;background:none;overflow:visible;isolation:isolate}
 .quest-row:last-child{padding-bottom:4px;border:0}.quest-row::before,.quest-row::after{content:none;background:none;animation:none}
@@ -77,7 +71,7 @@
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;outline-offset:5px}.detail-dialog button:focus-visible,.detail-dialog a:focus-visible{outline-color:#111}
 @media(max-width:760px){
  .controls-menu{top:calc(18px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left))}.controls-toggle{width:40px;height:40px}
- .quest-panel{top:calc(92px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:auto;width:246px;padding:0 14px;transform:none;display:flex;flex-direction:column;max-height:calc(100dvh - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}.quest-heading{min-height:32px;flex-shrink:0}.quest-panel h2{padding:0;font-size:13px}
+ .quest-panel{top:calc(92px + env(safe-area-inset-top));left:auto;right:calc(8px + env(safe-area-inset-right));width:246px;padding:0 14px;transform:none;display:flex;flex-direction:column;max-height:calc(100dvh - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}
  .quest-fold{min-height:0;flex-shrink:1;overflow:hidden}.quest-fold__content{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff8 transparent}
  .quest-row{min-height:49px;padding:6px 0;gap:8px}.quest-row:last-child{padding-bottom:4px}.quest-row strong{font-size:12px;line-height:18px}.quest-row output{font-size:12px;line-height:17px;margin-top:1px}
  .world-controls{bottom:calc(34px + env(safe-area-inset-bottom));left:calc(22px + env(safe-area-inset-left));right:calc(22px + env(safe-area-inset-right));gap:0;flex-wrap:nowrap}.restart-actions{position:fixed;top:calc(18px + env(safe-area-inset-top));right:calc(22px + env(safe-area-inset-right));width:auto;gap:24px}
@@ -92,7 +86,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
 @media(max-width:760px) and (max-height:560px){
  .world-controls{bottom:calc(30px + env(safe-area-inset-bottom))}.restart-actions{gap:20px}
  .world-controls button,.world-controls .restart-button,.world-controls .music-button,.space-navigation .space-button{width:38px;height:38px}
- .quest-row{min-height:43px;padding:3px 0}.quest-heading{min-height:30px}
+ .quest-row{min-height:43px;padding:3px 0}
  .touch-navigation,.touch-actions{bottom:calc(104px + env(safe-area-inset-bottom))}.scene-actions{bottom:calc(188px + env(safe-area-inset-bottom))}.interaction-prompt{width:40px;height:40px}.water-instructions{bottom:calc(220px + env(safe-area-inset-bottom));max-width:360px}
 }
-@media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check,.quest-fold{transition:none}.quest-row.is-scanning .quest-mark{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check{transition:none}.quest-row.is-scanning .quest-mark{animation-duration:.01s}}

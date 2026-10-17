@@ -1,11 +1,20 @@
 # Prototype Instructions
 
+## Right-aligned, list-only exploration progress, 2026-10-17
+
+Show only the three transparent progress rows with their real counts and
+completion marks. Remove the exploration heading, overall total, fold button
+and collapse state. On mobile, anchor the list at the top right below restart
+and BGM, using the same safe-area and short-screen scrolling behavior. Keep
+the other mobile controls and desktop tracker position as approved. This
+supersedes the heading and folding requirements below.
+
 ## Mobile controls at the screen edges, 2026-10-17
 
 On screens up to 760px wide, keep the guide at the top left and move restart
-and BGM to the top right. Anchor the transparent exploration heading and list
-directly below the guide, retaining the heading's 16px inset and fixed position
-when folding. Lower the direction pad and action row into the space above the
+and BGM to the top right. The transparent progress list now sits below these
+top-right controls, without a heading or fold button. Lower the direction pad
+and action row into the space above the
 bottom destination buttons; keep their captions and contextual actions clear.
 Respect safe-area insets and use a scrollable tracker on short screens. Keep
 the approved desktop placement, real input handlers and all 3D assets intact.
