@@ -1,5 +1,16 @@
 # Prototype Instructions
 
+## Original desktop tracker, custom mobile tracker, 2026-10-18
+
+Above 768px, restore the exploration area from 50fa383: right offset 28px,
+14px panel padding, the fixed heading with 16px insets and minus/plus button,
+and left-aligned progress copy beside a shared leading icon column. Keep
+the transparent rows and faint heading gradient. Scope the custom flush-right
+copy and subgrid columns to mobile only. At 768px and below, preserve the
+approved list-only layout, 12px icon gap, vertical centering, right-edge inset,
+top-right restart/BGM and lower touch controls. Keep responsive fold behavior.
+This supersedes applying the mobile tracker alignment to desktop.
+
 ## Desktop exploration heading, mobile list only, 2026-10-17
 
 At viewport widths above 768 CSS pixels (769px at whole-pixel widths), restore the exploration heading,
