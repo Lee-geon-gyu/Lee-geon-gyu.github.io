@@ -18,9 +18,12 @@ function preservedHtml(html,{profile=false,role='',contact=false}={}){
   if(label){label.querySelector('dt').textContent='Name';label.querySelector('dd')?.remove();}
   doc.querySelectorAll('.mission-log time').forEach(time=>{time.textContent=time.textContent.replace(/(\d{4})\.\s+(\d{2})/g,'$1.\u00a0$2');});
  }
- if(contact)doc.querySelectorAll('a.footer-contact__item').forEach(link=>{
-  const item=doc.createElement('div');item.className=link.className;item.append(...link.childNodes);link.replaceWith(item);
- });
+ if(contact){
+  doc.querySelector('.footer-contact__title')?.replaceChildren('GET IN TOUCH');
+  doc.querySelectorAll('a.footer-contact__item').forEach(link=>{
+   const item=doc.createElement('div');item.className=link.className;item.append(...link.childNodes);link.replaceWith(item);
+  });
+ }
  return doc.body.innerHTML;
 }
 
