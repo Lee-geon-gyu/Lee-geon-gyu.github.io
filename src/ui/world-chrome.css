@@ -38,7 +38,7 @@
  border:0;border-radius:0;background:none;color:#fff;box-shadow:none;
  -webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--ui-font);text-shadow:0 1px 3px #000,0 0 7px #0006;
 }
-.quest-heading{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 4px 4px;border:0;background:linear-gradient(180deg,transparent 40%,#00000016);box-shadow:none}
+.quest-heading{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 16px 4px;border:0;background:linear-gradient(180deg,transparent 40%,#00000016);box-shadow:none}
 .quest-panel h2{flex:1;margin:0;padding:0;border:0;color:#fff;font:400 14px/26px var(--ui-font);letter-spacing:.12em}
 .quest-summary{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap;color:#ffffffb3;font:400 12px/18px var(--ui-copy);font-variant-numeric:tabular-nums}
 .quest-heading button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid #ffffff60;border-radius:50%;background:#00000016;color:#fff;box-shadow:none}
