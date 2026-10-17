@@ -1,5 +1,18 @@
 # Prototype Instructions
 
+## Restore the completion scan on desktop and mobile, 2026-10-18
+
+Sweep a brief white scan from left to right across each newly completed
+progress row on both desktop and mobile. Retain the circular completion
+check and icon pop, with a separate animation name so that the shorter icon
+effect cannot clear the pending row scan. Queue the sweep until details,
+camera presentations and control guides are closed and the tracker is expanded;
+a collapsed desktop list must not consume it. Replay only an interrupted
+pending sweep, never an already viewed completion; reset clears pending scans.
+Respect reduced motion, transparent rows and the approved 768px breakpoint,
+desktop folding header and mobile list-only placement. This supersedes the
+former icon-only completion animation and removal of the row sweep.
+
 ## Emphasized UI/UX role, 2026-10-18
 
 Make the profile's UI/UX role a clear typographic accent: 20px/28px on desktop,

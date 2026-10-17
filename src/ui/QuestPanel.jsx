@@ -29,7 +29,7 @@ export function QuestPanel({totals,projectCount,scanIds,active,onScanEnd}) {
     </header>:null}
     <div className="quest-fold" id="exploration-list" aria-hidden={folded} inert={folded?true:undefined}><div className="quest-fold__content"><ul className="quest-list">{quests.map(([id,title,label,total])=>{
       const max=id==='portfolio'?projectCount:total,done=max>0&&totals[id]===max;
-      return <li key={id} data-quest-id={id} className={`quest-row${done?' is-complete':''}${active&&scanIds.includes(id)?' is-scanning':''}`} onAnimationEnd={event=>{if(event.animationName==='quest-scan')onScanEnd(id);}}>
+      return <li key={id} data-quest-id={id} className={`quest-row${done?' is-complete':''}${done&&active&&!folded&&scanIds.includes(id)?' is-scanning':''}`} onAnimationEnd={event=>{if(event.animationName==='quest-scan')onScanEnd(id);}}>
         <span className="quest-mark" aria-hidden="true">
           <span className="quest-glyph"><MoreHorizontal size={13} strokeWidth={2}/></span>
           <span className="quest-check"><Check size={12} strokeWidth={2}/></span>

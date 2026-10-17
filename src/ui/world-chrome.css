@@ -57,8 +57,11 @@
 .quest-glyph{position:absolute;inset:0;display:grid;place-items:center;color:currentColor;text-shadow:none;transition:opacity .18s,transform .25s}.quest-mark::before{content:none;animation:none}
 .quest-check{position:absolute;inset:0;display:grid;place-items:center;color:#111;opacity:0;transform:scale(.7);transition:opacity .2s,transform .25s}
 .is-complete .quest-mark{background:#fff;border-color:#fff}.is-complete .quest-glyph{opacity:0;transform:scale(.7)}.is-complete .quest-check{opacity:1;transform:scale(1)}
-.is-complete .quest-copy strong,.is-complete .quest-count{color:#fff}.quest-row.is-scanning .quest-mark{animation:quest-scan .35s ease-out both}.quest-row.is-scanning .quest-check{animation:none}
-@keyframes quest-scan{from{transform:scale(.85)}to{transform:scale(1)}}
+.is-complete .quest-copy strong,.is-complete .quest-count{color:#fff}.quest-row.is-scanning .quest-mark{animation:quest-mark-pop .35s ease-out both}.quest-row.is-scanning .quest-check{animation:none}
+/* A single white scan crosses the completed row, leaving its surface clear. */
+.quest-row.is-scanning::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;transform:none;background:linear-gradient(90deg,transparent 5%,#ffffff0a 32%,#ffffff59 50%,#ffffffe0 54%,#ffffff26 61%,transparent 95%) -100% 0/46% 100% no-repeat;animation:quest-scan 1s cubic-bezier(.2,.6,.3,1) both}
+@keyframes quest-scan{0%{background-position:-100% 0;opacity:0}15%,80%{opacity:1}100%{background-position:200% 0;opacity:0}}
+@keyframes quest-mark-pop{from{transform:scale(.85)}to{transform:scale(1)}}
 .controls-dialog{font-family:var(--ui-copy);color:#fff;background:#111111f5;border-color:#ffffff50;box-shadow:0 12px 40px #0004;backdrop-filter:none;scrollbar-color:#ffffff70 transparent}
 .controls-heading p{color:#ffffff99;font-family:var(--ui-font)}.controls-heading h2{color:#fff;font:400 20px/28px var(--ui-font);letter-spacing:.04em}
 .controls-heading,.controls-tip{border-color:#ffffff24}.controls-tip,.controls-description strong{color:#fff}.controls-description span,.controls-or{color:#ffffffb3}
@@ -96,4 +99,4 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff;out
  .quest-row{min-height:43px;padding:3px 0}
  .touch-navigation,.touch-actions{bottom:calc(104px + env(safe-area-inset-bottom))}.scene-actions{bottom:calc(188px + env(safe-area-inset-bottom))}.interaction-prompt{width:40px;height:40px}.water-instructions{bottom:calc(220px + env(safe-area-inset-bottom));max-width:360px}
 }
-@media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check,.quest-fold{transition:none}.quest-row.is-scanning .quest-mark{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.portfolio-world button,.quest-glyph,.quest-check,.quest-fold{transition:none}.quest-row.is-scanning::after,.quest-row.is-scanning .quest-mark{animation-duration:.01s}}
