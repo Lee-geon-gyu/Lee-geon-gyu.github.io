@@ -28,6 +28,7 @@ import {sofa} from '../navigation/sofa.js';
 import {prepareFacadeFinish,fillFacadeLight} from './facadeFinish.js';
 import {softenLibraryLighting} from './libraryLighting.js';
 import {stabilizeAtelierCeiling} from './ceilingLighting.js';
+import {inLibraryInterior,libraryLightPlan} from './libraryOccupancy.js';
 import { space, facadeColumns, OUTDOOR, LIBRARY, exteriorZ, stairPoint, flightPoint, inPolygon, routeBetween, canStand, RADIUS, eastBoundary } from '../navigation/layout.js';
 
 const base = import.meta.env.BASE_URL;
@@ -183,7 +184,7 @@ export async function createScene(canvas,content,callbacks,signal){
     scene.add(new THREE.HemisphereLight(0xffe6cf,0x947a65,lighting.hemisphere));
     RectAreaLightUniformsLib.init();const courtyardFill=new THREE.RectAreaLight(0xffe1be,2.0,10,5);courtyardFill.position.set(.4,3.8,6.2);courtyardFill.rotation.y=-Math.PI/2;scene.add(courtyardFill);const bounce=new THREE.RectAreaLight(0xffcc91,.35,4,6);bounce.position.set(0,.10,-3.5);bounce.rotation.x=Math.PI/2;scene.add(bounce);
     const timberBounce=new THREE.RectAreaLight(0xffba79,lighting.timberBounce,4,1.8);timberBounce.position.set(-2.24,1.9,-2.4);timberBounce.rotation.y=-Math.PI/2;scene.add(timberBounce);
-    const libraryGlow=new THREE.RectAreaLight(0xffbb75,lighting.libraryGlow*.40,7,.7);libraryGlow.position.set(-1.45,6.22,-2.70);libraryGlow.rotation.y=0;scene.add(libraryGlow);
+    const libraryGlow=new THREE.RectAreaLight(0xffbb75,lighting.libraryGlow*.40,7,.7);libraryGlow.name='Library_Shelf_Fill';libraryGlow.userData.libraryRole='fill';libraryGlow.position.set(-1.45,6.22,-2.70);libraryGlow.rotation.y=0;scene.add(libraryGlow);
     // A photographic transmission mask filters illumination, rather than being
     // applied to the wall. Geometry, PBR response and camera parallax stay live.
     foliageLight.colorSpace=THREE.NoColorSpace;
@@ -196,8 +197,8 @@ export async function createScene(canvas,content,callbacks,signal){
     // Static glow radiance is baked; these small lights provide live PBR highlights.
     // Baked fixture glow stays on every wall. Eight local lights provide nearby
     // live highlights instead of making every fragment evaluate 55 point lights.
-    const fixtures=[];
-    for(const [x,y,z,rotation] of decor.lamps){const gain=x<-2.3&&y<space.upperFloor&&z<.16?lighting.studioFixtureGain:1;const light=new THREE.PointLight(0xffb45f,.95*gain,1.85,2);light.position.set(x+Math.sin(rotation)*.09,y-.22,z+Math.cos(rotation)*.09);fixtures.push(light);}
+    const fixtures=[];let librarySconce=0;
+    for(const [x,y,z,rotation] of decor.lamps){const gain=x<-2.3&&y<space.upperFloor&&z<.16?lighting.studioFixtureGain:1;const light=new THREE.PointLight(0xffb45f,.95*gain,1.85,2);light.position.set(x+Math.sin(rotation)*.09,y-.22,z+Math.cos(rotation)*.09);if(y>space.upperFloor&&inLibraryInterior({x,y:space.upperFloor,z})){light.userData.librarySlot=librarySconce++;light.name=`Library_Sconce_${librarySconce}`;}fixtures.push(light);}
     for(const [x,y,z] of decor.stairLamps){const light=new THREE.PointLight(0xffbd75,1.15,2.4,2);light.position.set(x-.12,y-.20,z);fixtures.push(light);}
     for(const [x,y,z] of decor.stepLights){const light=new THREE.PointLight(0xffcc8a,.25,.62,2);light.position.set(x-.07,y,z);fixtures.push(light);}
     // Former round-light energy is spread through these existing linear and
@@ -212,7 +213,7 @@ export async function createScene(canvas,content,callbacks,signal){
       const minZ=Math.min(...group.map(f=>f.position[2]-(f.height??.035)/2)),maxZ=Math.max(...group.map(f=>f.position[2]+(f.height??.035)/2));
       const width=maxX-minX,height=maxZ-minZ,energy=group.reduce((sum,f)=>sum+f.intensity*(f.height?.8:.68)*f.width*(f.height??.035),0);
       const light=new THREE.RectAreaLight(0xffffff,energy/(width*height),width,height);light.color.setRGB(...group[0].color);
-      if(group[0].position[1]>space.upperFloor)light.intensity*=.45;
+      if(group[0].position[1]>space.upperFloor){light.intensity*=.45;light.name='Library_Ceiling_Fill';light.userData.libraryRole='ceiling';}
       else if(group[0].position[0]<-2.3)light.intensity*=lighting.studioFixtureGain;
       light.position.set((minX+maxX)/2,group[0].position[1]-.018,(minZ+maxZ)/2);light.rotation.x=-Math.PI/2;scene.add(light);
     }
@@ -361,28 +362,38 @@ export async function createScene(canvas,content,callbacks,signal){
     const world=new THREE.Group();const children=[...scene.children];scene.add(world);for(const child of children)world.add(child);world.matrixAutoUpdate=false;const [sx,sy,sz]=space.worldScale;world.matrix.set(sx,0,sx*space.worldShear,0,0,sy,0,0,0,0,sz,0,0,0,0,1);
     const lightPool=Array.from({length:4},()=>{const light=new THREE.PointLight(0xffffff,0,1,2);world.add(light);return light;});
     // Irradiance from all fixtures is already in the full-resolution lightmap.
-    // Only nearby area emitters need expensive live specular evaluation.
+    // Pin the room pair while occupied; rank nearby sources elsewhere.
     const areaFixtures=world.children.filter(o=>o.isRectAreaLight);
     for(const light of areaFixtures)world.remove(light);
     const areaPool=Array.from({length:2},()=>{const light=new THREE.RectAreaLight(0xffffff,0,1,1);world.add(light);return light;});
-    const lightPosition=new THREE.Vector3();let lastLightUpdate=-1;
-    function updateLocalLights(time){
-      if(time-lastLightUpdate<.2)return;lastLightUpdate=time;
-      const ranked=fixtures.map(light=>{
-        lightPosition.copy(light.position).applyMatrix4(world.matrix);
-        const distance=lightPosition.distanceTo(camera.position),falloff=Math.max(0,1-(distance/light.distance)**4);
-        return {light,score:light.intensity*falloff*falloff/Math.max(.1,distance*distance)};
-      }).sort((a,b)=>b.score-a.score);
-      for(let i=0;i<lightPool.length;i++){
-        const light=ranked[i].light,target=lightPool[i];target.position.copy(light.position);target.color.copy(light.color);target.intensity=light.intensity;target.distance=light.distance;
+    const lightPosition=new THREE.Vector3();let lastLightUpdate=-1,libraryInside=false,lightPlan;
+    function bindLight(target,source,fade){
+      if(target.userData.source!==source){target.intensity=fade?0:source.intensity;target.userData.source=source;}
+      target.position.copy(source.position);target.color.copy(source.color);
+      if(target.isRectAreaLight){target.quaternion.copy(source.quaternion);target.width=source.width;target.height=source.height;}
+      else target.distance=source.distance;
+    }
+    function updateLocalLights(time,delta=.2){
+      const inside=inLibraryInterior(controller.position,controller.onRail,libraryInside);
+      if(inside!==libraryInside||time-lastLightUpdate>=.2||lastLightUpdate<0){
+        const initial=lastLightUpdate<0,changed=inside!==libraryInside;libraryInside=inside;
+        const ranked=fixtures.map(light=>{
+          lightPosition.copy(light.position).applyMatrix4(world.matrix);
+          const distance=lightPosition.distanceTo(camera.position),falloff=Math.max(0,1-(distance/light.distance)**4);
+          return {light,score:light.intensity*falloff*falloff/Math.max(.1,distance*distance)};
+        }).sort((a,b)=>b.score-a.score);
+        const areas=areaFixtures.map(light=>{
+          lightPosition.copy(light.position).applyMatrix4(world.matrix);
+          return {light,score:light.intensity*light.width*light.height/Math.max(1,lightPosition.distanceToSquared(camera.position))};
+        }).sort((a,b)=>b.score-a.score);
+        lightPlan=libraryLightPlan(inside,quality,ranked.map(item=>item.light),areas.map(item=>item.light));
+        lightPlan.points.forEach(({light},i)=>bindLight(lightPool[i],light,changed&&!initial));
+        lightPlan.areas.forEach(({light},i)=>bindLight(areaPool[i],light,changed&&!initial));
+        if(initial||changed)canvas.dataset.libraryLighting=JSON.stringify({inside,mode:inside?'on':'ambient',points:lightPlan.points.map(({light})=>light.name),areas:lightPlan.areas.map(({light})=>light.name)});
+        lastLightUpdate=time;
       }
-      const areas=areaFixtures.map(light=>{
-        lightPosition.copy(light.position).applyMatrix4(world.matrix);
-        return {light,score:light.intensity*light.width*light.height/Math.max(1,lightPosition.distanceToSquared(camera.position))};
-      }).sort((a,b)=>b.score-a.score);
-      for(let i=0;i<areaPool.length;i++){
-        const source=areas[i].light,target=areaPool[i];target.position.copy(source.position);target.quaternion.copy(source.quaternion);
-        target.width=source.width;target.height=source.height;target.color.copy(source.color);target.intensity=i===0||quality===1?source.intensity:0;
+      for(const [pool,plan] of [[lightPool,lightPlan.points],[areaPool,lightPlan.areas]]){
+        plan.forEach(({intensity},i)=>{pool[i].intensity=THREE.MathUtils.damp(pool[i].intensity,intensity,18,delta);});
       }
     }
     const metricPoint=(x,y,z,eye=0)=>new THREE.Vector3(...worldPoint(x,y,z,eye));
@@ -616,7 +627,7 @@ export async function createScene(canvas,content,callbacks,signal){
       if(motion.inPool!==wasInWater){wasInWater=motion.inPool;callbacks.onWater?.(wasInWater);}
       output.uniforms.depth.value=submersion;output.uniforms.time.value=time;
       scene.fog.color.set(submersion>.02?0x2f7686:0xd7b8aa);scene.fog.density=submersion>.02?.035+Math.min(submersion,.8)*.065:.006;
-      updateLocalLights(time);
+      updateLocalLights(time,delta);
       for(const [id,instances] of cues)for(const cue of instances){cue.group.visible=!viewed.has(id)&&(!cue.exhibit||cue.exhibit.visible)&&!interaction.id;cue.material.color.setRGB(0,.40,3.2).multiplyScalar(reducedMotion?1:.8+.2*Math.sin(time*Math.PI*2/2.4));}
       camera.getWorldDirection(direction);toDoor.set(-camera.position.x,0,-camera.position.z).normalize();
       const near=(controller.position.y??0)<.1&&Math.abs(camera.position.z)<(controller.area==='terrace'?8:3.1)&&Math.abs(camera.position.x)<2.7&&direction.dot(toDoor)>.77;

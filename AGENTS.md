@@ -1,5 +1,21 @@
 # Prototype Instructions
 
+## Entry-controlled, steady upper-library lights, 2026-10-17
+
+Use the real opening between the upper closure wall and right column as the
+library light threshold. Turn the room lighting on immediately when the body
+crosses inside; return to the existing ambient appearance on the balcony/rail
+or stair side. Keep a .42 logical-meter rail strip outside the lit room and
+only .035m exit hysteresis to avoid boundary flicker. Jumping, sofa seating,
+looking around and content-camera motion must not switch room occupancy.
+While occupied, pin the existing four interior sconces and both ceiling/shelf
+area fills. Distance ranking and reduced graphics quality must never drop or
+replace either room area light. Outside, omit the switched shelf fill and
+interior point lights, preserving baked ambient, line/shelf faces and daylight.
+Keep four point/two area GPU slots and use a short intensity fade on source
+changes. Do not rebuild native models or lightmaps for this runtime change.
+Preserve clear ceilings, the approved room brightness, all UI/content/physics.
+
 ## Clear ceilings with preserved room illumination, 2026-10-17
 
 Remove all four round bronze/opal ceiling fittings and their discrete emitters
