@@ -1,5 +1,16 @@
 # Prototype Instructions
 
+## Role beside the portrait and an uninterrupted header, 2026-10-18
+
+Remove the profile header's bottom separator. Move the existing UI/UX role
+from below PROFILE into the identity card's right-hand text column, aligned
+with the portrait's top edge. Keep Name and contacts aligned with its bottom
+edge, the centered 80% portrait, Urbanist English, semibold labels and 16px
+minimum copy. Give the desktop top cards enough height for both text groups.
+On compact phones keep the role beside the portrait and contacts readable
+below. Refresh the matching physical tablet capture. This supersedes aligning
+the role with the PROFILE heading; other details and motion stay unchanged.
+
 ## Centered 80-percent portrait and bottom-aligned identity, 2026-10-18
 
 Size the profile portrait to 80% of its available identity area height and

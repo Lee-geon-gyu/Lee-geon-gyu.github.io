@@ -7,11 +7,13 @@ const base=import.meta.env.BASE_URL;
 const url=path=>`${base}${path}`;
 const profileTabs=[['mission-identity','소개',UserRound],['mission-modules','스킬',Layers],['mission-log','학력',GraduationCap],['mission-certification','자격',Award],['mission-achievement','수상',Trophy]];
 
-function preservedHtml(html,profile=false){
+function preservedHtml(html,profile=false,role=''){
  const doc=new DOMParser().parseFromString(html,'text/html');
  doc.querySelectorAll('[src]').forEach(el=>el.setAttribute('src',url(el.getAttribute('src'))));
  doc.querySelectorAll('a[href="#"]').forEach(el=>{if(el.textContent.includes('010-'))el.href='tel:01087397139';else if(el.textContent.includes('@'))el.href='mailto:gungyu0203@naver.com';});
  if(profile){
+  const identity=doc.querySelector('.mission-identity__data');
+  if(identity&&role){const caption=doc.createElement('p');caption.className='profile-role';caption.textContent=role;identity.prepend(caption);}
   const label=doc.querySelector('.mission-identity .status');
   if(label){label.querySelector('dt').textContent='Name';label.querySelector('dd')?.remove();}
   doc.querySelectorAll('.mission-log time').forEach(time=>{time.textContent=time.textContent.replace(/(\d{4})\.\s+(\d{2})/g,'$1.\u00a0$2');});
@@ -22,13 +24,12 @@ function preservedHtml(html,profile=false){
 function Profile({profile}){
  const [active,setActive]=useState(profileTabs[0][0]);
  return <>
-  <div className="profile-lead"><p className="profile-role">{profile.role}</p></div>
   <nav className="profile-tabs" role="tablist" aria-label="프로필 항목">{profileTabs.map(([key,label,Icon],index)=><button key={key} role="tab" id={`profile-tab-${key}`} aria-label={label} aria-selected={active===key} aria-controls={`profile-panel-${key}`} tabIndex={active===key?0:-1} onClick={()=>setActive(key)} onKeyDown={event=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
    event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?profileTabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+profileTabs.length)%profileTabs.length;
    setActive(profileTabs[next][0]);event.currentTarget.parentElement.children[next].focus();
   }}><Icon size={18}/><span>{label}</span></button>)}</nav>
-  <div className="preserved-profile">{profile.sections.map(section=><div key={section.key} id={`profile-panel-${section.key}`} className={`profile-section${active===section.key?' is-active':''}`} role="tabpanel" aria-labelledby={`profile-tab-${section.key}`} dangerouslySetInnerHTML={{__html:preservedHtml(section.originalHtml,true)}}/>)}</div>
+  <div className="preserved-profile">{profile.sections.map(section=><div key={section.key} id={`profile-panel-${section.key}`} className={`profile-section${active===section.key?' is-active':''}`} role="tabpanel" aria-labelledby={`profile-tab-${section.key}`} dangerouslySetInnerHTML={{__html:preservedHtml(section.originalHtml,true,profile.role)}}/>)}</div>
  </>;
 }
 

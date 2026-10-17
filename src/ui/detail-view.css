@@ -25,7 +25,7 @@
 .detail-header .eyebrow{font:500 12px/18px var(--ui-font);letter-spacing:.10em;color:#727272}
 .detail-header h2{font:600 clamp(24px,2.3vw,34px)/1.2 var(--ui-font);letter-spacing:-.04em;margin:4px 0 0}
 .detail-dialog--tablet .detail-body,.detail-dialog--artwork .detail-body{flex:1;min-height:0;padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
-.profile-lead{flex-shrink:0}.profile-introduction{font-size:clamp(18px,1.8vw,24px);font-weight:450;line-height:1.45;letter-spacing:-.035em;margin:0;max-width:none}
+.profile-introduction{font-size:clamp(18px,1.8vw,24px);font-weight:450;line-height:1.45;letter-spacing:-.035em;margin:0;max-width:none}
 .profile-role{font-size:13px;line-height:18px;color:#777;margin:7px 0 0}
 .preserved-profile{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
 .preserved-profile>.profile-section{min-width:0;min-height:0;grid-column:auto}
@@ -152,7 +152,7 @@
 @media(min-width:1200px) and (min-height:720px){
  .detail-dialog--tablet .detail-header{padding:8px 22px}
  .detail-dialog--tablet .detail-body{padding:14px;gap:12px}
- .detail-dialog--tablet .preserved-profile{gap:10px;grid-template-rows:minmax(0,1.08fr) minmax(0,1fr)}
+ .detail-dialog--tablet .preserved-profile{gap:10px;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
  .detail-dialog--tablet .mission-panel{padding-top:10px;padding-bottom:10px}
  .detail-dialog--tablet .mission-profile{width:90px}
  .detail-dialog--tablet .mission-profile img{height:120px}
@@ -184,10 +184,9 @@
 }
 /* Profile refinements: centered portrait and shared date/content columns. */
 .detail-dialog--tablet{--ui-font:Urbanist,AtelierSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--profile-header-inset:26px;--profile-body-inset:clamp(16px,2vw,28px)}
-.detail-dialog--tablet .detail-header{padding-inline:var(--profile-header-inset)}
+.detail-dialog--tablet .detail-header{padding-inline:var(--profile-header-inset);border-bottom:0}
 .detail-dialog--tablet .detail-body{padding-inline:var(--profile-body-inset)}
-.detail-dialog--tablet .profile-lead{padding-inline:calc(var(--profile-header-inset) - var(--profile-body-inset))}
-.detail-dialog--tablet .profile-role{margin:0}
+.detail-dialog--tablet .profile-role{margin:0;word-break:keep-all}
 .detail-dialog--tablet .mission-panel__title,.detail-dialog--tablet .profile-tabs button span{color:#121212}
 .detail-dialog--tablet .mission-identity .status,.detail-dialog--tablet .mission-operational-data dt{color:#121212;font-weight:600}
 .detail-dialog--tablet .mission-modules .mission-panel__title{margin-bottom:24px}
@@ -195,7 +194,8 @@
 .detail-dialog--tablet .mission-identity__body{display:flex;flex:1;min-height:0;align-items:stretch;gap:28px}
 .detail-dialog--tablet .mission-profile{flex:0 0 auto;width:auto;height:80%;max-width:45%;aspect-ratio:1110/1417;align-self:center}
 .detail-dialog--tablet .mission-profile img{width:100%;height:100%;object-fit:cover}
-.detail-dialog--tablet .mission-identity__data{display:flex;align-items:flex-end;align-self:center;height:80%;min-width:0;flex:1}
+.detail-dialog--tablet .mission-identity__data{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;align-self:center;height:80%;min-width:0;flex:1;gap:12px}
+.detail-dialog--tablet .mission-identity__data>p,.detail-dialog--tablet .mission-identity__data>dl{flex-shrink:0}
 .detail-dialog--tablet :is(.mission-log ol,.mission-achievement__body ul){display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:12px}
 .detail-dialog--tablet :is(.mission-log li,.mission-achievement__body li){display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;column-gap:inherit}
 .detail-dialog--tablet .mission-log li+li,.detail-dialog--tablet .mission-achievement__body li+li{margin-top:0}
@@ -222,6 +222,11 @@
  .detail-dialog--tablet .mission-modules__columns{row-gap:12px}
  .detail-dialog--tablet .mission-profile{width:auto;max-width:100%;height:80%;justify-self:center}
  .detail-dialog--tablet .mission-identity__data{display:contents}
+ .detail-dialog--tablet .mission-identity__data>.profile-role{grid-column:2;grid-row:1}
+ .detail-dialog--tablet .mission-profile{grid-row:1/4}
+ .detail-dialog--tablet .mission-identity .status{grid-row:2}
+ .detail-dialog--tablet .mission-name{grid-row:3}
+ .detail-dialog--tablet .mission-operational-data{grid-row:4}
  .detail-dialog--tablet .mission-log ol{grid-template-columns:minmax(100px,.85fr) minmax(0,1.15fr)}
  .detail-dialog--tablet .mission-log time{white-space:normal}
 }
