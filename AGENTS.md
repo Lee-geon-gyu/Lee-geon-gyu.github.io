@@ -1,14 +1,26 @@
 # Prototype Instructions
 
-## Printed stationery finish for the contact card, 2026-10-18
+## Ring-bound contact notebook and filled pen cup, 2026-10-18
 
-Keep every existing contact string and the approved layout, but make the
-card feel like printed stationery: a subtly warm white paper face, static
-monochrome grain, a fine outer edge and inset ink frame with restrained corner
-accents, 6px corners and layered paper-edge shadows. Retain black text, minimum
-16px copy, plain phone/email details, social-link feedback and the clear scene
-backdrop. Decoration must not intercept input or cover copy at phone sizes.
-Refresh the matching physical card face; retain its dimensions and motion.
+Undo the previous paper grain, inset frame and layered card finish, restoring
+the clean white contact page with all its existing content and selective links.
+Replace the business-card prop with a small notebook, initially covered, with
+one metal ring through a real upper-left punch. On nearby E/click the cover
+turns around the ring before the contact page continues into its live reader.
+Closing reverses the same motion and closes the cover on the desk. Cancellation,
+Escape, reset and reduced motion must restore the prop and standing pose without
+late completion. Keep the same contact progress ID, but call the object
+"연락처 노트" in quests, hints and the guide. The reader retains one small binding
+ring, plain white background, black text, minimum 16px copy and clear room backdrop.
+The restored contact capture supplies the unchanged page; binding and cover are
+separate geometry/decorations rather than printed into that face.
+
+Make the upper writing desk's existing ceramic cup genuinely hollow, including
+an inner wall, open mouth and recessed bottom. Place exactly three distinct
+writing tools inside it, with modest varied lean. Build the vessel and tools
+in the native furniture source and regenerate its matching indirect lightmap
+and sharp runtime architecture together. Preserve all other furniture, lighting,
+navigation, profile/project readers and queued completion scans.
 
 ## White contact card with readable copy and selective links, 2026-10-18
 

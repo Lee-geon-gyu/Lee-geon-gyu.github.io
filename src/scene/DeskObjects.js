@@ -6,21 +6,23 @@ import {tabletWakeState} from './tabletWake.js';
 export const deskFaces={profile:'assets/desk/profile-screen.png',contact:'assets/desk/contact-face.png'};
 const tabletSize={width:.91,depth:.516,thickness:.018,radius:.028};
 
-function roundedShape(width,height,radius){
+function roundedShape(width,height,radius,hole){
   const shape=new THREE.Shape(),x=-width/2,y=-height/2;
   shape.moveTo(x+radius,y);shape.lineTo(x+width-radius,y);
   shape.quadraticCurveTo(x+width,y,x+width,y+radius);shape.lineTo(x+width,y+height-radius);
   shape.quadraticCurveTo(x+width,y+height,x+width-radius,y+height);shape.lineTo(x+radius,y+height);
   shape.quadraticCurveTo(x,y+height,x,y+height-radius);shape.lineTo(x,y+radius);
-  shape.quadraticCurveTo(x,y,x+radius,y);return shape;
+  shape.quadraticCurveTo(x,y,x+radius,y);
+  if(hole){const cut=new THREE.Path();cut.absarc(hole.x,hole.y,hole.radius,0,Math.PI*2,true);shape.holes.push(cut);}
+  return shape;
 }
-function roundedBody(width,depth,thickness,radius,material){
-  const geometry=new THREE.ExtrudeGeometry(roundedShape(width,depth,radius),{depth:thickness,bevelEnabled:false,curveSegments:6});
+function roundedBody(width,depth,thickness,radius,material,hole){
+  const geometry=new THREE.ExtrudeGeometry(roundedShape(width,depth,radius,hole),{depth:thickness,bevelEnabled:false,curveSegments:12});
   const mesh=new THREE.Mesh(geometry,material);mesh.rotation.x=-Math.PI/2;mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
 }
-function face(texture,width,depth,y,radius=0){
+function face(texture,width,depth,y,radius=0,hole){
   texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;
-  const geometry=radius?new THREE.ShapeGeometry(roundedShape(width,depth,radius),6):new THREE.PlaneGeometry(width,depth);
+  const geometry=radius?new THREE.ShapeGeometry(roundedShape(width,depth,radius,hole),12):new THREE.PlaneGeometry(width,depth);
   // ShapeGeometry uses world-space UVs; normalize them to the captured screen.
   if(radius){const uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/width+.5,uv.getY(i)/depth+.5);}
   const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
@@ -55,14 +57,31 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   const lens=new THREE.Mesh(new THREE.CircleGeometry(.0032,12),new THREE.MeshBasicMaterial({color:0x3c4146}));
   lens.rotation.x=-Math.PI/2;lens.position.set(0,.0183,-.25);tablet.add(lens);
   const tabletCue=outline(tablet,.922,.528,.019);
-  const card=new THREE.Group();card.name='Interactive_Contact_Card';card.position.set(-2.8+garden.library.deskShift[0],upperFloor+.846,-1.45+garden.library.deskShift[1]);card.rotation.y=.08;
+  const card=new THREE.Group();card.name='Interactive_Contact_Notebook';card.position.set(-2.8+garden.library.deskShift[0],upperFloor+.846,-1.45+garden.library.deskShift[1]);card.rotation.y=.08;
   const cardDepth=.44*519/760;
-  card.add(roundedBody(.44,cardDepth,.006,.0035,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82})));
-  const printedCard=face(contactFace,.438,cardDepth-.002,.0062,.003);printedCard.name='Contact_Card_Face';card.add(printedCard);
-  const cardCue=outline(card,.452,cardDepth+.012,.007);
+  const hole={x:-.208,y:cardDepth/2-.013,radius:.0055};
+  const paper=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.78});
+  for(let i=0;i<3;i++){
+    const page=roundedBody(.44,cardDepth,.0028,.008,paper,hole);page.position.y=i*.003;card.add(page);
+  }
+  const printedCard=face(contactFace,.438,cardDepth-.002,.009,.007,hole);printedCard.name='Contact_Note_Face';card.add(printedCard);
+  // The punched cover follows the circular path of the single top-left ring.
+  // Its hole starts below the axis and ends above it when folded behind the note.
+  const hinge=new THREE.Group();hinge.name='Contact_Note_Cover_Pivot';hinge.position.set(0,.034,-cardDepth/2+.013);card.add(hinge);
+  const cover=new THREE.Group();cover.position.set(0,-.022,cardDepth/2-.013);hinge.add(cover);
+  const coverStock=new THREE.MeshStandardMaterial({color:0x25332e,roughness:.86});
+  const coverBody=roundedBody(.444,cardDepth+.004,.004,.008,coverStock,hole);coverBody.name='Contact_Note_Closed_Cover';cover.add(coverBody);
+  const silver=new THREE.MeshStandardMaterial({color:0xc8cac6,metalness:.92,roughness:.24});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.023,.0028,10,48),silver);
+  ring.name='Contact_Note_Single_Ring';ring.rotation.y=Math.PI/2;ring.position.set(hole.x,.034,-cardDepth/2+.013);ring.castShadow=ring.receiveShadow=true;card.add(ring);
+  // A small inset tab identifies a closed notebook without printing contact data.
+  const tab=new THREE.Mesh(new THREE.BoxGeometry(.075,.0008,.006),new THREE.MeshStandardMaterial({color:0xc5c9b9,roughness:.65}));
+  tab.position.set(-.13,.0045,.061);cover.add(tab);
+  const cardCue=outline(card,.452,cardDepth+.012,.017);
+  const setCover=value=>{hinge.rotation.x=value>0?-Math.PI*THREE.MathUtils.clamp(value,0,1):0;};
   const entries=[
     {id:'profile',kind:'tablet',root:tablet,floor:0,focus:new THREE.Vector3(0,.018,0),size:tabletSize,cue:tabletCue,setPower:value=>{const state=tabletWakeState(value);screen.material.color.setScalar(state.power);wake.set(state.width,state.height,state.line);}},
-    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.006,0),size:{width:.44,depth:cardDepth,thickness:.006},cue:cardCue},
+    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.009,0),size:{width:.44,depth:cardDepth,thickness:.009},cue:cardCue,setCover,handoff:.72,duration:2.25},
   ];
   for(const entry of entries){entry.meshes=[];entry.root.traverse(mesh=>{if(mesh.isMesh&&mesh.material!==entry.cue.material){mesh.userData.contentId=entry.id;entry.meshes.push(mesh);}});}
   return entries;

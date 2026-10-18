@@ -29,6 +29,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
     const entry=availableEntry(id);if(!entry)return false;
     if(entry.kind==='seat'){const seated=controller.sit(entry.seat);if(seated){nearby='';callbacks.onNearby?.('');}return seated;}
     if(!timeline.begin(id))return false;
+    timeline.duration=reducedMotion?.18:entry.duration??1.55;
     active=entry;controller.setPaused(true);
     origin={position:camera.position.clone(),quaternion:camera.quaternion.clone()};
     point.copy(entry.focus);entry.root.localToWorld(point);
@@ -43,6 +44,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
   }
   function restore(){
     active?.setPower?.(0);
+    active?.setCover?.(0);
     if(active&&rest){active.root.position.copy(rest.position);active.root.quaternion.copy(rest.quaternion);active.root.scale.copy(rest.scale);active.root.visible=rest.visible;}
     if(origin){camera.position.copy(origin.position);camera.quaternion.copy(origin.quaternion);}
     active=null;origin=null;rest=null;destination=null;revealed=false;publish(null);timeline.reset();controller.setPaused(false);callbacks.onPresentation?.('');
@@ -56,6 +58,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
       camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
     }
     active.setPower?.(ease((p-.22)/.6));
+    active.setCover?.(ease((p-.16)/.50));
     if(['tablet','card','project'].includes(active.kind)){
       const project=active.kind==='project',lift=project?ease(p/.72):reveal;
       const scale=active.root.parent.getWorldScale(new THREE.Vector3());
@@ -72,9 +75,9 @@ export function createContentInteraction({camera,controller,entries,targets,call
     }
     // The same timeline drives the physical approach and the live reader.
     // Mount while still moving, then expand from the actual projected surface.
-    const handoff=p>=DETAIL_HANDOFF;
-    active.root.visible=rest.visible&&p<DETAIL_HANDOFF+.18;
-    publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,power:ease((p-.22)/.6),corners:projectPresentationSurface(active,camera)});
+    const handoffStart=active.handoff??DETAIL_HANDOFF,handoff=p>=handoffStart;
+    active.root.visible=rest.visible&&p<handoffStart+.18;
+    publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,handoff:handoffStart,power:ease((p-.22)/.6),corners:projectPresentationSurface(active,camera)});
     if(handoff&&!revealed&&timeline.phase!=='closing'){revealed=true;callbacks.onReveal?.(active.id,active.kind);}
     if(event==='open')callbacks.onOpen(active.id,active.kind);
   }

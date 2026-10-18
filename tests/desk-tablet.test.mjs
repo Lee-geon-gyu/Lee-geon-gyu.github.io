@@ -22,8 +22,8 @@ test('The actual tablet is dark on the desk and uses the same UI face when power
   tablet.setPower(.4);assert.ok(screen.material.color.r>0&&screen.material.color.r<1);
   tablet.setPower(1);assert.equal(screen.material.color.getHex(),0xffffff);
   tablet.setPower(0);assert.equal(screen.material.color.getHex(),0);
-  assert.equal(card.root.getObjectByName('Contact_Card_Face').material.map,contactFace);
-  assert.equal(card.root.getObjectByName('Contact_Card_Face').material.toneMapped,false);
+  assert.equal(card.root.getObjectByName('Contact_Note_Face').material.map,contactFace);
+  assert.equal(card.root.getObjectByName('Contact_Note_Face').material.toneMapped,false);
   assert.ok(tablet.meshes.every(mesh=>mesh.userData.contentId==='profile'));
   assert.ok(card.meshes.every(mesh=>mesh.userData.contentId==='contact'));
   const bounds=new THREE.Box3().setFromObject(tablet.root).getSize(new THREE.Vector3());

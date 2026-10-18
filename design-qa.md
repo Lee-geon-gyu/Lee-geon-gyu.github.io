@@ -1,5 +1,26 @@
 # Sunset, varied courtyard planting and monochrome glass
 
+## Contact notebook revision, 2026-10-18
+
+- Restored the prior clean white contact page, preserving every original string,
+  plain phone/email details, both original social links and the full legal rule.
+  Added a single upper-left binding, a genuinely punched physical cover and a
+  reversible ring-centered turn before the continuous reader expansion.
+- Rebuilt the existing native ceramic desk cup with an open mouth, an inner wall
+  and recessed bottom, containing three distinct writing tools. Native and Draco
+  runtime ray probes both measured a 0.134m interior depth and found all three tips.
+  Regenerated architecture, matching denoised indirect map and sharp runtime model;
+  source-resolution 2048px architecture textures remain intact.
+- `npm test`: 90/90 passed, including notebook occlusion, open/reverse/cancel/reset,
+  delayed handoff, phone fit and reduced motion. Production build passed.
+- Browser plugin not available; used the built-in in-app browser bridge at
+  localhost:4173. Verified desktop 1280x720 and mobile 360x670, E/click, close/Escape,
+  pre-read cancellation, reopened mobile animation and reset to 0/3. No relevant
+  console warnings/errors or framework overlay. Contact text remains at least
+  16px; the phone sheet is 328x625 with no horizontal overflow or binding overlap.
+- Actual opening/closing frames, desktop/phone readers and the closed notebook
+  beside the filled cup were captured outside the repository as QA evidence.
+
 final result: passed, with initial-load and viewport-capture limitations documented below.
 
 ## Current revision

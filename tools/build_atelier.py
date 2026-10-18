@@ -861,7 +861,54 @@ box('Upper_Writing_Desk',(-2.98,upper+.79,-1.55),(2.2,.08,.78),porcelain,.022)
 for x in [-3.95,-2.01]:
     for z in [-1.86,-1.23]:box('Upper_Desk_Leg',(x,upper+.375,z),(.065,.75,.065),blacksteel,.008)
 for i in range(5):box('Upper_Desk_Book',(-3.6,upper+.85+i*.026,-1.5),(.33,.024,.25),book_mats[i],.003)
-cylinder('Upper_Pencil_Cup',(-2.14,upper+.89,-1.7),.07,.15,ceramic)
+# A ceramic vessel with a real inner wall and recessed floor, open at the rim.
+# The profile closes underneath, never across the mouth.
+cup_x,cup_z=-2.14,-1.7
+cup_profile=[(0,upper+.815),(.065,upper+.815),(.07,upper+.820),
+             (.07,upper+.960),(.067,upper+.965),(.059,upper+.965),
+             (.057,upper+.960),(.057,upper+.831),(0,upper+.831)]
+cup_segments=48
+cup_vertices=[(cup_x+r*math.cos(i*math.tau/cup_segments),y,
+               cup_z+r*math.sin(i*math.tau/cup_segments))
+              for r,y in cup_profile for i in range(cup_segments)]
+cup_faces=[]
+for level in range(len(cup_profile)-1):
+    for i in range(cup_segments):
+        j=(i+1)%cup_segments
+        # crafted_mesh converts the shared Y-up coordinates to Blender Z-up.
+        cup_faces.append((level*cup_segments+i,(level+1)*cup_segments+i,
+                          (level+1)*cup_segments+j,level*cup_segments+j))
+cup=crafted_mesh('Upper_Pencil_Cup',cup_vertices,cup_faces,ceramic)
+for polygon in cup.data.polygons:polygon.use_smooth=True
+
+def writing_part(name,base,axis,start,end,radius,mat,top_radius=None,vertices=16):
+    center=Vector(base)+axis*((start+end)/2)
+    part=cylinder(name,tuple(center),radius,end-start,mat,radius_top=top_radius,vertices=vertices)
+    part.rotation_euler=Vector(xyz(tuple(axis))).to_track_quat('Z','Y').to_euler()
+    part.modifiers['Small_Rounded_Lip'].width=min(.0008,radius*.15)
+    return part
+
+# Three distinct tools, with their lower ends inside the vessel and tips up.
+for index,(dx,dz,tilt_x,tilt_z,length) in enumerate([
+        (-.025,-.015,-.065,-.025,.300),(.018,-.019,.075,-.035,.280),
+        (.004,.023,.025,.085,.315)]):
+    base=(cup_x+dx,upper+.832,cup_z+dz)
+    axis=Vector((tilt_x,1,tilt_z)).normalized()
+    name='Upper_Writing_Tool_'+str(index+1)
+    if index==0:
+        writing_part(name+'_Graphite_Pen',base,axis,0,length-.025,.007,blacksteel)
+        writing_part(name+'_Metal_Crown',base,axis,length-.025,length-.010,.007,metal)
+        writing_part(name+'_Push_Button',base,axis,length-.010,length,.0045,blacksteel)
+        clip_base=Vector(base)+Vector((.008,0,0))
+        writing_part(name+'_Clip',clip_base,axis,length-.073,length-.023,.0018,metal,vertices=8)
+    elif index==1:
+        writing_part(name+'_Ivory_Pencil',base,axis,0,length-.027,.0065,lacquer)
+        writing_part(name+'_Chrome_Nose',base,axis,length-.027,length-.005,.0065,metal,top_radius=.0018)
+        writing_part(name+'_Lead',base,axis,length-.005,length,.0012,charcoal)
+    else:
+        writing_part(name+'_Wooden_Pencil',base,axis,0,length-.034,.0065,book_mats[0],vertices=6)
+        writing_part(name+'_Sharpened_Wood',base,axis,length-.034,length-.007,.0065,paper,top_radius=.0016,vertices=6)
+        writing_part(name+'_Graphite_Tip',base,axis,length-.007,length,.0016,charcoal,top_radius=.0001,vertices=6)
 cylinder('Upper_Ceramic_Vase',(-3.95,upper+.99,-1.76),.105,.32,whiteceramic,radius_top=.07)
 box('Upper_Jute_Rug',(-3.08,upper+.014,-.91),(2.40,.022,1.65),jute,.004)
 box('Upper_Chair_Seat',(-3.1,upper+.44,-.45),(.69,.17,.69),leather,.065)

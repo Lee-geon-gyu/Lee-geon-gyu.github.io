@@ -49,9 +49,9 @@ export function App(){
   const reset=()=>{closingRef.current=false;setClosing(false);setDetail(null);setControlsOpen(false);const empty=new Set();sessionRef.current.viewed=empty;setViewed(empty);setQuestScans([]);setGuideTarget('');sceneRef.current?.setViewed(empty);sceneRef.current?.reset();setNearby('');setPresentation('');setWaterActive(false);setSeated(false);};
   const totals=counts(viewed,content?.projects??[]),movement=(x,z)=>sceneRef.current?.touch(x,z),projectCount=content?.projects.length??0;
   const nearbySeat=['terrace-bench','library-sofa'].includes(nearby);
-  const nearbyTitle=nearby==='terrace-bench'?'벤치에 앉기':nearby==='library-sofa'?'소파에 앉기':nearby==='profile'?'책상 위의 프로필 태블릿':nearby==='contact'?'책상 위의 명함':content?.projects.find(p=>p.id===nearby)?.title;
+  const nearbyTitle=nearby==='terrace-bench'?'벤치에 앉기':nearby==='library-sofa'?'소파에 앉기':nearby==='profile'?'책상 위의 프로필 태블릿':nearby==='contact'?'책상 위의 연락처 노트':content?.projects.find(p=>p.id===nearby)?.title;
   return <main className={`portfolio-world ${presentation?'is-presenting':''}`} aria-label="오후의 공방과 수영장 테라스 포트폴리오">
-    <canvas ref={canvasRef} className="world-canvas" aria-label="3D 공간. WASD 이동, Shift 달리기, Ctrl 앉기, Space 점프와 물속 상승. 마우스 드래그로 둘러보기. 태블릿, 작업물, 명함, 벤치에 가까이 가서 E키 또는 클릭으로 상호작용하세요." tabIndex={ready&&!loadingVisible?0:-1}/>
+    <canvas ref={canvasRef} className="world-canvas" aria-label="3D 공간. WASD 이동, Shift 달리기, Ctrl 앉기, Space 점프와 물속 상승. 마우스 드래그로 둘러보기. 태블릿, 작업물, 연락처 노트, 벤치에 가까이 가서 E키 또는 클릭으로 상호작용하세요." tabIndex={ready&&!loadingVisible?0:-1}/>
     {ready&&!loadingVisible?<>
       <ControlGuide open={controlsOpen} onOpen={()=>setControlsOpen(true)} onClose={closeControls} disabled={Boolean(presentation)}/>
       <QuestPanel totals={totals} projectCount={projectCount} scanIds={questScans} active={!detail&&!presentation&&!controlsOpen} onScanEnd={scanEnded}/>

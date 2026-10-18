@@ -7,7 +7,7 @@ const bindings=[
   {id:'crouch',keys:['Ctrl'],title:'앉기',description:'누르고 있는 동안 몸을 낮춰요'},
   {id:'jump',keys:['Space'],title:'점프 / 물속 상승',description:'물속에서는 길게 눌러 떠올라요'},
   {id:'look',title:'시점 돌리기',description:'마우스를 누른 채 드래그하세요'},
-  {id:'interact',keys:['E'],title:'상호작용',description:'태블릿·액자·명함을 살펴보거나 벤치에 앉아요'},
+  {id:'interact',keys:['E'],title:'상호작용',description:'태블릿·액자·연락처 노트를 살펴보거나 벤치에 앉아요'},
   {id:'seat',keys:['E','Space'],title:'벤치에서 일어나기',description:'이동키로도 일어날 수 있어요'},
   {id:'close',keys:['Esc'],title:'닫기 / 취소',description:'상세 화면과 가이드를 닫아요'},
 ];

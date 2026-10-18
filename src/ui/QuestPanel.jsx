@@ -13,7 +13,7 @@ const getServerMobileLayout=()=>false;
 const quests=[
   ['profile','프로필 살펴보기','왼쪽 방의 프로필 태블릿',1],
   ['portfolio','작업물 감상하기','오른쪽 방의 작업 전시',0],
-  ['contact','연락처 확인하기','2층 책상 위의 명함',1],
+  ['contact','연락처 확인하기','2층 책상 위 노트',1],
 ];
 
 export function QuestPanel({totals,projectCount,scanIds,active,onScanEnd}) {

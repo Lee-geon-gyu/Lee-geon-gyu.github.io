@@ -15,7 +15,7 @@ export function quadTransform(points,width,height){
 }
 
 export function readerMotion(frame,box,viewport){
-  const expansion=detailExpansion(frame.progress),opacity=detailOpacity(frame.progress);
+  const expansion=detailExpansion(frame.progress,frame.handoff),opacity=detailOpacity(frame.progress,frame.handoff);
   if(expansion===1)return {transform:'none',opacity:1,expansion};
   const end=[{x:0,y:0},{x:box.width,y:0},{x:box.width,y:box.height},{x:0,y:box.height}];
   const corners=frame.corners.map((point,index)=>({
