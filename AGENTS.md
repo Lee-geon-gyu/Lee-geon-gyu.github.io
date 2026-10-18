@@ -1,5 +1,18 @@
 # Prototype Instructions
 
+## Complete cover fold and Letter title, 2026-10-18
+
+The user rejected a cover that appeared to stop partway behind the note and the
+tall oval binding left in the reader. Turn the cover all the way beneath the
+paper stack, leave a visible completed pose before expanding the reader, and
+reverse that exact movement on close/cancel/reset. Keep one small shaded metal
+loop visibly threading the upper-left corner without overlapping CONTACT, on
+desktop and mobile. Add only "Letter" to the closed cover in refined script,
+with a restrained warm gold foil finish, like a book title. Lift the closed
+cover into view before turning it, so the outlined title can be seen. The title
+travels with its physical cover; retain the clean white reader, all content and
+the filled pen cup. No native architecture or lighting changes are needed.
+
 ## Ring-bound contact notebook and filled pen cup, 2026-10-18
 
 Undo the previous paper grain, inset frame and layered card finish, restoring

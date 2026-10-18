@@ -3,7 +3,7 @@ import garden from './garden-layout.json' with {type:'json'};
 import {tabletWakeState} from './tabletWake.js';
 
 // Captured from the actual DetailView, including its locally hosted font.
-export const deskFaces={profile:'assets/desk/profile-screen.png',contact:'assets/desk/contact-face.png'};
+export const deskFaces={profile:'assets/desk/profile-screen.png',contact:'assets/desk/contact-face.png',coverTitle:'assets/desk/letter-title.svg'};
 const tabletSize={width:.91,depth:.516,thickness:.018,radius:.028};
 
 function roundedShape(width,height,radius,hole){
@@ -35,7 +35,7 @@ function outline(parent,width,depth,y){
   }
   parent.add(group);return {group,material};
 }
-export function createDeskObjects({profileScreen,contactFace},upperFloor){
+export function createDeskObjects({profileScreen,contactFace,contactTitle},upperFloor){
   // Crop in UV space to the actual screen/card bounds of the 1280x720 capture.
   profileScreen.offset.set(18/1280,18/720);profileScreen.repeat.set(1244/1280,684/720);
   contactFace.offset.set(260/1280,100.5/720);contactFace.repeat.set(760/1280,519/720);
@@ -66,7 +66,7 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   }
   const printedCard=face(contactFace,.438,cardDepth-.002,.009,.007,hole);printedCard.name='Contact_Note_Face';card.add(printedCard);
   // The punched cover follows the circular path of the single top-left ring.
-  // Its hole starts below the axis and ends above it when folded behind the note.
+  // Continue through a complete turn, settling the cover beneath the paper stack.
   const hinge=new THREE.Group();hinge.name='Contact_Note_Cover_Pivot';hinge.position.set(0,.034,-cardDepth/2+.013);card.add(hinge);
   const cover=new THREE.Group();cover.position.set(0,-.022,cardDepth/2-.013);hinge.add(cover);
   const coverStock=new THREE.MeshStandardMaterial({color:0x25332e,roughness:.86});
@@ -74,14 +74,23 @@ export function createDeskObjects({profileScreen,contactFace},upperFloor){
   const silver=new THREE.MeshStandardMaterial({color:0xc8cac6,metalness:.92,roughness:.24});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.023,.0028,10,48),silver);
   ring.name='Contact_Note_Single_Ring';ring.rotation.y=Math.PI/2;ring.position.set(hole.x,.034,-cardDepth/2+.013);ring.castShadow=ring.receiveShadow=true;card.add(ring);
-  // A small inset tab identifies a closed notebook without printing contact data.
-  const tab=new THREE.Mesh(new THREE.BoxGeometry(.075,.0008,.006),new THREE.MeshStandardMaterial({color:0xc5c9b9,roughness:.65}));
-  tab.position.set(-.13,.0045,.061);cover.add(tab);
+  if(contactTitle){
+    contactTitle.colorSpace=THREE.SRGBColorSpace;contactTitle.anisotropy=8;
+    const foil=new THREE.MeshStandardMaterial({map:contactTitle,color:0xddc58e,metalness:.45,roughness:.4,transparent:true,alphaTest:.01,depthWrite:false});
+    const title=new THREE.Mesh(new THREE.PlaneGeometry(.245,.092),foil);
+    title.name='Contact_Note_Cover_Title';title.rotation.x=-Math.PI/2;title.position.set(0,.0046,-.012);cover.add(title);
+    const flourish=new THREE.Mesh(new THREE.BoxGeometry(.06,.0004,.0008),foil.clone());
+    flourish.material.map=null;flourish.material.transparent=false;flourish.position.set(0,.0045,.052);cover.add(flourish);
+  }
   const cardCue=outline(card,.452,cardDepth+.012,.017);
-  const setCover=value=>{hinge.rotation.x=value>0?-Math.PI*THREE.MathUtils.clamp(value,0,1):0;};
+  const setCover=value=>{
+    const turn=THREE.MathUtils.clamp(value,0,1),settle=THREE.MathUtils.smoothstep(turn,.5,1);
+    hinge.rotation.x=turn>0?-Math.PI*2*turn:0;
+    hinge.position.y=.034-.023*settle;
+  };
   const entries=[
     {id:'profile',kind:'tablet',root:tablet,floor:0,focus:new THREE.Vector3(0,.018,0),size:tabletSize,cue:tabletCue,setPower:value=>{const state=tabletWakeState(value);screen.material.color.setScalar(state.power);wake.set(state.width,state.height,state.line);}},
-    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.009,0),size:{width:.44,depth:cardDepth,thickness:.009},cue:cardCue,setCover,handoff:.72,duration:2.25},
+    {id:'contact',kind:'card',root:card,floor:upperFloor,focus:new THREE.Vector3(0,.009,0),size:{width:.44,depth:cardDepth,thickness:.009},cue:cardCue,setCover,handoff:.84,duration:2.8},
   ];
   for(const entry of entries){entry.meshes=[];entry.root.traverse(mesh=>{if(mesh.isMesh&&mesh.material!==entry.cue.material){mesh.userData.contentId=entry.id;entry.meshes.push(mesh);}});}
   return entries;

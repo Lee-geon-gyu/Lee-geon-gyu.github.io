@@ -58,9 +58,9 @@ export function createContentInteraction({camera,controller,entries,targets,call
       camera.position.lerpVectors(origin.position,destination.position,approach);camera.quaternion.slerpQuaternions(origin.quaternion,destination.quaternion,approach);
     }
     active.setPower?.(ease((p-.22)/.6));
-    active.setCover?.(ease((p-.16)/.50));
+    active.setCover?.(ease((p-.22)/.46));
     if(['tablet','card','project'].includes(active.kind)){
-      const project=active.kind==='project',lift=project?ease(p/.72):reveal;
+      const project=active.kind==='project',lift=project?ease(p/.72):active.setCover?ease(p/.68):reveal;
       const scale=active.root.parent.getWorldScale(new THREE.Vector3());
       const worldScale=Math.max(scale.x,scale.y,scale.z),width=(active.size?.width??.44)*worldScale;
       const lens=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));

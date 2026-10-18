@@ -1,5 +1,26 @@
 # Sunset, varied courtyard planting and monochrome glass
 
+## Letter cover and binding correction, 2026-10-18
+
+- The closed notebook lifts before turning. Its cover now completes a full
+  turn and settles entirely below the paper stack, with a visible finished
+  pose before the reader expands. Close, cancellation, reset and reduced motion
+  retain the same reversible scene timeline.
+- Replaced the tall oval/black center with a smaller shaded corner loop,
+  extending above the page and keeping clear of CONTACT. Added an outlined
+  Segoe Script "Letter" title in warm gold on the physical moving cover.
+- Ten focused notebook/tablet/frame motion tests passed, including actual
+  cover occlusion, its completed position beneath the page, the closed lift,
+  delayed reader handoff and restoration on desktop/phone/reduced motion.
+  Production build passed. All native architecture, lighting and cup assets
+  remain unchanged in this revision.
+- Checked the live reader at 1280x720 and 360x670 through the in-app browser:
+  the loop stays clear of the heading, the phone page remains 328x625 with
+  no horizontal overflow, all original copy/links remain and console errors
+  are absent. Rechecked the final closed lift, complete fold, reading pose and
+  Escape return at 960x640. Captured actual cover movement and desktop/mobile readers
+  outside the repository. Browser plugin not available; used the built-in bridge.
+
 ## Contact notebook revision, 2026-10-18
 
 - Restored the prior clean white contact page, preserving every original string,

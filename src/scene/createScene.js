@@ -103,7 +103,7 @@ export async function createScene(canvas,content,callbacks,signal){
       textures.loadAsync(runtimeTexture('book-spines.png')),
       textures.loadAsync(runtimeTexture('ivory-marble.png')),
       gltf.loadAsync(asset('assets/runtime/garden.glb')),
-      Promise.all([textures.loadAsync(asset(deskFaces.profile)),textures.loadAsync(asset(deskFaces.contact))]),
+      Promise.all([textures.loadAsync(asset(deskFaces.profile)),textures.loadAsync(asset(deskFaces.contact)),textures.loadAsync(asset(deskFaces.coverTitle))]),
       textures.loadAsync(runtimeTexture('foliage-light-mask.png')),
       textures.loadAsync(runtimeTexture('pool-caustics.png')),
     ]);
@@ -303,7 +303,7 @@ export async function createScene(canvas,content,callbacks,signal){
       const root=frame(project.id,printTexture(project,projectImages[index]),item.slot);root.visible=page===0;
       exhibits.push({root,page});contentEntries.push({id:project.id,kind:'project',root,floor:0,size:item.slot,focus:new THREE.Vector3(0,0,.03)});
     }
-    const deskObjects=createDeskObjects({profileScreen:deskTextures[0],contactFace:deskTextures[1]},space.upperFloor);
+    const deskObjects=createDeskObjects({profileScreen:deskTextures[0],contactFace:deskTextures[1],contactTitle:deskTextures[2]},space.upperFloor);
     for(const entry of deskObjects){scene.add(entry.root);interactables.push(...entry.meshes);cues.set(entry.id,[entry.cue]);entry.proximity=new THREE.Vector3(0,.03,0);contentEntries.push(entry);}
     function setGalleryPage(page){galleryPage=Math.max(0,Math.min(Math.max(0,pages.length-1),page));for(const exhibit of exhibits)exhibit.root.visible=exhibit.page===galleryPage;callbacks.onGallery?.({page:galleryPage,total:pages.length,count:content.projects.length});}
     setGalleryPage(0);
