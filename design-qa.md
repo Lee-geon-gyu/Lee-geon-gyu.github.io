@@ -1,5 +1,33 @@
 # Sunset, varied courtyard planting and monochrome glass
 
+## One threaded silver notebook ring, 2026-10-18
+
+- Replaced the independent reader-loop drawing with projections of the same
+  elongated torus used by the physical notebook. The ring keeps its profile
+  through opening, reading and closing, with neutral silver shading matched
+  across the scene and live reader. The existing Letter cover and full back
+  fold are retained.
+- Positioned the front leg through the actual paper and cover punches; the
+  return leg passes outside the top edge. The live page has a transparent
+  punch and separate front/rear metal layers, so paper genuinely occludes
+  the rear leg. Responsive layout scales the complete profile uniformly and
+  keeps it inside the phone viewport. Stationary projections are reused.
+- Thirteen focused tests passed: notebook motion/restoration, tablet/frame
+  presentation, physical punch crossings, matching projected geometry at the
+  handoff, cached projection invalidation and desktop/phone ring proportions.
+  Production build passed with the existing large-chunk warning.
+- Verified actual opening frames and the settled reader at 1280x720 through
+  the in-app browser bridge (Browser plugin unavailable), then checked 360x670.
+  The phone page is 328x625, its complete ring starts at viewport y=4px,
+  the transparent punch is active and there is no horizontal overflow.
+  Escape removed the reader and both binding layers and restored the nearby
+  notebook interaction. Console warning/error query was empty.
+- Actual evidence is saved outside the repository under
+  C:/Users/user/Documents/Codex/2026-10-13/code/outputs/unified-binding:
+  proof-0.png through proof-14.png, proof-frames.json, desktop-final.png and
+  mobile-final.png. The native room, lighting, pen cup, content and other
+  readers remain unchanged.
+
 ## Letter cover and binding correction, 2026-10-18
 
 - The closed notebook lifts before turning. Its cover now completes a full

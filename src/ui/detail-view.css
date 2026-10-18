@@ -73,8 +73,10 @@
 /* The white contact card keeps the original scene visible behind it. */
 .detail-dialog--card{--contact-inset:34px;overflow:auto}.detail-dialog--card[open]{display:grid;align-items:safe center;justify-items:center;padding:20px}.detail-dialog--card::backdrop{background:transparent;backdrop-filter:none}
 .detail-dialog--card .detail-sheet{position:relative;overflow:visible;width:min(760px,100%);max-width:760px;min-height:0;margin:0;background:#fff;color:#121212;border:1px solid #00000020;border-radius:14px;box-shadow:0 20px 70px #0006;backdrop-filter:none}
-/* A small shaded loop passes through the corner, clear of the CONTACT heading. */
-.detail-dialog--card .detail-sheet::before{content:'';position:absolute;pointer-events:none;left:3px;top:-13px;width:34px;height:38px;z-index:4;background:url('/assets/desk/contact-binding.svg') center/contain no-repeat;filter:drop-shadow(0 1px 1px #0003);opacity:var(--content-backdrop,1)}
+/* Both layers are projections of the scene's same torus, split at the punched paper. */
+.contact-binding{position:absolute;pointer-events:none;overflow:visible;transform-origin:0 0}
+.contact-binding--back{z-index:0;border-radius:14px}.contact-binding--front{z-index:2}
+.detail-dialog--card .detail-sheet.is-threaded::after{content:'';position:absolute;pointer-events:none;left:calc(var(--punch-x) - var(--punch-rx) - 1px);top:calc(var(--punch-y) - var(--punch-ry) - 1px);width:calc(2 * var(--punch-rx) + 2px);height:calc(2 * var(--punch-ry) + 2px);border:1px solid #0003;border-radius:50%;box-shadow:0 1px 1px #fff9;z-index:4}
 .detail-dialog--card .detail-header{background:transparent;backdrop-filter:none;border-bottom:0;padding:20px var(--contact-inset);gap:20px}
 .detail-dialog--card .detail-header h2{font-weight:600}
 .detail-dialog--card .close-button{background:transparent;color:#121212;border-color:#00000040}.detail-dialog--card .close-button:hover{background:#121212;color:#fff}

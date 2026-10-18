@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,useState} from 'react';
 import {X,ArrowLeft,ArrowRight,UserRound,Layers,GraduationCap,Award,Trophy,FileText,Image as ImageIcon} from 'lucide-react';
 import {readerMotion} from './contentMotion.js';
 import {tabletWakeState} from '../scene/tabletWake.js';
+import {createContactBinding} from './contactBinding.js';
 
 const base=import.meta.env.BASE_URL;
 const url=path=>`${base}${path}`;
@@ -57,11 +58,13 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
   if(!title)return;
   const previous=document.activeElement,dialog=dialogRef.current;dialog.showModal();
   const sheet=dialog.querySelector('.detail-sheet'),display=profile?dialog.querySelector('.tablet-display'):null;
+  const binding=contact?createContactBinding(dialog,sheet):null;
   let box,viewport,lastFrame;
   const apply=frame=>{
-   lastFrame=frame;if(!frame){sheet.style.opacity='0';return;}
+   lastFrame=frame;if(!frame){sheet.style.opacity='0';binding?.hide();return;}
    const motion=readerMotion(frame,box,viewport);
    sheet.style.transform=motion.transform;sheet.style.opacity=String(motion.opacity);
+   if(binding?.apply(frame,box,motion))sheet.style.opacity='1';
    sheet.inert=frame.phase!=='reading';dialog.dataset.motion=frame.phase;
    dialog.style.setProperty('--content-backdrop',String(motion.expansion));
    if(display){
@@ -88,7 +91,7 @@ export function Detail({id,content,onClose,onOpened,closing,connectMotion}){
    }
   };
   dialog.addEventListener('keydown',onKey);
-  return()=>{disconnect?.();observer.disconnect();dialog.removeEventListener('keydown',onKey);dialog.close();if(previous?.isConnected)previous.focus();else document.querySelector('canvas')?.focus();};
+  return()=>{disconnect?.();observer.disconnect();binding?.dispose();dialog.removeEventListener('keydown',onKey);dialog.close();if(previous?.isConnected)previous.focus();else document.querySelector('canvas')?.focus();};
  },[id,onClose,onOpened,connectMotion]);
  if(!title)return null;
  return <dialog ref={dialogRef} className={`detail-dialog detail-dialog--tracked detail-dialog--${profile?'tablet':contact?'card':'artwork'}${closing?' is-closing':''}`} aria-labelledby="detail-title" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>

@@ -45,6 +45,7 @@ export function createContentInteraction({camera,controller,entries,targets,call
   function restore(){
     active?.setPower?.(0);
     active?.setCover?.(0);
+    active?.binding?.setReaderActive(false);
     if(active&&rest){active.root.position.copy(rest.position);active.root.quaternion.copy(rest.quaternion);active.root.scale.copy(rest.scale);active.root.visible=rest.visible;}
     if(origin){camera.position.copy(origin.position);camera.quaternion.copy(origin.quaternion);}
     active=null;origin=null;rest=null;destination=null;revealed=false;publish(null);timeline.reset();controller.setPaused(false);callbacks.onPresentation?.('');
@@ -76,9 +77,12 @@ export function createContentInteraction({camera,controller,entries,targets,call
     // The same timeline drives the physical approach and the live reader.
     // Mount while still moving, then expand from the actual projected surface.
     const handoffStart=active.handoff??DETAIL_HANDOFF,handoff=p>=handoffStart;
-    active.root.visible=rest.visible&&p<handoffStart+.18;
-    publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,handoff:handoffStart,power:ease((p-.22)/.6),corners:projectPresentationSurface(active,camera)});
-    if(handoff&&!revealed&&timeline.phase!=='closing'){revealed=true;callbacks.onReveal?.(active.id,active.kind);}
+    active.root.visible=rest.visible&&p<(active.binding?handoffStart:Math.min(1,handoffStart+.18));
+    active.binding?.setReaderActive(handoff);
+    const corners=projectPresentationSurface(active,camera);
+    publish({id:active.id,kind:active.kind,phase:timeline.phase,progress:p,handoff:handoffStart,power:ease((p-.22)/.6),corners,binding:handoff?active.binding?.project(active.root,camera):undefined});
+    const readerReady=p>=handoffStart-(active.binding?.04:0);
+    if(readerReady&&!revealed&&timeline.phase!=='closing'){revealed=true;callbacks.onReveal?.(active.id,active.kind);}
     if(event==='open')callbacks.onOpen(active.id,active.kind);
   }
   function updateNearby(){

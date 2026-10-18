@@ -1,5 +1,18 @@
 # Prototype Instructions
 
+## One silver ring genuinely threaded through the note, 2026-10-18
+
+Use the elongated physical ring from the user's first attachment throughout
+opening, reading and closing, with the neutral silver finish of the second.
+Do not swap it for a separate corner-loop illustration. The same torus geometry
+must supply the scene mesh and projected reader metal, with matching perspective
+at the handoff. Its front leg crosses a real paper punch and its return passes
+outside the top edge. Split the reader ring at the paper plane: rear metal is
+covered by the sheet except through its transparent hole, front metal remains
+above it. Keep a subtle punched-paper edge, readable heading and the same ring
+profile on phones. Preserve the Letter cover, complete back fold, content,
+links, pen cup and other scene assets. This supersedes the independent SVG loop.
+
 ## Complete cover fold and Letter title, 2026-10-18
 
 The user rejected a cover that appeared to stop partway behind the note and the

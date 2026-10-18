@@ -51,6 +51,7 @@ test('The notebook turns before its continuous reader handoff and closes along t
   motion.step(duration*.28);assert.equal(pivot.rotation.x,-Math.PI*2);assert.deepEqual(events,[]);
   assert.equal(note.root.visible,true,'the fully folded cover stays visible before the reader takes over');
   motion.step(duration*.18);assert.deepEqual(events,[['reveal','contact']]);
+  assert.equal(note.root.visible,false);assert.ok(frames.at(-1).binding.front.length>0&&frames.at(-1).binding.back.length>0);
   assert.equal(frames.at(-1).handoff,.84);
   const box={x:20,y:20,width:760,height:519},viewport={width:1280,height:720};
   assert.equal(readerMotion({...frames.at(-1),progress:.84},box,viewport).opacity,0);
@@ -61,7 +62,7 @@ test('The notebook turns before its continuous reader handoff and closes along t
   assert.ok(pivot.rotation.x<0&&pivot.rotation.x>-Math.PI*2,'the cover turns back while returning');
   motion.step(1);
   const restored=()=>{
-   assert.equal(pivot.rotation.x,0);assert.equal(pivot.position.y,.034);assert.equal(note.root.visible,true);assert.equal(controller.paused,false);
+   assert.equal(pivot.rotation.x,0);assert.equal(pivot.position.y,.034);assert.equal(note.root.visible,true);assert.equal(note.binding.mesh.visible,true);assert.equal(controller.paused,false);
    assert.deepEqual(note.root.position.toArray(),rest.position.toArray());assert.deepEqual(note.root.quaternion.toArray(),rest.quaternion.toArray());assert.deepEqual(note.root.scale.toArray(),rest.scale.toArray());
    assert.deepEqual(camera.position.toArray(),rest.camera.toArray());assert.deepEqual(camera.quaternion.toArray(),rest.view.toArray());
   };
