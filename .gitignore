@@ -1,8 +1,4 @@
 node_modules/
 dist/
-.vite/
+.DS_Store
 *.log
-tools/generated/
-tools/source-assets/
-__pycache__/
-*.py[cod]

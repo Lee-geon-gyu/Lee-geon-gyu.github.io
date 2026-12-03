@@ -1,211 +1,292 @@
-# Sunset, varied courtyard planting and monochrome glass
+# 프로젝트 카테고리 선택 화면
 
-## One threaded silver notebook ring, 2026-10-18
+final result: passed
 
-- Replaced the independent reader-loop drawing with projections of the same
-  elongated torus used by the physical notebook. The ring keeps its profile
-  through opening, reading and closing, with neutral silver shading matched
-  across the scene and live reader. The existing Letter cover and full back
-  fold are retained.
-- Positioned the front leg through the actual paper and cover punches; the
-  return leg passes outside the top edge. The live page has a transparent
-  punch and separate front/rear metal layers, so paper genuinely occludes
-  the rear leg. Responsive layout scales the complete profile uniformly and
-  keeps it inside the phone viewport. Stationary projections are reused.
-- Thirteen focused tests passed: notebook motion/restoration, tablet/frame
-  presentation, physical punch crossings, matching projected geometry at the
-  handoff, cached projection invalidation and desktop/phone ring proportions.
-  Production build passed with the existing large-chunk warning.
-- Verified actual opening frames and the settled reader at 1280x720 through
-  the in-app browser bridge (Browser plugin unavailable), then checked 360x670.
-  The phone page is 328x625, its complete ring starts at viewport y=4px,
-  the transparent punch is active and there is no horizontal overflow.
-  Escape removed the reader and both binding layers and restored the nearby
-  notebook interaction. Console warning/error query was empty.
-- Actual evidence is saved outside the repository under
-  C:/Users/user/Documents/Codex/2026-10-13/code/outputs/unified-binding:
-  proof-0.png through proof-14.png, proof-frames.json, desktop-final.png and
-  mobile-final.png. The native room, lighting, pen cup, content and other
-  readers remain unchanged.
+- Frame 1597882979.png와 Frame 1597882980.png의 1920×1080 시안을 브라우저의 BRANDING 및 REDESIGN 상태와 비교했다. 가운데 제목과 대괄호 안 작업물 수, 위아래 흐린 항목을 확인했다. 기존 고정 헤더와 양쪽 내비게이션, Hero 별빛 배경을 사용했다.
+- Hero에서 내려갈 때 원석이 위로 빠지는 동안 카테고리가 숨겨져 있었다. 도착하면 BRANDING [3]이 나타났고 휠로 REDESIGN [2]으로 이동했다. REDESIGN을 클릭했을 때 원석 하강 뒤 중외제약부터 시작했다.
+- 390×844에서 CLONE CODING과 작업물 수가 화면 안에 들어오고 방향키를 연속으로 눌러도 카테고리 화면이 중앙에 고정되는 것을 확인했다. CLONE CODING을 클릭하면 오렌지 카드가 열렸고, 헤더의 Project는 SWEATIE로 이동했다.
+- 작업물 카테고리 윤곽선은 흰색 39%로 표시된다. 확인한 브라우저 화면에 콘솔 오류와 경고가 없었으며 빌드와 Sites 테스트 4개가 통과했다.
 
-## Letter cover and binding correction, 2026-10-18
+---
 
-- The closed notebook lifts before turning. Its cover now completes a full
-  turn and settles entirely below the paper stack, with a visible finished
-  pose before the reader expands. Close, cancellation, reset and reduced motion
-  retain the same reversible scene timeline.
-- Replaced the tall oval/black center with a smaller shaded corner loop,
-  extending above the page and keeping clear of CONTACT. Added an outlined
-  Segoe Script "Letter" title in warm gold on the physical moving cover.
-- Ten focused notebook/tablet/frame motion tests passed, including actual
-  cover occlusion, its completed position beneath the page, the closed lift,
-  delayed reader handoff and restoration on desktop/phone/reduced motion.
-  Production build passed. All native architecture, lighting and cup assets
-  remain unchanged in this revision.
-- Checked the live reader at 1280x720 and 360x670 through the in-app browser:
-  the loop stays clear of the heading, the phone page remains 328x625 with
-  no horizontal overflow, all original copy/links remain and console errors
-  are absent. Rechecked the final closed lift, complete fold, reading pose and
-  Escape return at 960x640. Captured actual cover movement and desktop/mobile readers
-  outside the repository. Browser plugin not available; used the built-in bridge.
+# Continuous background, persistent titles and visible back control — latest QA
 
-## Contact notebook revision, 2026-10-18
+final result: passed
 
-- Restored the prior clean white contact page, preserving every original string,
-  plain phone/email details, both original social links and the full legal rule.
-  Added a single upper-left binding, a genuinely punched physical cover and a
-  reversible ring-centered turn before the continuous reader expansion.
-- Rebuilt the existing native ceramic desk cup with an open mouth, an inner wall
-  and recessed bottom, containing three distinct writing tools. Native and Draco
-  runtime ray probes both measured a 0.134m interior depth and found all three tips.
-  Regenerated architecture, matching denoised indirect map and sharp runtime model;
-  source-resolution 2048px architecture textures remain intact.
-- `npm test`: 90/90 passed, including notebook occlusion, open/reverse/cancel/reset,
-  delayed handoff, phone fit and reduced motion. Production build passed.
-- Browser plugin not available; used the built-in in-app browser bridge at
-  localhost:4173. Verified desktop 1280x720 and mobile 360x670, E/click, close/Escape,
-  pre-read cancellation, reopened mobile animation and reset to 0/3. No relevant
-  console warnings/errors or framework overlay. Contact text remains at least
-  16px; the phone sheet is 328x625 with no horizontal overflow or binding overlap.
-- Actual opening/closing frames, desktop/phone readers and the closed notebook
-  beside the filled cup were captured outside the repository as QA evidence.
+This record supersedes earlier hover-title fading and the separate Branding background wall.
 
-final result: passed, with initial-load and viewport-capture limitations documented below.
+## Requested changes and evidence
 
-## Current revision
+- User issue captures: C:/Users/user/AppData/Local/Temp/codex-clipboard-4c041fdf-a8c6-44da-abba-9c6f4f9fd195.png and codex-clipboard-00bda57d-eae8-4f91-92c7-a17d121eb40e.png show the diagonal/vertical background boundary. codex-clipboard-61ddae6b-be40-49ab-a081-7ebd13b73873.png shows the missing hovered category name. codex-clipboard-04cc1d7c-c68d-4e67-8543-96f48fcf8bf8.png shows the absence of a visible back arrow.
+- The finite background wall was removed completely. The category and Branding views now share one uninterrupted background color, grain and ceiling-light field. Their lighting positions follow the same camera turn. The list still travels on its real perpendicular CSS3D plane.
+- Category titles remain visible at their original brightness and scale smoothly from 1 to 1.05; the underlying illustration/background still darkens by approximately 75%. No per-frame canvas repaint or React state update was added.
+- A visible Phosphor left arrow immediately before BRANDING returns to the cube. It has a 32px desktop button and 44px mobile target, an accessible name and keyboard focus outline.
+- Opening and closing both use a 1750ms quintic smootherstep, previously 1350ms. The temporary wide lens is based on horizontal field of view, so portrait transitions also keep both spatial anchors visible.
 
-References: public/references/38-sunset-garden-glass.png through 41-sunset-garden-glass.png. These identify missed pale exterior faces, ivy above the coping, repeated sparse silhouettes, and the requested black/white glass interface.
+## Rendered verification
 
-- Reflective graphite finish now includes facade coping, external lower fascia, roof-adjacent capitals, and the vertical upper faces of courtyard/closure coping. Existing white ceilings and ivory columns remain.
-- Live sunset sky shader replaces whole-panorama rotation. Its fixed peach/amber horizon and violet upper sky have two cloud layers with independent wind and evolving noise. Existing photographic clouds supply fine detail; reduced-motion freezes cloud time. PBR reflections use a sunset environment; water captures the actual dome.
-- Root heights are now rises from their base, limited by the actual 6.86 coping. Ivy climbs the wall, bends over the cap, and trails down its rear face. Indoor upper roots stop below their ceiling. Canopy heights are limited below the wall.
-- 22 roots use fan, column, cascade, wild and dense forms, random forks, four leaf profiles and four green shades. Final generated foliage has 212,372 scanned leaves, 849,488 leaf polygons, and maximum logical height 6.85057. All four exported leaf materials retain color textures, alpha and double-sided rendering.
-- HUD, controls, progress, focus states and detail panels use neutral black/white frosted glass, backdrop blur, reflected white rims, and inset highlights. Existing content and interaction layout remain.
+- Flow: #projects → native Branding Learn More → #branding → visible left-arrow button → #projects.
+- Small in-app browser new tabs only. Desktop 1280 × 720 and mobile 390 × 844 CSS pixels. Browser screenshots are softened by the small hosted view in some desktop captures; the user screenshots are cropped at a different size, so comparisons target the reported edge and missing controls rather than exact pixel alignment.
+- Captured opening at progress 0.2535, 0.5088 and 0.8432; no rectangular or diagonal backdrop boundary remains. Final desktop midpoint: progress 0.5454, FOV 69.771, duration 1750ms. Mobile midpoint: progress 0.5607, FOV 138.377; both outgoing cube and incoming list remain visible rather than an empty interval.
+- Visible arrow click produced the reverse animation. At completion: roomView=categories, cameraYaw=0 and document overflow restored. #branding direct reload also exposes the visible back control.
+- Branding mouse hover kept its title visible. Actual Tab navigation checked the other category controls; Clone coding &Tool design reached titleScale=1.05, imageScale=1.085 and angularSpeed=0. The two-line title stayed inside its face and Learn More remained usable.
+- Mobile back target measured 44 × 44px. All three rows fit: content scrollHeight=clientHeight; horizontal overflow absent. Desktop back target measured 32 × 32px immediately before the label.
+- Identity, meaningful content, no framework overlay, screenshots, interactions and inspected console error/warning logs passed.
 
-## Validation
+## Evidence files
 
-npm test: 29/29 passed in this revision, covering preserved original content, shared completion/reset, continuous stair routes, crouch/jump/rail falls, pool coping and Sites packaging.
+All evidence below is under C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/:
 
-npm run build: passed after final geometry, bake, denoise and the final CSS neutral-text correction. The existing lazy Three.js chunk-size warning remains.
+- branding-seamless-mid.png: final desktop midpoint.
+- branding-seamless-0.png / branding-seamless-1.png / branding-seamless-2.png: early, middle and late opening frames.
+- branding-seamless-mobile.png: mobile midpoint after responsive lens correction.
+- branding-back-arrow.png / branding-back-mobile.png: visible back control.
+- cube-title-hover.png / cube-two-line-hover.png: persistent hovered titles, including the two-line face.
+- branding-polish-comparison.png: user-reported seam beside the corrected transition. Source is a cropped 1240 × 951 issue capture; rendered desktop is 1280 × 720, each downsampled without stretching.
 
-Current final GLB: 20 checks / 2,580 rays with zero failures. All 30 material groups contain material and indirect-light UV channels. New radiance was baked and denoised at 2048 x 2048. Original portfolio-content SHA256 remains 4CFF6D1AD7184C6CD5A1B25D9608213165365EE38E987A4873E79D9B5A90B1E2.
+## Checks and remaining limits
 
-| Native mesh check | Rays | Failures |
-| --- | ---: | ---: |
-| courtyardShell | 288 | 0 |
-| upperShell | 240 | 0 |
-| stairClearance | 273 | 0 |
-| stairFloorCoverage | 468 | 0 |
-| upperPassageClearance | 174 | 0 |
-| passageClearance | 741 | 0 |
-| eastWallFit | 54 | 0 |
-| wallFlatness | 27 | 0 |
-| interiorFinish | 96 | 0 |
-| wallTopAlignment | 4 | 0 |
-| railMeshFit | 15 | 0 |
-| fixtureMounting | 30 | 0 |
-| risingStairGarden | 24 | 0 |
-| connectedGardenRim | 75 | 0 |
-| upperFlushFloor | 11 | 0 |
-| connectedStairFinish | 36 | 0 |
-| visibleStairFixtures | 3 | 0 |
-| whiteCeilings | 12 | 0 |
-| modernColumns | 6 | 0 |
-| openStairApproach | 3 | 0 |
+- npm run build: passed. npm run test:sites: 4/4 passed. git diff --check: passed. Existing large Three.js bundle advisory remains non-blocking.
+- Source scan found no reduced-motion or matchMedia branch. All hover and transition effects run unconditionally under either motion preference; no system setting was changed.
+- No actionable P0/P1/P2 findings remain. Existing page gutters, profile typography and photo, Hero lighting, cube finish, row previews and other category selection behavior were preserved.
+- Physical touch hardware and other browser engines were not tested. Mobile button layout and mouse/keyboard activation were exercised; touch handling was source-reviewed.
 
-## Browser QA, 2026-10-11
+---
 
-Environment: http://localhost:4173/, Codex in-app browser through CUA. Normal visible panel 364 x 672; responsive checks at 1536 x 1024 and 390 x 844. No shell browser automation or alternative browser was used.
 
-Flow under test: reload restored server -> inspect black roof/closure/coping and live sunset -> pan east to inspect denser wall plants -> Profile open/close and completion update -> reset -> responsive layout checks -> restore normal visible preview.
+# Branding room and 75% face hover — latest QA
 
-The user restarted the ordinary-terminal server. Reload recovered from the stale Failed to fetch screen and loaded the final model. Actual browser-loaded geometry reports all 20 existing checks / 2,580 rays with zero failures. Runtime trim confirms color #191c22, metalness .65, roughness .18, environment intensity 1.15 and clearcoat .5. The sky reports two different signed winds with evolving time and reducedMotion=false.
+final result: passed
 
-| Browser check | Result |
-| --- | --- |
-| URL/title match the portfolio | Passed |
-| Nonblank scene, meaningful controls, no framework overlay | Passed |
-| Default-panel black/white glass controls and readable text | Passed |
-| Profile detail opens with neutral translucent white sheet | Passed |
-| Close returns to scene and Profile changes from 0/1 to 1/1 | Passed |
-| Restart restores zero progress and original courtyard position | Passed |
-| Fixed-camera cloud evolution | Passed; same position/yaw/pitch at times 71.2716 and 79.623, low wind .57017 -> .63698, high wind -.28509 -> -.31849 |
-| Desktop and mobile DOM bounds | Passed; controls stay within viewport, separate touch-action and navigation columns |
-| Normal-panel screenshots | Passed |
-| Final console query | No new errors or warnings |
+## Source and rendered evidence
 
-Reference/current images were viewed together. Image 38: roof perimeter/capital and upper closure/courtyard coping have the black finish. A bright glint at the closure was additionally checked against the actual final GLB using the captured camera: all sampled edge pixels hit Exterior_Gloss_Black, while the wall beneath hits Ivory_Mineral_Plaster. This is a warm specular highlight, not an unpainted white cap. Image 39: the former tall over-wall vine extensions are absent; generated growth wraps and descends behind the actual cap. Images 40/41: inspected east wall has connected denser branches with different leaf/silhouette groups; black/white glass replaces opaque charcoal panels and cyan controls. Original warm rooms, marble, stairs, pool and content remain.
+- Source: C:/Users/user/AppData/Local/Temp/codex-clipboard-b302d821-99ff-4091-9bfb-1eb4f7378031.png (734 × 414). Cube hover source: codex-clipboard-17b25cb6-a6d4-4ff1-9a7f-88e99f0d8dfe.png in the same directory.
+- Preview: http://127.0.0.1:4173/#projects → Branding Learn More → #branding.
+- Desktop: small in-app browser new tab, 1280 × 720 CSS pixels, devicePixelRatio 1. Mobile: 390 × 844. No full-screen browser or system motion setting was used.
+- Desktop evidence: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/branding-preview.png. FUSELAB preview active, all photos loaded.
+- Same-state comparison: outputs/branding-reference-comparison.png, source left and rendered page right. Rendered 1280 × 720 image normalized to 734 × 414; combined canvas 1468 × 414. Aspect ratios differ by less than 0.3%.
+- Focused comparison: outputs/branding-detail-comparison.png. Equal 640 × 180 crops from the normalized full-view comparison show the title, Korean copy, tilted photo, separator glow and arrow without stretching the crops.
+- Motion evidence: outputs/branding-transition.png, roomProgress 0.5729, camera yaw -0.89991 radians, FOV 68.890 degrees. The outgoing cube and perpendicular incoming wall are both visible; this is a perspective camera turn, not a flat slide.
+- Mobile evidence: outputs/branding-mobile.png. Three rows fit within one screen, content scrollHeight equals clientHeight; no horizontal overflow. This screenshot precedes the final desktop separator glow intensity refinement; the layout and controls are unchanged.
+- Cube hover evidence: outputs/cube-hover-dark75.png.
 
-Initial loading took substantially longer during graphics preparation and temporarily timed out two capture requests. Initial diagnostic logs included a Vite development HMR WebSocket connection failure and ANGLE X4122 precision warnings during environment generation. HTTP assets and interactions work; no shader compilation failure or error overlay occurred. The final console query was empty. No performance pass or all-GPU compatibility is claimed; the normal-panel sample reported RX 580, 26,042,367 triangles and a 326ms frame interval, so smooth-frame performance remains a separate limitation.
+## Findings and iteration history
 
-The 1536 desktop screenshot API returned a clipped center region and the alternative capture failed. Mobile viewport overrides also produced compositor ghosting/softness around backdrop filters; normal viewport captures are sharp and correctly aligned. Desktop/mobile layout claims are based on DOM bounds plus the available captures, not full-fidelity compositor proof. All overrides were reset, normal preview is visible, its original camera and zero progress restored, and the tab was retained as a deliverable.
+- [P2, fixed] Native focus on a projected cube button scrolled the CSS renderer internally by 50px and shifted the room upward. Changed its overflow to clip. Renderer scrollTop=0 and settled room top=0 after the fix.
+- [P1, fixed] Browser hit testing failed for the room at exactly 90 degrees despite correct visual projection. The same portal-owned DOM is projected during motion and moved into a normal DOM layer at rest. Confirmed real mouse hover, row clicks, keyboard focus and image load state afterward; no duplicated UI.
+- [P2, fixed] First-row rhythm was lower than the reference and the green separator was too faint. Reduced the list's upper gap and increased the soft glow; recaptured and compared the final full view and focused crop.
+- [P1, fixed] The original narrow lens left a blank interval between the cube and the perpendicular wall. Temporarily widen the camera lens while turning, then restore 27.5 degrees. Extended the wall beyond the widened viewport and bounded its light falloff. The final motion screenshot shows both spatial anchors and no exposed top edge of the wall.
+- No actionable P0/P1/P2 findings remain.
 
-Evidence under C:/Users/user/Documents/Codex/2026-10-03/new-chat-2/outputs:
-- sunset-garden-browser-proof.json (actual loaded geometry, materials, sky and responsive bounds)
-- sunset-sky-first.png and sunset-sky-second.png (fixed-camera clouds and black trim)
-- sunset-east-wall.png (denser varied wall planting)
-- sunset-profile.png (detail panel)
-- sunset-mobile.png (responsive capture with documented compositor artifacts)
-- sunset-preview-final.png (restored normal visible preview)
-- native-33-degree-probes.json (final native geometry checks)
-- inspect-pale-trim.mjs (native final-mesh material diagnosis)
+## Required fidelity surfaces
 
-Generation logs: sunset-geometry.log, sunset-garden.log, sunset-bake.log, sunset-denoise.log. Implementation baseline: outputs/implementation-baseline/before-sunset-garden.
+- Typography: Unbounded Variable provides the wide geometric project titles; existing Pretendard remains for body text and navigation. Size, hierarchy, weight and two-line descriptions were compared at normalized scale. The exact reference display font was not supplied; the close font match is a P3 refinement only.
+- Layout: three full-width rows, circular arrows, photo centered near 64% of row width, matching card tilt and balanced vertical bands. Desktop header/page gutters intentionally remain 60px/120px; these user tokens take precedence over the screenshot's narrower apparent margins. Mobile gutters are 24px.
+- Colors: existing near-black/white/lime tokens, subdued separators, center lime glow and filled lime active arrow. Cube face art is multiplied by 0.25 after the colorspace conversion, giving approximately 75% display-space darkening while preserving readable native button text.
+- Imagery: individual generated monochrome photographs, including the right-facing athletic portrait matching the reference's art direction. No screenshot or whole-page image is used as UI. SWEATIE and EAT GO use coordinated supporting subjects; all three photos were inspected and loaded. Arrows use Phosphor Icons.
+- Copy: BRANDING, SWEATIE, FUSELAB, EAT GO and the reference Korean description are present. PORTFOLIO header and its approved navigation remain. No implementation instructions appear in the page.
 
-No source/model changes were needed in this follow-up. No deployment, publication, Git commit, original-content edit or bitmap image-generation operation was performed.
+## Behavior and regression checks
 
-## Flush upper entry and over-wall ivy QA, 2026-10-11
+- Branding Learn More changes #projects to #branding; camera settles at yaw -1.57080 with FOV 27.5. Duplicate input is disabled during the turn.
+- FUSELAB native button click, SWEATIE mouse hover without click, and EAT GO selection each show the correct card, lime separator and arrow. All three images complete with nonzero natural dimensions.
+- PROJECTS and Escape reverse the camera and restore document overflow. Browser Back returns from #branding to #projects. Direct #branding reload works. Home navigation is deferred until the spatial return completes.
+- Actual Tab from CONTACT reaches Branding without moving the page: scrollY=2527, reveal progress=1. Enter opens the room. A direct automation press on an unfocused visually-hidden category control can scroll the test page; validation uses the real Tab path instead.
+- Redesign selection retains #projects and its existing selection status; the other three destination href fields remain null. Brand project rows are previews only; project details were not requested.
+- Page identity, nonblank content, no framework overlay, screenshot evidence, interaction proof and console health passed. Inspected warning/error logs are empty.
+- Source scan found no prefers-reduced-motion, reducedMotion, reduced-motion or matchMedia branches. Animation preference values therefore share the same code path; system preference was not changed during QA.
+- Existing portrait, profile fonts, Hero lighting, marquee, glass tablet transition and sequential profile fade were preserved.
+- npm run build passed. npm run test:sites passed 4/4. git diff --check passed. The existing approximately 1MB Three.js bundle advisory is non-blocking. No new low-value tests were added.
 
-Removed the dark oak strip crossing the 2F stair/library entrance; the existing marble floor is now continuous and flush. Added three connected ivy cascades to the previously bare upper closure front, with unequal lengths and four leaf profiles, coming from behind and wrapping over the black coping. Stems stay on the masonry face; only a thin natural leaf fringe crosses the entry corner. Existing lower stair-wall timber, rails and sconces remain.
+Remaining test limits: physical touch hardware, other browser engines and motion-preference emulation were not tested. Mouse/keyboard behavior and responsive layout were tested in the small in-app browser; touch toggle behavior was source-reviewed. No deployment was performed.
 
-Environment: http://localhost:4173/, Codex in-app browser through CUA, visible normal panel 364 x 672, AMD Radeon RX 580. No alternate browser or shell browser automation. No responsive layout change, so viewport overrides were not repeated; prior capture limitations remain above.
+---
 
-Flow under test: reload final assets -> 2층 서재 walks up all stairs -> manually approach and inspect the entrance -> cross the former timber strip -> descend physically to the middle stair -> inspect the new ivy and sconces. Leave this wall view open in the right preview with zero completion progress.
 
-Root cause: Stair_Return_West's Oak_Shaded_Edges crown was coplanar with Upper_Floor marble at logical y=3.8. The old floor-height probe excluded timber, missing the visible strip. This wall's cladding now ends 45mm below the floor and its horizontal oak crown is omitted. The original unbroken marble substrate and tile surface cover the join without an added sill or patch.
+# Surface lighting and Learn More — latest QA
+
+final result: passed
+
+## Reference and implementation
+
+- User references: codex-clipboard-eb2c18cb-cb79-4dff-acce-ec6d9f6f1eab.png, codex-clipboard-e7948422-b1a2-4581-9af3-4956cb1920dd.png, codex-clipboard-6d850491-2865-4431-9c1e-3c84a9c4fb04.png in C:/Users/user/AppData/Local/Temp/.
+- Button reference: C:/Users/user/Downloads/btn ref.mp4, 196 × 102 pixels, duration 3.867 seconds. Examined a full contact sheet and 16 frames over 0–0.65s. The motion is a rounded fill rising from the bottom with vertically exchanging text. The local video review helper was stopped afterward; the reference clip is not in the portfolio assets.
+- Preview: http://127.0.0.1:4173/#home and #projects.
+
+## Changes verified
+
+- Removed the isolated left green spill and downward running reflection/streaks from Hero. Only the centered surface pool, contact shadow and ceiling light remain.
+- Project floor light is now a thicker, softly rounded oval. Its position adapts to the responsive cube scale so it stays just beneath the cube on portrait screens.
+- Reduced green illumination on the cube substantially: area light 2.4 → 0.15, green environment panel 1.4 → 0.12, indirect fill 0.025 → 0.0015. The joined rounded geometry and motion remain intact.
+- Face hover fades out the category name, slightly dims the illustration, and reveals a centered outlined Learn More button. The illustration retains its subtle zoom. This supersedes the old green title-fill hover.
+- Native HTML buttons use the same camera and cube transforms through CSS3DRenderer. Moving from canvas to the button keeps the face hovered and the cube paused. Hover/focus fills the pill from below and exchanges the text vertically in 500ms, using an inverted monochrome palette appropriate to the dark page.
+- Touch behavior is implemented as first tap to reveal, next button tap to select; outside tap or scroll clears it. Physical touch hardware was not available, so this branch is source-reviewed rather than claimed as a hardware test.
+
+## Browser verification
+
+- Small in-app browser new tabs only, desktop 1280 × 720 and mobile 390 × 844.
+- Page identity, meaningful content, no framework overlay, screenshot evidence, console health and interaction proof passed. No app warning/error in inspected logs.
+- Desktop face-to-button hover: hovered=redesign, angularSpeed=0; button :hover remained true and the fill transform reached the identity matrix. Category text disappeared fully while the image stayed slightly darkened.
+- Mouse click on Learn more about Redesign updated the existing selection/status to Redesign. Tab from CONTACT reached Branding; Enter on Learn more about Branding selected Branding. Real destination URLs remain null as previously requested, with no invented project pages.
+- Mobile button measured about 126.8 × 45.7 CSS pixels. It stayed centered on the visible face, clicked successfully, and the cube still dragged without changing selection. Outside click cleared hovered and released dragging.
+- Mobile endpoint scrollY=maxScroll=2962. Horizontal overflow absent: scrollWidth=clientWidth=375. All four cover textures loaded.
+- Home navigation returned scrollY=0. The final Hero screenshot confirms no left light blob or vertical reflection trails.
+
+## Evidence and checks
+
+- Hero: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/hero-floor-light-preview.png.
+- Button outline: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/project-learn-more-outline.png.
+- Button filled hover: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/project-learn-more-hover.png.
+- Mobile: C:/Users/user/Documents/Codex/2026-11-04/x20/work/project-learn-more-mobile.png.
+- npm run build passed. npm run test:sites passed 4/4. The existing large bundle advisory remains non-blocking.
+- Source scan contains no prefers-reduced-motion, reducedMotion, reduced-motion or matchMedia gating. Removed Hero spill/streak shader expressions are absent. No animation preference setting was changed.
+- Existing full-color portrait, approved typography, desktop gutters and prior sequential fade transition were preserved.
+
+Remaining limits: physical touch and other browser engines were not tested. Small in-app screenshot scaling can soften text. No blocking findings remain.
+
+---
+
+# Earlier implementation records
+
+# Cube joins and floor reflection — latest QA
+
+final result: passed
+
+- Replaced open horizontal cap materials with the same opaque physical body finish as the four sides. The level camera keeps the flat top/bottom out of view; entrance float scales with reveal to preserve that framing.
+- Removed painted face borders and shared the body color/material finish. Curved joins use smoothly increasing roughness and softer clearcoat so specular bands do not resemble separate rails. Geometry inspection found 528 shared boundary vertices with identical normals (maximum difference 0).
+- Replaced the lower PointLight with a 10 × 8 RectAreaLight, expanded the green environment reflector to a horizontal 14 × 14 panel, and added soft indirect floor bounce based on local height shared across all six material groups. Rotation cannot collapse this lower fill into a single corner dot. Float height still modulates its strength.
+- Rounded trim hit-testing resolves to the adjacent category, preserving whole-cube hover pause and click selection.
+- Small in-app browser only, CSS viewports 1280 × 720 and 390 × 844. Checked Branding/Redesign, AI Creative/Clone coding&Tool design, and AI Creative straight-on. The lower light remains continuous in each inspected angle.
+- Final desktop screenshot: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/cube-finish-preview.png. Mobile evidence: C:/Users/user/Documents/Codex/2026-11-04/x20/work/cube-finish-mobile.png.
+- No blank page, framework overlay, console warning/error or horizontal overflow. Mobile scrollY=maxScroll=2962, progress=1 and all four images ready.
+- Clicked the rounded lower trim: Clone coding&Tool design selected. Drag changed yaw from −4.02910 to −3.20666 while preserving selection; release confirmed dragging=false, hover continued to stop rotation and animate only the active face.
+- npm run build passed; npm run test:sites passed 4/4. Existing large bundle advisory remains; no build failures.
+- No motion-preference branch was introduced. Prior fade, typography, gutters, original portrait and category destination scope are unchanged.
+- Physical touch devices and other browser engines were not tested. No outstanding blocking findings.
+
+---
+
+# Prior refinement records
+
+# Profile fade and cube hover refinement — latest QA
+
+final result: passed
+
+This revision supersedes the folding transition and hover slowdown described in the historical category QA below.
+
+## Changes verified
+
+- About fades out in place during progress 0–0.18. The title/caption fade in during 0.18–0.34, so the two text-heavy sections do not overlap. The profile transform remains none; perspective, translation and rotation were removed from this transition. Title shrink/upward movement and cube growth remain as previously requested.
+- Credential separators use independent 1px pseudo-elements with transparent endpoints and full center color at 12%–88%. Text and layout are unaffected.
+- Replaced the flat face overlays with four materials applied directly to a RoundedBoxGeometry, radius 0.13, seven rounding segments. Removed the white LineSegments wireframe. A very low-contrast texture boundary and physical reflections distinguish faces.
+- Each face has independent hover progress. GPU texture sampling scales only its illustration from 1 to 1.085 while the label fills with the shared lime accent from left to right. The static 1024px canvases are not repainted or uploaded on every animation frame.
+- Hover pauses both yaw and floating at their current values. Leaving reverses illustration/text effects and resumes motion smoothly. Drag and selection work with rounded geometry material indices.
+
+## Evidence and checks
+
+- Environment: small Codex in-app browser new tabs only. CSS viewports 1280 × 720 and 390 × 844; no external/full-screen browser.
+- Desktop default: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/category-rounded-preview.png.
+- Desktop hover: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/category-hover-preview.png.
+- Profile separators: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/profile-divider-preview.png.
+- Mobile: C:/Users/user/Documents/Codex/2026-11-04/x20/work/category-rounded-mobile.png.
+- Page identity, meaningful content, absence of framework overlays, screenshot inspection and console health passed. Final browser logs contain no errors or warnings.
+- Branding hover: rotationY remained −0.81975 and floatHeight remained 0.03498 across observations; angularSpeed was exactly 0. Illustration scale reached 1.0849, while every other face remained at 1. Moving to Redesign animated it up and Branding back down independently.
+- Pointer leave: hovered became empty, angular speed resumed toward −0.11 and illustration progress decayed toward 0.
+- Mobile click selected Branding. Drag changed yaw from −0.75741 to 0.06502 without changing the selection. Release was confirmed with dragging=false.
+- Mobile final arrival: scrollY=maxScroll=2962, progress=1, cubeReveal=1, assetsReady=4. No horizontal overflow: document scrollWidth=clientWidth=375.
+- About navigation restores opacity=1 and transform=none. Reverse/forward navigation and the wheel-driven transition were exercised. The overlapping initial crossfade was then changed to sequential opacity intervals to remove ghosted text.
+- Existing profile colors, portrait, typography, 60px/120px desktop gutters and category destination placeholders were preserved.
+- npm run build: passed. npm run test:sites: 4/4 passed. Vite's large Three.js chunk advisory remains non-blocking.
+- Source audit: no motion-preference queries or reduced-motion branches in authored source. OS preferences were not toggled; equality is established from the absence of preference-dependent branches.
+
+Remaining limits: physical touch hardware and other browser engines were not tested. Small in-app captures may soften text. No remaining blocking findings.
+
+---
+
+# Historical category QA before this refinement
+
+# Project Category — design and interaction QA
+
+final result: passed
+
+## Target and evidence
+
+- Flow: About → profile folds upward → large centered category heading alone → heading shrinks upward while the cube grows → four-face rotation, hover, drag and selection.
+- Reference: C:/Users/user/AppData/Local/Temp/codex-clipboard-b3078fdb-1328-4915-96db-59efbf3f6ee6.png, 514 × 288 pixels.
+- Final implementation: http://127.0.0.1:4173/#projects.
+- Desktop screenshot: C:/Users/user/Documents/Codex/2026-11-04/x20/outputs/category-preview.png, 1265 × 712 pixels from a 1280 × 720 CSS viewport.
+- Full-view combined comparison: C:/Users/user/Documents/Codex/2026-11-04/x20/work/category-comparison.png. Reference left; final implementation right, normalized to 514 × 288 each. Native IAB capture/frame scaling is normalized rather than assuming screenshot pixels equal CSS pixels.
+- Focused combined cube comparison: C:/Users/user/Documents/Codex/2026-11-04/x20/work/category-cube-comparison.png. Both actual image regions were enlarged for material, labels, edges and cover inspection.
+- Title-only entrance: C:/Users/user/Documents/Codex/2026-11-04/x20/work/category-title-intro.png.
+- Mobile final: C:/Users/user/Documents/Codex/2026-11-04/x20/work/category-mobile.png; CSS viewport 390 × 844, native capture 375 × 812.
+- All browser actions used temporary small in-app browser tabs. No full-screen browser, external Chrome or standalone Playwright session was used.
+- Captures show a fully revealed cube with Branding/Redesign visible. Rotation and reflections vary over time, so the source has no exact shared animation timestamp.
+
+## Findings and comparison history
+
+No outstanding P0/P1/P2 findings.
+
+1. [P2, fixed] The first mobile floor pool stretched across almost the full screen. Scaled the pool, core, haze and reflection width by the responsive aspect ratio. The final mobile capture shows a centered oval pool and no horizontal overflow.
+2. [P2, fixed] Early cube materials were too uniformly black; a broad test reflection then washed out the faces. Adjusted physical studio reflection panels into softer diagonal bands, kept dark material bases and lime lower-edge light. The final focused comparison shows readable labels, glossy dark surfaces and generated artwork on both visible faces.
+3. [P2, fixed] Intermediate camera settings made the cube too narrow relative to the reference. Kept equal geometry dimensions and changed camera distance/FOV to preserve a roughly half-height cube with the reference's wider two-face composition. Final full-view comparison places the cube at approximately the same vertical extent and centered position.
+4. Screenshot timing: the first saved capture preceded GPU upload of image textures. Re-captured only after assetsReady=4 and a subsequent rendered frame; final comparison includes the actual artwork. This was a capture issue, not a persistent missing-asset state.
+
+## Required fidelity surfaces
+
+- Fonts/typography: retained self-hosted Pretendard and the approved portfolio typography. Final heading is 52.48px at 1280px CSS width; the large entrance uses scale 1.62, then returns to scale 1. The caption remains a restrained one-line desktop description and wraps on mobile. Four face labels are rendered sharply into 1024px textures; the longest label uses two lines.
+- Spacing/layout: shared desktop tokens remain header 60px / page 120px, explicitly overriding narrower reference margins. Header, heading, cube and floor light share the horizontal center. The cube occupies approximately half the desktop viewport height. Responsive cube scale fits portrait widths; no top/bottom caps are rendered. About's original portrait/text alignment and approved layout remain intact.
+- Colors/tokens: near-black, white, muted gray and shared lime accent. The overhead white beam, glossy reflections and concentrated lime floor pool reproduce the reference mood. Pool brightness and cube lower light vary subtly with the float height.
+- Image quality: four real generated transparent PNG assets are used, not CSS placeholder illustrations. Branding uses overlapping black/lime cards; Redesign uses dark chrome/lime browser imagery; AI Creative uses a chrome ribbon; Clone coding&Tool design uses editor/tool windows. All four decoded textures report ready. Source artwork was not supplied separately, so generated artwork follows the art direction rather than claiming identical source pixels.
+- Copy/content: Project Category and the reference description are present. The four category names match the user's wording. Header remains PORTFOLIO as explicitly requested earlier, although the reference image contains SURDIO.LEE. No unsolicited destination page or modal was added.
+
+## Browser checks
 
 | Check | Result |
 | --- | --- |
-| URL/title, meaningful nonblank scene, no framework overlay | Passed |
-| All-material entrance rays, before/after | Before: 12/20 oak hits; after: all 20 marble hits at the upper floor |
-| Final native export and actual browser-loaded geometry | 21 groups / 2,600 rays, zero failures |
-| Actual entry crossing | x=1.0405 -> 2.5459 at z=.5; floor y=3.8 on both sides, final verticalVelocity=0, inPool=false, airborne=false |
-| Native upper ivy geometry | Three cascades have vertices in front of, behind and above the coping; maximum height below cap+.20m |
-| Existing circulation/pool/rails/content tests | npm test: 29 passed |
-| Production build / Sites packaging | npm run build: passed |
-| Lighting | Rebaked against final foliage and denoised at 2048 x 2048; both native UV channels retained |
-| Console | No app errors; one retained ANGLE X4122 environment precision warning from 11:05 UTC, before the final 11:09 reload |
-| Original content | SHA256 unchanged: 4CFF6D1AD7184C6CD5A1B25D9608213165365EE38E987A4873E79D9B5A90B1E2 |
+| Page identity | Correct local URL and portfolio document title |
+| Meaningful content | Header, title, caption and four category controls present |
+| Framework overlay | None |
+| Console health | No app warnings/errors in final browser log |
+| Screenshot evidence | Source/final full and focused comparisons opened together |
+| Interaction proof | Hover, drag, click selection, keyboard selection and reverse navigation passed |
+| Responsive layout | 1280 × 720 and 390 × 844 passed; 320 × 568 About also fits |
+| Horizontal overflow | Absent at tested mobile and desktop widths |
 
-Reference/current screenshots were viewed together. Reference 42's brown crossing strip is absent in upper-entry-after.png; marble grain and joints continue across it. Reference 43's bare closure now has varied downward growth, readable bronze sconces, black coping and a clear stair approach in upper-wall-after-wide.png. These are native branches/leaves with recalculated shadows. The cap carries a thin foliage fringe instead of tall upright growth.
+## Interaction evidence
 
-Changed sources: tools/build_atelier.py, tools/build_vines.py, src/scene/garden-layout.json and src/scene/createScene.js. Durable feedback and references 42-43 recorded in AGENTS.md and public/references. Regenerated architecture-base.glb, connected-atelier.blend, connected-atelier.glb, rooted-garden.glb and atelier-indirect.png. The new development probe upperEntranceMarble includes all architecture materials and reproduces the original defect before the fix.
+- At desktop end: scrollY=maxScroll=2527; category progress=1, cubeReveal=1, fold=1, headingScale=1, assetsReady=4. At mobile end: scrollY=maxScroll=2962 with the same completed state. There is no scroll interval after the final reveal.
+- Title-only state: desktop scrollY=1737, progress=0.3904, fold=1, headingScale=1.62, cubeReveal=0. The heading/caption are alone in the center before cube growth starts.
+- Profile fold sample: translateY about −49px, rotateX about 31°, opacity about 0.91 during the first folding phase. The complete profile then disappears before the cube is visible.
+- Automatic yaw decreases at 0.11 radians/second. Hover approaches 0.0176 radians/second; observed 0.02034 after hover settling. Pointer-out restores normal speed smoothly.
+- Final camera interaction: click selected Branding. Horizontal drag changed yaw from approximately −0.826 to −1.591 without changing selected=branding. Pointer release was confirmed with dragging=false; no accidental click occurred on drag.
+- Keyboard: Tab from CONTACT reaches Branding; Enter selects it and updates aria-pressed plus the live status. Focusing a category rotates that face toward the viewer.
+- Home navigation returned scrollY=0 and restored the floating tablet; About navigation restored progress=0 for the category transition, profile inner transform=none and full profile layout. About destination was 1231 at desktop width. At 320 × 568, profile skills end at approximately y=535.6 within the viewport.
+- Deep #projects reload resolves the responsive geometry and reaches the exact endpoint. In-page About/Projects links use explicit smooth scrolling through the same transition.
+- Touch vertical scrolling is preserved by touch-action:pan-y and horizontal gesture detection. Physical touch hardware was not available for interaction testing.
 
-Evidence under C:/Users/user/Documents/Codex/2026-10-03/new-chat-2/outputs:
-- upper-entry-before.png / upper-entry-after.png
-- upper-wall-before.png / upper-wall-after.png / upper-wall-after-wide.png
-- upper-entry-before-probes.json / native-33-degree-probes.json
-- upper-entry-browser-proof.json (loaded checks, crossing, wall camera, logs)
-- upper-wall-native-growth.json and inspect-upper-ivy*.mjs
-- upper-entry-geometry.log, upper-wall-garden.log, upper-entry-bake.log, upper-entry-denoise.log
-- implementation-baseline/before-upper-entry-ivy (source baseline)
+## Validation and implementation checklist
 
-Key sequence: build_atelier.py + build_vines.py -> bake_lighting.py -> denoise_lighting.py -> native probes -> npm run build; npm test and CUA reload/guide/manual keys/drag/screenshots/console checks. Existing large scene/chunk performance limitations remain; no performance pass or other-browser compatibility claim. No deployment or Git commit. The right preview is visible and retained at the newly planted upper-wall view.
+- npm run build: passed. Vite reports its existing large Three.js bundle advisory; no build error.
+- npm run test:sites: 4/4 passed, including static assets and prepared build output.
+- git diff --check: passed before final documentation update; rechecked during final handoff.
+- Authored source scan: no prefers-reduced-motion, reducedMotion, reduced-motion or matchMedia branches. OS preference was not toggled; identical animation behavior is supported by the absence of preference-dependent code, not claimed as an interactive OS test.
+- Existing full-color transparent profile image and typography preserved.
+- Category destinations intentionally remain null until the next requested sections exist.
+- No deployment performed.
 
-## Profile book, growing exhibition and lifted contact card — 2026-10-11
+## Follow-up polish and test limits
 
-Implemented the latest spatial interaction request in the existing Three/React scene. The left studio desk now has a hinged leather profile book; removed its old laptop/sketchbook clutter from the native architecture and rebaked lighting. All projects hang at a fixed readable 1.04 × 1.47 logical size in the right atelier, three on the rear wall and three on the right wall. Additional entries generate successive six-work exhibition pages; page controls and progression totals derive from content. Low interior foliage and repositioned side frames leave the paper clear while retaining the wall ivy. Contact is a printed, physically lifted card on the upper desk.
+- [P3] The generated cover subjects, exact card perspective, optical edge softness and reflection pattern differ slightly from the supplied flattened artwork. Real reflections and rotation are dynamic.
+- Small in-app captures may soften text when normalized; the app uses live HTML type and high-resolution image textures.
+- Other browser engines and physical touch devices were not tested.
+- WORK, CONTACT and the category destination pages remain future work as requested.
 
-Nearby E, clicking the actual prop/frame and the messenger action share one reversible presentation timeline. It pauses walking without moving the body, focuses the camera, opens the book/lifts the card, then reveals the complete original content with a perspective entry transition. Escape/close restores the prop and original camera. Same-floor distance, line of sight, ground/water state, held-key repeat, cancellation, reset and reduced motion are handled. Accessible direct content shortcuts remain available. All five original profile sections, six original projects, descriptions, metadata and links, plus the complete contact HTML remain intact. portfolio-content.json SHA256 remains 4CFF6D1AD7184C6CD5A1B25D9608213165365EE38E987A4873E79D9B5A90B1E2.
+## Responsive portfolio
 
-Validation: npm test passed 34 tests. Additional final targeted tests passed after adjusting exhibition spacing. Meaningful new coverage includes 7/8/19 work layouts and counts, actual coincident-frame ray selection after hiding a page, obstructed/different-floor/air/water access rejection, one-shot/cancelled timelines, and real Three camera/book/card restoration with E input. Final Vite/Sites build passed (existing >500 kB Three chunk warning). Rebuilt architecture, baked lighting and denoised lightmap. The actual final GLB passed all 21 native mesh check groups, 2,600 rays with zero failures; both UV channels retained.
+final result: passed
 
-CUA browser proof: walked to the profile desk, pressed E, observed a pi-radian cover opening and all five profile sections, then Escape returned the exact body/camera pose. Walked up the stairs to the upper desk, clicked the messenger E action, observed the card rising toward the camera, read all four contact links and closed it; card position and camera restored exactly. Completion cues disappeared individually. The bottom messenger and touch/footer controls fit the default 364 × 672 viewport without horizontal overflow. Desktop 1280 × 800 DOM bounds fit; that viewport showed compositor ghosting and later slow browser response, so the override was reset. Do not claim desktop screenshot/performance parity from those captures.
-
-Evidence in C:/Users/user/Documents/Codex/2026-10-03/new-chat-2/outputs: profile-book-approach.png, profile-book-open.png, contact-card-approach.png, contact-card-lift.png, contact-card-open.png, right-exhibition-front.png, native-33-degree-probes.json, content-objects-geometry.log, content-objects-bake.log, content-objects-denoise.log, exhibition-foliage-bake.log and exhibition-foliage-denoise.log. The early right-exhibition-front capture predates the final side-frame spacing adjustment.
-
-Changed sources: src/App.jsx, src/styles.css, src/state/session.js, src/scene/createScene.js, new DeskObjects.js/ContentInteraction.js/interactionModel.js, shared navigation layout and controller, tools/build_atelier.py, tools/bake_lighting.py and tests/portfolio.test.mjs. No new dependencies, deployment or commit.
-
-Final browser follow-through: a native canvas click on the E1 frame at the right wall entered the camera-focus phase, then opened E1's original description, three metadata fields, original full artwork and Web link. Escape restored the exact preceding position/yaw/pitch and removed only project-06's completion cue. The default viewport was successfully restored after a delayed viewport-reset response. A later actual W walk brought CJ올리브영 into E range, confirming the repositioned middle frame has unobstructed line of sight.
-
-The final middle frame (project-05) also opened through native E input and retained both Process/Web links and the original artwork. Its focus camera reached [-0.069584, 2.3572, -5.2576] while the body stayed at [0.32638, 0, -3.261665]; closing restored that body pose. Final browser error/warning log was empty. Returned viewport is 364 × 672 with no horizontal overflow; right preview explicitly shown and retained. Final side-slot Z positions are -6.27, -4.96, -1.46 to clear the wall climber.
+- Compared the attached open-menu reference with the 1280 × 800 menu in a single browser review. The generated violet planet occupies the left pane. The navigation and contact links sit in the right pane, with the diamond cropped at the lower corner. At 375 × 667 the artwork and menu stack in a single column. The original artwork, stone position, fonts, and icons are adapted to the portfolio.
+- At 1280px, the menu opens and Escape returns focus to the toggle. At 1281px, the open dialog closes and the existing inline links return. At 375px, tapping Profile or Project closes the menu and reaches the selected section.
+- On the ordinary local page, menu → Project → Branding showed the textured obsidian at 375 × 667. WebGL was live, and the water canvas was ready. The responsive photo group measured 0.65 opacity with the original overlay gradient. Period, Unit, and Tools appeared below the project actions while the description was hidden. At 768, 1440, and 1920px, the photo group was fully opaque and the description was visible.
+- At 375 × 667 and 410 × 943, the profile was centered in the space below the header. Both layout row gaps measured 36px, and the portrait and contact list bottoms matched. The last pass checked 375 × 560 after reducing outer padding and aligning the Award and License contents to their row starts. The profile fit the viewport and both first record rows began at the same height. The 1024 × 768 profile also fit without horizontal or vertical overflow.
+- Verified using responsive viewport sizes in the Codex in-app browser. Physical-device rendering and the original black silhouette were not reproduced. The build and four Sites tests passed. No browser errors or warnings appeared in the final project flow.

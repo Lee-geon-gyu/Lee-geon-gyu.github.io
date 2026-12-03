@@ -1,0 +1,236 @@
+.menu-toggle, .responsive-menu { display: none; }
+
+@media (width <= 1280px) {
+  .site-header > .desktop-nav { display: none; }
+
+  .menu-toggle, .responsive-menu-close {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 27px;
+  }
+  .menu-toggle svg { width: 1em; height: 1em; }
+  .menu-toggle:focus-visible, .responsive-menu-close:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  .responsive-menu {
+    --menu-inset: clamp(28px, 6.4vw, 106px);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-width: 375px;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .responsive-menu[open] { display: block; }
+  .responsive-menu::backdrop { background: transparent; }
+  html:has(.responsive-menu[open]) { overflow: hidden; }
+  .portfolio:not([data-cursor-active]) .responsive-menu :is(a, button) { cursor: pointer; }
+
+  .responsive-menu-reveal {
+    display: grid;
+    min-height: 100%;
+    background: var(--color-background);
+  }
+  .responsive-menu[open] .responsive-menu-reveal {
+    animation: responsive-menu-in 560ms cubic-bezier(.25, .72, .25, 1) both;
+  }
+  .responsive-menu[open][data-closing="true"] .responsive-menu-reveal {
+    animation: responsive-menu-out 420ms cubic-bezier(.5, .05, .7, .55) both;
+  }
+
+  @keyframes responsive-menu-in {
+    from { clip-path: inset(100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes responsive-menu-out {
+    from { clip-path: var(--menu-exit-start, inset(0)); }
+    to { clip-path: inset(100% 0 0); }
+  }
+
+  .responsive-menu-layout {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100%;
+    overflow: clip;
+  }
+  .responsive-menu-close {
+    position: sticky;
+    z-index: 2;
+    top: clamp(14px, 6.5svh, 70px);
+    grid-area: 1 / 2;
+    place-self: start end;
+    margin-inline-end: var(--menu-inset);
+    color: rgb(255 255 255 / .72);
+  }
+  .responsive-menu-exit-icon {
+    position: relative;
+    display: grid;
+    width: 27px;
+    height: 22px;
+    align-items: center;
+  }
+  .responsive-menu-exit-icon::after {
+    position: absolute;
+    inset: 2px 0;
+    width: 1.5px;
+    margin-inline-start: auto;
+    border-radius: 1px;
+    background: currentColor;
+    content: '';
+  }
+  .responsive-menu-exit-icon svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 420ms cubic-bezier(.3, .65, .25, 1);
+  }
+  .responsive-menu-close:focus-visible { color: var(--color-text); }
+  .responsive-menu-close:focus-visible .responsive-menu-exit-icon svg { transform: translateX(5px); }
+  @media (hover: hover) {
+    .responsive-menu-close:hover { color: var(--color-text); }
+    .responsive-menu-close:hover .responsive-menu-exit-icon svg { transform: translateX(5px); }
+  }
+  .responsive-menu-art {
+    grid-area: 1 / 1;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    padding: clamp(24px, 6svh, 64px) 20px clamp(42px, 9svh, 92px);
+  }
+  .responsive-menu-art .project-water-media {
+    mask-image: linear-gradient(90deg, #000 60%, transparent);
+    opacity: 1;
+  }
+  .responsive-menu-brand {
+    display: grid;
+    gap: .5rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .responsive-menu-subtitle {
+    color: rgb(255 255 255 / .83);
+    font: italic 400 clamp(20px, 2.5vw, 42px) / 1.2 var(--font-serif);
+    text-transform: none;
+  }
+  .responsive-menu-title {
+    font-size: clamp(40px, 6.25vw, 86px);
+    font-weight: var(--hero-title-weight);
+    letter-spacing: var(--hero-title-spacing);
+    font-kerning: none;
+    line-height: .98;
+  }
+
+  .responsive-menu-panel {
+    grid-area: 1 / 2;
+    z-index: 1;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: clamp(34px, 12svh, 142px);
+    padding: max(88px, 9svh) var(--menu-inset) max(44px, 8svh);
+    min-width: 0;
+  }
+  .responsive-menu-label {
+    margin-block-end: 5px;
+    color: var(--color-muted);
+    font-size: 12px;
+  }
+  .responsive-menu-nav ul {
+    display: grid;
+    gap: clamp(3px, .8svh, 8px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(23px, 3.15vw, 42px);
+    font-weight: 680;
+    letter-spacing: -.035em;
+  }
+  .responsive-menu .responsive-menu-nav a {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    line-height: 1.12;
+  }
+  .responsive-menu .responsive-menu-nav a::after {
+    inset-block-end: max(-3px, (44px - 1.12em) / 2 - 4px);
+  }
+
+  .responsive-menu-details { font-size: clamp(14px, 1.55vw, 20px); font-style: normal; text-transform: none; }
+  .responsive-menu-details > p {
+    display: grid;
+    grid-template-columns: 1.24em minmax(0, 1fr);
+    min-height: 36px;
+    align-items: center;
+    gap: clamp(12px, 2.1vw, 28px);
+  }
+  .responsive-menu-details > p span { overflow-wrap: anywhere; }
+  .responsive-menu-details svg { width: 1.24em; height: 1.24em; }
+  .responsive-menu-socials { display: flex; gap: 9px; margin-block-start: clamp(20px, 3svh, 32px); }
+  .responsive-menu-socials a { display: grid; width: 44px; height: 44px; place-items: center; }
+  .responsive-menu-socials img { display: block; object-fit: contain; }
+  .responsive-menu-socials .responsive-menu-velog { filter: invert(1); }
+
+  .responsive-menu-diamond {
+    position: absolute;
+    z-index: 0;
+    inset: auto -4.5% -8% auto;
+    width: clamp(148px, 24vw, 330px);
+    transform: translateY(-50%);
+    opacity: .18;
+    pointer-events: none;
+  }
+}
+
+@media (width < 768px) {
+  .responsive-menu { --menu-inset: clamp(24px, 7vw, 40px); }
+  .responsive-menu-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(168px, 31svh, 265px) 1fr;
+  }
+  .responsive-menu-close {
+    grid-area: 1 / 1;
+    top: max(10px, env(safe-area-inset-top));
+    margin-inline-end: var(--header-gutter);
+    background: rgb(3 3 5 / .62);
+    border-radius: 50%;
+    color: var(--color-text);
+  }
+  .responsive-menu-art {
+    --menu-art-focus: 32%;
+    align-items: end;
+    padding: 48px var(--menu-inset) 19px;
+  }
+  .responsive-menu-art .project-water-media { mask-image: linear-gradient(180deg, #000 28%, transparent); }
+  .responsive-menu-brand { justify-items: start; text-align: start; }
+  .responsive-menu-title { font-size: clamp(42px, 10.4vw, 66px); }
+  .responsive-menu-subtitle { font-size: clamp(18px, 5vw, 28px); }
+  .responsive-menu-panel {
+    grid-area: 2 / 1;
+    gap: clamp(16px, 4svh, 30px);
+    padding: 8px var(--menu-inset) max(22px, env(safe-area-inset-bottom));
+  }
+  .responsive-menu-nav ul { gap: 0; }
+  .responsive-menu-diamond { inset-block-end: -30px; }
+}

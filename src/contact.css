@@ -1,0 +1,261 @@
+.contact-diamond-fallback { display: none; }
+
+.stone-stage[data-scene="fallback"]:is([data-pose="contact-shards"], [data-pose="contact-reform"]) {
+  background-image: none;
+}
+
+.stone-stage[data-scene="fallback"] .contact-diamond-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.contact-fragment {
+  --fragment-scale: 1;
+  --fragment-offset-x: var(--fragment-x);
+  grid-area: 1 / 1;
+  display: block;
+  width: var(--stone-diamond-image-size);
+  aspect-ratio: 1116 / 691;
+  opacity: var(--fragment-opacity);
+  transform: translate(calc(var(--fragment-offset-x) / var(--stone-contact-scale)), calc(var(--fragment-y) / var(--stone-contact-scale)))
+    perspective(760px) rotate(var(--fragment-rotation)) rotateX(var(--fragment-tilt)) rotateY(var(--fragment-turn))
+    scale(calc(var(--fragment-width) * var(--fragment-scale)), calc(var(--fragment-height) * var(--fragment-scale)));
+  animation: contact-fragment-spread var(--contact-break-duration) cubic-bezier(.17,.67,.18,1) both;
+}
+
+[data-bursting="false"] .contact-fragment {
+  animation-delay: calc(-1 * var(--contact-break-duration));
+}
+
+.contact-fragment-piece {
+  position: relative;
+  display: block;
+  height: 100%;
+  clip-path: var(--fragment-clip);
+  animation: contact-fragment-drift var(--fragment-drift) ease-in-out var(--contact-break-duration) infinite alternate;
+}
+
+.contact-fragment-piece::before,
+.contact-fragment-piece::after,
+.contact-fragment-reflection {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.contact-fragment-piece::before {
+  background: url('./assets/brilliant-cut.webp') center / 100% 100% no-repeat;
+  animation: contact-facet-crystal-out var(--contact-break-duration) ease both;
+}
+
+.contact-fragment-piece::after {
+  background: linear-gradient(127deg, rgb(206 222 243 / .025) 12%, rgb(215 230 250 / .075) 37%,
+    rgb(236 245 255 / .94) 49%, rgb(219 233 250 / .095) 55%, rgb(209 224 245 / .035) 78%) 100% 0 / 220% 100%;
+  animation: contact-facet-light-in var(--contact-break-duration) ease both,
+    contact-facet-light-sweep var(--fragment-drift) ease-in-out infinite alternate;
+}
+
+.contact-fragment-reflection {
+  --reflection-image: url('/images/projects/fuselab-bg-img.png');
+  --reflection-crop: calc(50% + var(--fragment-x) / 10) calc(50% + var(--fragment-y) / 10) / 110% 110%;
+  --facet-opacity: var(--fragment-reflection-opacity);
+  background: var(--reflection-image) var(--reflection-crop) no-repeat;
+  mask: var(--reflection-image) var(--reflection-crop) no-repeat luminance;
+  animation: contact-facet-light-in var(--contact-break-duration) ease both;
+}
+
+[data-bursting="false"] .contact-fragment-piece::before { animation-delay: calc(-1 * var(--contact-break-duration)); }
+[data-bursting="false"] .contact-fragment-piece::after { animation-delay: calc(-1 * var(--contact-break-duration)), 0s; }
+[data-bursting="false"] .contact-fragment-reflection { animation-delay: calc(-1 * var(--contact-break-duration)); }
+
+[data-pose="contact-reform"] .contact-fragment-piece::before {
+  animation: contact-facet-crystal-out var(--contact-shift-duration) ease reverse both;
+}
+
+[data-pose="contact-reform"] .contact-fragment-piece::after,
+[data-pose="contact-reform"] .contact-fragment-reflection {
+  animation: contact-facet-light-in var(--contact-shift-duration) ease reverse both;
+}
+
+[data-pose="contact-reform"] .contact-fragment {
+  animation: contact-fragment-rejoin var(--contact-shift-duration) cubic-bezier(.4,0,.73,1) both;
+}
+
+@keyframes contact-fragment-spread { from { opacity: 1; transform: scale(var(--fragment-start-size)); } }
+@keyframes contact-fragment-rejoin { to { opacity: 1; transform: scale(var(--fragment-start-size)); } }
+@keyframes contact-fragment-drift { to { translate: 4px -10px; rotate: 5deg; } }
+@keyframes contact-facet-crystal-out { to { opacity: 0; } }
+@keyframes contact-facet-light-in { from { opacity: 0; } to { opacity: var(--facet-opacity, .94); } }
+@keyframes contact-facet-light-sweep { to { background-position: 0 0; } }
+
+@media (width < 550px) {
+  .contact-fragment { --fragment-offset-x: var(--fragment-mobile-x); }
+}
+
+.contact {
+  display: grid;
+  grid-template-rows: minmax(335px, 1fr) minmax(84px, 12.6%);
+  height: 100svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.contact-main,
+.contact-legal {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(26px, 5svh, 52px);
+  padding: var(--header-height) var(--page-gutter) 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.contact-title {
+  font-size: clamp(60px, min(7.2vw, 14.5svh), 146px);
+  font-style: italic;
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -.058em;
+  clip-path: inset(-.18em -.28em 0 -.16em);
+}
+
+.contact-mask {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.contact-letter,
+.contact-rise {
+  opacity: 0;
+  transform: translateY(calc(100% + 10px));
+}
+
+.contact-letter { display: inline-block; }
+.contact-row .contact-rise { display: inline-block; }
+
+.contact[data-revealed="true"] .contact-letter {
+  animation: contact-text-rise 560ms cubic-bezier(.23,.66,.28,1) calc(var(--letter-index) * 48ms) both;
+}
+
+.contact[data-revealed="true"] .contact-rise {
+  animation: contact-text-rise 580ms cubic-bezier(.23,.66,.28,1) calc(570ms + var(--contact-row-order, 0) * 140ms) both;
+}
+
+@keyframes contact-text-rise {
+  to { opacity: 1; transform: none; }
+}
+
+.contact-details {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.contact-details dl {
+  display: grid;
+  gap: clamp(12px, 2svh, 19px);
+  margin: 0;
+  font-size: clamp(14px, 1.1vw, 21px);
+  text-align: left;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: clamp(76px, 9vw, 172px) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.contact-row dt {
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 600;
+}
+
+.contact-row dd { margin: 0; overflow-wrap: anywhere; }
+.contact-row dd a:hover { text-decoration: underline; }
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, .95vw, 18px);
+  margin-top: clamp(14px, 2.5svh, 24px);
+  font-size: clamp(14px, 1.05vw, 20px);
+  font-weight: 600;
+}
+
+.contact-links a {
+  display: grid;
+  place-items: center;
+  min-width: clamp(90px, 8.1vw, 156px);
+  min-height: clamp(38px, 5.5svh, 53px);
+  padding: 4px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.contact-links a:first-child { min-width: clamp(90px, 8.65vw, 166px); }
+
+.contact-legal {
+  display: grid;
+  overflow: clip;
+  filter: brightness(75%);
+  pointer-events: none;
+}
+
+.contact-legal-panel {
+  display: grid;
+  place-content: center;
+  padding: 16px var(--page-gutter);
+  border-top: 1px solid rgb(255 255 255 / .22);
+  font-size: clamp(14px, .94vw, 18px);
+  line-height: 1.55;
+  text-align: center;
+  word-break: keep-all;
+  transform: translateY(100%);
+}
+
+.contact-legal-panel > p:first-child { font-weight: 300; }
+
+.contact[data-revealed="true"] .contact-legal-panel {
+  animation: contact-legal-slide 570ms cubic-bezier(.23,.66,.28,1) 990ms both;
+}
+
+@keyframes contact-legal-slide {
+  to { transform: none; }
+}
+
+@media (width <= 1440px) {
+  .contact-links a {
+    height: clamp(30px, 2.721354vw, 52.25px);
+    min-width: 0;
+    min-height: 0;
+    padding-block: 0;
+    aspect-ratio: 155.52 / 52.25;
+  }
+
+  .contact-links a:first-child {
+    min-width: 0;
+    aspect-ratio: 166 / 52.25;
+  }
+}
+
+@media (width < 768px) {
+  .contact-fragment { --fragment-scale: .72; }
+  .contact { grid-template-rows: minmax(470px, 1fr) minmax(78px, 12.6%); }
+  .contact-main {
+    padding-top: calc(var(--header-height) + 12px);
+  }
+  .contact-title { font-size: clamp(44px, 10vw, 72px); }
+  .contact-details dl { gap: 9px; }
+  .contact-links { margin-top: 14px; }
+  .contact-legal-panel { padding-block: 12px; font-size: 12px; }
+}

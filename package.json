@@ -1,22 +1,22 @@
 {
-  "name": "lee-geon-gyu-afternoon-portfolio",
+  "name": "portfolio",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prepare-sites-build.mjs",
-    "preview": "vite preview --configLoader native",
-    "test:sites": "node --test tests/sites-worker.test.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/unbounded": "5.3.0",
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "@phosphor-icons/react": "2.1.10",
     "@vitejs/plugin-react": "5.0.4",
-    "lucide-react": "^0.577.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "three": "^0.185.0",
-    "three-mesh-bvh": "^0.9.15",
     "vite": "6.4.2"
   }
 }

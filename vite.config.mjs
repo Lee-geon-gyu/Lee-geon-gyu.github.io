@@ -2,8 +2,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  resolve: { preserveSymlinks: true },
-  base: './',
   build: {
     outDir: "dist/client",
   },
@@ -16,11 +14,6 @@ export default defineConfig({
     warmup: {
       clientFiles: ["./src/main.jsx"],
     },
-  },
-  preview: {
-    host: "localhost",
-    port: 4173,
-    strictPort: true,
   },
   plugins: [react()],
 });

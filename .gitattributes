@@ -1,2 +1,0 @@
-# Preserve the exact original content bytes on Windows and Linux checkouts.
-public/images/** -text
