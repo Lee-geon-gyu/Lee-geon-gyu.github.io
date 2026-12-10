@@ -2,6 +2,8 @@ const brandingCover = { image: 'images/categories/branding-portrait.png', tone: 
 const redesignCover = { image: 'images/categories/redesign-building.png', tone: 'blue' };
 const vibeCover = { image: 'images/projects/3Droom-bg-img.png' };
 
+const showFuselab = false;
+
 export const projectCategories = [
   {
     name: 'BRANDING',
@@ -35,7 +37,7 @@ export const projectCategories = [
         description: 'EATGO는 자동화 식단 기록 시스템을 기반으로\n식단관리에 도움을 주는 다이어트 보조 모바일 애플리케이션입니다.',
         urls: [['Process View', 'https://r00neyj.github.io/Eatgo_Process/']],
       },
-      {
+      ...(showFuselab ? [{
         name: 'fuse.lab',
         image: 'images/projects/fuselab-bg-img.png',
         photoPosition: '88% 53%',
@@ -48,7 +50,7 @@ export const projectCategories = [
         },
         description: 'fuse.lab은 기획, 디자인, 개발의 과정을 하나의 팀에서\n유기적으로 연결하여 아이디어를 실현하는 에이전시 플랫폼입니다.',
         urls: [['Web View', 'https://fuselab.mycafe24.com/']],
-      },
+      }] : []),
     ],
   },
   {
