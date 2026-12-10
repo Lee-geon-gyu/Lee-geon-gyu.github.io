@@ -107,6 +107,7 @@ export const diamondFragmentVertex = /* glsl */ String.raw`
 export const diamondFragmentSurface = /* glsl */ String.raw`
   uniform sampler2D uBrilliant;
   uniform sampler2D uReflection;
+  uniform vec2 uParallax;
   uniform float uDepthRange;
   uniform float uSpread;
   uniform float uGlintTime;
@@ -117,7 +118,8 @@ export const diamondFragmentSurface = /* glsl */ String.raw`
 
   void main() {
     vec3 normal = normalize(vFacet);
-    vec3 ray = reflect(vec3(0.0, 0.0, -1.0), normal);
+    vec3 incident = normalize(vec3(-uParallax.x * 0.15 * uSpread, uParallax.y * 0.12 * uSpread, -1.0));
+    vec3 ray = reflect(incident, normal);
     float key = max(dot(ray, normalize(vec3(-0.49, 0.77, 0.53))), 0.0);
     float edge = max(dot(ray, normalize(vec3(0.91, 0.18, 0.42))), 0.0);
     float rim = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 2.1);
@@ -135,15 +137,17 @@ export const diamondFragmentSurface = /* glsl */ String.raw`
       + white * (0.32 * rim + 0.26 * pow(edge, 18.0) + 0.17 * sheen + 0.22 * glint);
     vec4 crystal = texture2D(uBrilliant, vSurface);
     color = mix(color, crystal.rgb, crystal.a * (1.0 - open) * 0.72);
-    float glassAlpha = min(0.94, 0.018 + 0.025 * near + 0.095 * sheen + 0.54 * glint
-      + 0.36 * rim * rim + 0.16 * pow(edge, 18.0));
-    vec2 reflectionUV = vSurface + ray.xy * 0.24 + (near - 0.62) * vec2(0.48, -0.31);
+    float glassAlpha = min(0.91, 0.012 + 0.023 * near + 0.075 * sheen + 0.43 * glint
+      + 0.28 * rim * rim + 0.12 * pow(edge, 18.0));
+    vec2 reflectionUV = vSurface + ray.xy * 0.24 + (near - 0.62) * vec2(0.48, -0.31)
+      + uParallax * vec2(0.19, -0.16) * mix(0.62, 1.0, near);
     vec3 reflection = texture2D(uReflection, reflectionUV).rgb;
-    float imageLight = smoothstep(0.012, 0.52, max(reflection.r, max(reflection.g, reflection.b)));
+    float imageLight = smoothstep(0.012, 0.38, max(reflection.r, max(reflection.g, reflection.b)));
     float facing = smoothstep(0.55, 0.92, abs(normal.z));
-    float reflectionAlpha = 0.34 * imageLight * facing * mix(0.32, 1.0, near) * (1.0 - glassAlpha);
+    float reflectionAlpha = 0.58 * imageLight * facing * mix(0.32, 1.0, near) * (1.0 - glassAlpha);
     float reflectedAlpha = glassAlpha + reflectionAlpha;
-    color = mix(color, reflection, open * reflectionAlpha / reflectedAlpha);
+    vec3 litReflection = vec3(1.0) - exp(-3.25 * reflection);
+    color = mix(color, litReflection, open * reflectionAlpha / reflectedAlpha);
     float alpha = mix(1.0, min(reflectedAlpha, 0.94), open);
     gl_FragColor = vec4(clamp(color, 0.0, 1.0), alpha);
     #include <colorspace_fragment>

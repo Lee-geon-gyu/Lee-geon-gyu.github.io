@@ -20,7 +20,7 @@ const licenses = [
   "웹디자인개발기능사",
   "ACP Photoshop",
   "ACP Illustrator",
-  // "컴퓨터활용능력 2급", // 결과 발표 후 표시
+  "컴퓨터활용능력 2급",
   "자동차운전면허 1종 보통",
 ];
 

@@ -10,6 +10,7 @@ const fallbackFragments = [...fallbackLayout, ...contactFleckLayout].map((target
   const angle = -Math.PI + step * (index % fallbackLayout.length);
   const point = (t) => `${50 + Math.cos(t) * 100}% ${50 + Math.sin(t) * 100}%`;
   const facing = Math.cos(target.tilt * Math.PI / 180) * Math.cos(target.turn * Math.PI / 180);
+  const frontLight = Math.max(0, (Math.abs(facing) - .55) / .45);
   return {
     '--fragment-clip': `polygon(50% 50%, ${point(angle)}, ${point(angle + step)})`,
     '--fragment-x': `${target.x * 100}vw`,
@@ -18,10 +19,12 @@ const fallbackFragments = [...fallbackLayout, ...contactFleckLayout].map((target
     '--fragment-rotation': `${target.roll}deg`,
     '--fragment-tilt': `${target.tilt}deg`,
     '--fragment-turn': `${target.turn}deg`,
+    '--fragment-parallax-depth': target.parallaxDepth,
     '--fragment-width': target.width * 6.4,
     '--fragment-height': target.height * 10,
     '--fragment-opacity': .78 + target.depth * .13,
-    '--fragment-reflection-opacity': .46 * facing ** 2 * (.6 + .4 * target.depth),
+    '--fragment-reflection-opacity': (.46 * facing ** 2 + .23 * frontLight ** 2) * (.6 + .4 * target.depth),
+    '--fragment-reflection-brightness': 1 + 1.65 * frontLight,
     '--fragment-start-size': index < fallbackLayout.length ? 1 : .001,
     '--fragment-drift': `${5 + index % 4}s`,
   };

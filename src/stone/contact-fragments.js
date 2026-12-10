@@ -1,6 +1,7 @@
 // Centers follow the reference frame. Facet width and height use the viewport's short edge.
 const formatLayout = (rows) => rows.map(([x, y, width, height, roll, tilt, turn, depth]) => (
-  { x, y, width, height, roll, tilt, turn, depth }
+  { x, y, width, height, roll, tilt, turn, depth,
+    parallaxDepth: .18 + .82 * Math.max(0, Math.min(1, (depth + .78) / 1.73)) }
 ));
 
 export function compactContactFragmentX({ x, y, width }) {

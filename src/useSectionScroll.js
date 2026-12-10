@@ -9,9 +9,9 @@ export const profileExitTiming = { duration: 350, maxDelay: 165 };
 export const heroProjectTiming = { copy: 840, focusPause: 110, travel: 1220 };
 export const projectHeroExitTiming = { stagger: 55, logoDelay: 620, logoDuration: 900, stoneDelay: 410, stoneDuration: 1270 };
 
-function canScrollWithin(section, direction) {
+function canScrollWithin(section, direction, scrollTop = section?.scrollTop) {
   if (!section?.hasAttribute('data-section-scroll')) return false;
-  return direction < 0 ? section.scrollTop > 1 : section.scrollTop + section.clientHeight < section.scrollHeight - 1;
+  return direction < 0 ? scrollTop > 1 : scrollTop + section.clientHeight < section.scrollHeight - 1;
 }
 
 export function useSectionScroll(sectionIds, stepInSection, {
@@ -233,9 +233,15 @@ export function useSectionScroll(sectionIds, stepInSection, {
     }
   }, [enabled, isChoosingProject, nudgePrompt, onProjectTravel, reverseProjectExit, sectionIds, settleAt]);
 
-  const step = useCallback((direction) => {
+  const step = useCallback((direction, distance) => {
     if (!enabled || transition.current) return;
     const index = current.current;
+    const section = document.getElementById(sectionIds[index]);
+    if (canScrollWithin(section, direction)) {
+      if (direction < 0) nudgePrompt(direction);
+      section.scrollBy({ top: direction * (distance ?? section.clientHeight * .8), behavior: 'smooth' });
+      return;
+    }
     if (stepInSection(sectionIds[index], direction)) {
       nudgePrompt(direction);
     } else goTo(index + direction);
@@ -271,20 +277,30 @@ export function useSectionScroll(sectionIds, stepInSection, {
       const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
       const section = sectionIds[current.current];
       if (event.ctrlKey || event.target.closest?.('dialog[open]') || (horizontal && section !== 'project')) return;
-      const scroller = event.target.closest?.('[data-section-scroll]');
-      if (!transition.current && !horizontal && scroller?.id === section && canScrollWithin(scroller, Math.sign(event.deltaY))) {
-        if (event.deltaY < 0) nudgePrompt(-1);
-        return;
-      }
-      event.preventDefault();
+      const delta = (horizontal ? event.deltaX : event.deltaY)
+        * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      if (!delta) return;
       const now = performance.now();
       if (now - lastWheel > 155) {
         wheelAmount = 0;
         wheelConsumed = false;
       }
       lastWheel = now;
-      const delta = horizontal ? event.deltaX : event.deltaY;
-      wheelAmount += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      if (!transition.current && !horizontal) {
+        const scroller = document.getElementById(section);
+        if (canScrollWithin(scroller, Math.sign(delta))) {
+          // A single wheel gesture should not both reach the edge and leave the section.
+          wheelConsumed = true;
+          if (delta < 0) nudgePrompt(-1);
+          if (event.target.closest?.('[data-section-scroll]') !== scroller) {
+            event.preventDefault();
+            scroller.scrollBy({ top: delta, behavior: 'instant' });
+          }
+          return;
+        }
+      }
+      event.preventDefault();
+      wheelAmount += delta;
       if (wheelConsumed || Math.abs(wheelAmount) < 20) return;
       wheelConsumed = true;
       if (horizontal) {
@@ -306,20 +322,28 @@ export function useSectionScroll(sectionIds, stepInSection, {
       if (!down && !up && event.code !== 'Home' && event.code !== 'End') return;
       event.preventDefault();
       if (down || up) {
-        const direction = down ? 1 : -1;
-        const section = document.getElementById(sectionIds[current.current]);
-        if (!transition.current && canScrollWithin(section, direction)) {
-          if (up) nudgePrompt(direction);
-          const distance = event.code.startsWith('Arrow') ? 48 : section.clientHeight * .8;
-          section.scrollBy({ top: direction * distance, behavior: 'smooth' });
-        } else step(direction);
+        step(down ? 1 : -1, event.code.startsWith('Arrow') ? 48 : undefined);
       } else goTo(event.code === 'Home' ? 0 : sectionIds.length - 1);
     }
 
     function touchstart(event) {
       touchStart = event.touches.length === 1 && !event.target.closest?.('dialog[open]') ? event.touches[0] : undefined;
-      touchScroller = touchStart && event.target.closest?.('[data-section-scroll]');
+      const section = touchStart && enabled && !transition.current ? document.getElementById(sectionIds[current.current]) : null;
+      touchScroller = section?.hasAttribute('data-section-scroll') ? section : undefined;
       touchScrollTop = touchScroller?.scrollTop;
+    }
+
+    function touchmove(event) {
+      if (!touchStart || !touchScroller || !event.cancelable || event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      const dx = touchStart.clientX - touch.clientX;
+      const dy = touchStart.clientY - touch.clientY;
+      // Keep boundary swipes available to section navigation while content scrolls natively.
+      if (Math.abs(dy) > Math.abs(dx) && !canScrollWithin(touchScroller, Math.sign(dy), touchScrollTop)) event.preventDefault();
+    }
+
+    function touchcancel() {
+      touchStart = undefined;
     }
 
     function touchend(event) {
@@ -328,8 +352,8 @@ export function useSectionScroll(sectionIds, stepInSection, {
       const dx = touchStart.clientX - touch.clientX;
       const dy = touchStart.clientY - touch.clientY;
       touchStart = undefined;
-      if (touchScroller && (touchScroller.scrollTop !== touchScrollTop || canScrollWithin(touchScroller, Math.sign(dy)))) return;
-      if (Math.abs(dy) > 35 && Math.abs(dy) > Math.abs(dx)) step(Math.sign(dy));
+      if (touchScroller && touchScroller.scrollTop !== touchScrollTop) return;
+      if (Math.abs(dy) > 35 && Math.abs(dy) > Math.abs(dx)) step(Math.sign(dy), Math.abs(dy));
       else if (!transition.current && Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) stepInSection(sectionIds[current.current], Math.sign(dx));
     }
 
@@ -338,20 +362,24 @@ export function useSectionScroll(sectionIds, stepInSection, {
     window.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('keydown', key);
     window.addEventListener('touchstart', touchstart, { passive: true });
+    window.addEventListener('touchmove', touchmove, { passive: false });
     window.addEventListener('touchend', touchend, { passive: true });
+    window.addEventListener('touchcancel', touchcancel, { passive: true });
     return () => {
       window.removeEventListener('scroll', syncScroll);
       window.removeEventListener('resize', syncViewport);
       window.removeEventListener('wheel', wheel);
       window.removeEventListener('keydown', key);
       window.removeEventListener('touchstart', touchstart);
+      window.removeEventListener('touchmove', touchmove);
       window.removeEventListener('touchend', touchend);
+      window.removeEventListener('touchcancel', touchcancel);
       window.clearTimeout(timer.current);
       cancelAnimationFrame(frame.current);
       pulse.current?.cancel();
       transition.current = false;
     };
-  }, [goTo, nudgePrompt, sectionIds, select, step, stepInSection]);
+  }, [enabled, goTo, nudgePrompt, sectionIds, select, step, stepInSection]);
 
   return { active, settled, focused, leavingForProfile, leavingForHero, leavingProfile, journeyPhase, returningToEpilogue, epilogueApproach, endingExit, directArrival, jumpTo, step, prompt };
 }

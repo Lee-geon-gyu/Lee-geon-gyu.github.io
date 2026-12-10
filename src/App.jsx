@@ -11,6 +11,7 @@ import { projectCategories, projectCategoryOptions, projectWorks } from './proje
 import { ResponsiveMenu } from './ResponsiveMenu.jsx';
 import { RollButtonLabel } from './RollButtonLabel.jsx';
 import { StarField } from './StarField.jsx';
+import { useParallax } from './useParallax.js';
 import obsidianImage from './assets/obsidian.webp';
 import { diamondSlotWidth, measureStoneFrame } from './stone/framing.js';
 import { heroProjectTiming, profileEntryTiming, profileExitTiming, projectHeroExitTiming, projectPickerExitDuration, slideDuration, useSectionScroll } from './useSectionScroll.js';
@@ -129,7 +130,7 @@ function SectionIndex({ active, goTo }) {
   );
 }
 
-function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, onCentered, onProjectViewMotionComplete, centerFromProject, litProject, approaching, endingExit, bursting, returning }) {
+function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, parallax, onCentered, onProjectViewMotionComplete, centerFromProject, litProject, approaching, endingExit, bursting, returning }) {
   const stage = useRef(null);
   const lighting = useRef(null);
 
@@ -245,7 +246,7 @@ function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, 
     }
 
     import('./stone/scene.js').then(({ mountStone }) => {
-      if (!cancelled) dispose = mountStone(container, { onReady: revealStone, motion, headerGem });
+      if (!cancelled) dispose = mountStone(container, { onReady: revealStone, motion, parallax, headerGem });
     }).catch((error) => {
       if (!cancelled) {
         console.error('Unable to initialize the stone scene', error);
@@ -258,7 +259,7 @@ function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, 
       cancelled = true;
       dispose?.();
     };
-  }, [headerGem, motion, onReady]);
+  }, [headerGem, motion, onReady, parallax]);
 
   return <div ref={stage} className="stone-stage" data-pose={pose} aria-hidden="true"
     data-center-from-project={centerFromProject} data-approaching={approaching} data-ending-exit={endingExit}
@@ -273,6 +274,9 @@ function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, 
 }
 
 export function App({ projectPreview }) {
+  const portfolio = useRef(null);
+  const parallax = useRef({ x: 0, y: 0 });
+  useParallax(portfolio, parallax);
   const headerMark = useRef(null);
   const headerGem = useRef(null);
   const [intro, setIntro] = useState('stars');
@@ -434,7 +438,7 @@ export function App({ projectPreview }) {
   }
 
   return (
-    <div className="portfolio" data-ready={navigationReady} data-intro={projectPreview ? undefined : intro}
+    <div ref={portfolio} className="portfolio" data-ready={navigationReady} data-intro={projectPreview ? undefined : intro}
       data-project-preview={Boolean(projectPreview)} data-active-section={sectionIds[active]} data-leaving-for-hero={leavingForHero}
       data-project-entry={projectEntry} data-journey-phase={journeyPhase} data-direct-arrival={directArrival} style={introSteps}>
       <PortfolioCursor />
@@ -443,7 +447,7 @@ export function App({ projectPreview }) {
       <SectionIndex active={active} goTo={navigateToSection} />
       <StarField />
       <Stone headerMark={headerMark} headerGem={headerGem} onReady={onReady} onIntroComplete={onIntroComplete}
-        pose={stonePose} motion={stoneMotion} centerFromProject={projectUsesStone} litProject={litProject}
+        pose={stonePose} motion={stoneMotion} parallax={parallax} centerFromProject={projectUsesStone} litProject={litProject}
         approaching={stonePose === 'ending-diamond' && epilogueApproach} endingExit={endingExit}
         bursting={journeyPhase === 'contact-break'} returning={returningToEpilogue}
         onCentered={() => setProjectEntry(entry => entry === 'centering' ? 'centered' : entry)}

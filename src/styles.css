@@ -134,6 +134,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
 }
 
 .portfolio {
+  --hero-title-size: 11.458333vw;
   --hero-title-weight: 700;
   --hero-title-spacing: -.04em;
   --profile-content-drop: 38px;
@@ -295,6 +296,12 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   }
 }
 
+@property --stone-parallax-gain {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 .stone-stage {
   --stone-project-offset: 3svh;
   --stone-project-transform: translateY(var(--stone-project-offset)) scale(var(--stone-project-scale, .76));
@@ -312,7 +319,17 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   height: 100svh;
   overflow: hidden;
   pointer-events: none;
-  transition: transform var(--project-shift) cubic-bezier(.22,.72,.25,1), opacity 380ms ease;
+  translate: calc(var(--parallax-distance-x) * var(--stone-parallax-gain))
+    calc(var(--parallax-distance-y) * var(--stone-parallax-gain));
+  transition: transform var(--project-shift) cubic-bezier(.22,.72,.25,1), opacity 380ms ease,
+    --stone-parallax-gain 360ms ease;
+}
+
+.stone-stage:is([data-pose="hero"], [data-pose="hold"]) { --stone-parallax-gain: .68; }
+.stone-stage[data-pose="project"] { --stone-parallax-gain: .16; }
+.stone-stage:is([data-pose="ending-diamond"], [data-pose="contact-focus"],
+  [data-pose="contact-shards"], [data-pose="contact-reform"]) {
+  --stone-parallax-gain: var(--ending-object-parallax);
 }
 
 .stone-stage canvas { display: block; width: 100%; height: 100%; }
@@ -557,7 +574,6 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
 .portfolio[data-direct-arrival="true"][data-project-entry="idle"] > .stone-stage { transition: none; }
 
 .hero {
-  --title-size: 11.458333vw;
   --orbit-size: min(63vw, 114svh);
   position: relative;
   height: 100svh;
@@ -634,8 +650,8 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   --exit-x: 106vw;
   position: absolute;
   right: var(--page-gutter);
-  bottom: calc(-0.31 * var(--title-size));
-  font-size: var(--title-size);
+  bottom: calc(-0.31 * var(--hero-title-size));
+  font-size: var(--hero-title-size);
   font-weight: var(--hero-title-weight);
   line-height: 1.3;
   letter-spacing: var(--hero-title-spacing);
@@ -647,7 +663,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   --letter-stagger: var(--subtitle-letter-stagger);
   --exit-x: -106vw;
   position: absolute;
-  top: min(67.75%, calc(100% - 1.25 * var(--title-size)));
+  top: min(67.75%, calc(100% - 1.25 * var(--hero-title-size)));
   left: var(--page-gutter);
   color: var(--color-secondary);
   font: italic 400 4.166667vw / 1.3375 var(--font-serif);
@@ -811,7 +827,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
 }
 
 @keyframes fallback-diamond-preview {
-  to { transform: perspective(1500px) rotateY(49deg); }
+  to { transform: perspective(1500px) rotateY(24deg); }
 }
 
 .stone-stage[data-scene="fallback"]:is([data-pose$="fracture"], [data-pose$="reforming"])::after {
@@ -847,7 +863,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
     position: absolute;
     z-index: 2;
     inset-inline: var(--page-gutter);
-    bottom: calc(clamp(0px, 140px - 9.722222vw, 8svh) - .31 * var(--title-size));
+    bottom: calc(clamp(0px, 140px - 9.722222vw, 8svh) - .31 * var(--hero-title-size));
     display: grid;
   }
 
@@ -857,7 +873,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   .hero-copy-group > .hero-title {
     justify-self: end;
     /* Scale the full-page gap between the visible glyphs, independent of their line boxes. */
-    margin-block-start: calc(var(--hero-copy-gap) - .277 * var(--title-size) - .05 * var(--hero-subtitle-size));
+    margin-block-start: calc(var(--hero-copy-gap) - .277 * var(--hero-title-size) - .05 * var(--hero-subtitle-size));
   }
 }
 
@@ -889,7 +905,8 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   :root { --header-gutter: 20px; --page-gutter: 24px; }
   .wordmark { font-size: 16px; gap: 8px; }
   .wordmark-mark { width: 17px; }
-  .hero { --title-size: 15vw; --orbit-size: min(103vw, 78svh); }
+  .portfolio { --hero-title-size: 15vw; }
+  .hero { --orbit-size: min(103vw, 78svh); }
   .hero-orbit { left: 50%; top: 46%; }
   .hero-copy-group { --hero-subtitle-size: 6vw; }
   .hero-subtitle { text-indent: 0.125em; }
@@ -899,4 +916,34 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
 
 @media (width < 375px) {
   .site-header, .stone-stage { min-width: 375px; }
+}
+
+.portfolio {
+  --parallax-range: clamp(16px, 3.4vw, 38px);
+  --ending-object-parallax: .64;
+  --parallax-distance-x: calc(var(--parallax-x, 0) * var(--parallax-range));
+  --parallax-distance-y: calc(var(--parallax-y, 0) * var(--parallax-range) * .74);
+}
+
+.portfolio > .portfolio-stars {
+  scale: 1.025;
+  translate: calc(var(--parallax-distance-x) * -.17) calc(var(--parallax-distance-y) * -.18);
+}
+
+.hero-sky {
+  translate: calc(var(--parallax-distance-x) * .36) calc(var(--parallax-distance-y) * .36);
+}
+
+.hero-copy, .epilogue-title, .contact-main {
+  translate: calc(var(--parallax-distance-x) * .2) calc(var(--parallax-distance-y) * .2);
+}
+
+.project-category-list, .project-showcase .project-detail-mark > span,
+.profile-identity, .profile-records {
+  translate: calc(var(--parallax-distance-x) * .095) calc(var(--parallax-distance-y) * .095);
+}
+
+.project-showcase-photo .project-water-media {
+  scale: 1.025;
+  translate: calc(var(--parallax-distance-x) * -.14) calc(var(--parallax-distance-y) * -.14);
 }

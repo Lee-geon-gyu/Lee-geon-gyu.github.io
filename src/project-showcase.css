@@ -161,7 +161,6 @@
   font-size: max(var(--showcase-text-min), calc(1em - 2px));
 }
 .project-showcase .project-detail-info p {
-  color: rgb(255 255 255 / .6);
   font-size: calc(var(--showcase-text-min) + 2px);
 }
 

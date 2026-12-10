@@ -14,13 +14,23 @@
 .contact-fragment {
   --fragment-scale: 1;
   --fragment-offset-x: var(--fragment-x);
+  --fragment-parallax-offset: calc((var(--fragment-parallax-depth) - 1) * var(--ending-object-parallax));
+  --fragment-parallax-x: calc(var(--parallax-distance-x) * var(--fragment-parallax-offset));
+  --fragment-parallax-y: calc(var(--parallax-distance-y) * var(--fragment-parallax-offset));
+  --fragment-view-x: calc(var(--parallax-x, 0) * var(--ending-object-parallax));
+  --fragment-view-y: calc(var(--parallax-y, 0) * var(--ending-object-parallax));
   grid-area: 1 / 1;
   display: block;
   width: var(--stone-diamond-image-size);
   aspect-ratio: 1116 / 691;
   opacity: var(--fragment-opacity);
-  transform: translate(calc(var(--fragment-offset-x) / var(--stone-contact-scale)), calc(var(--fragment-y) / var(--stone-contact-scale)))
-    perspective(760px) rotate(var(--fragment-rotation)) rotateX(var(--fragment-tilt)) rotateY(var(--fragment-turn))
+  transform: translate(
+      calc((var(--fragment-offset-x) + var(--fragment-parallax-x)) / var(--stone-contact-scale)),
+      calc((var(--fragment-y) + var(--fragment-parallax-y)) / var(--stone-contact-scale))
+    )
+    perspective(760px) rotate(var(--fragment-rotation))
+    rotateX(calc(var(--fragment-tilt) - var(--fragment-view-y) * 3deg * var(--fragment-parallax-depth)))
+    rotateY(calc(var(--fragment-turn) - var(--fragment-view-x) * 4deg * var(--fragment-parallax-depth)))
     scale(calc(var(--fragment-width) * var(--fragment-scale)), calc(var(--fragment-height) * var(--fragment-scale)));
   animation: contact-fragment-spread var(--contact-break-duration) cubic-bezier(.17,.67,.18,1) both;
 }
@@ -52,17 +62,20 @@
 
 .contact-fragment-piece::after {
   background: linear-gradient(127deg, rgb(206 222 243 / .025) 12%, rgb(215 230 250 / .075) 37%,
-    rgb(236 245 255 / .94) 49%, rgb(219 233 250 / .095) 55%, rgb(209 224 245 / .035) 78%) 100% 0 / 220% 100%;
+    rgb(236 245 255 / .7) 49%, rgb(219 233 250 / .075) 55%, rgb(209 224 245 / .025) 78%) 100% 0 / 220% 100%;
   animation: contact-facet-light-in var(--contact-break-duration) ease both,
     contact-facet-light-sweep var(--fragment-drift) ease-in-out infinite alternate;
 }
 
 .contact-fragment-reflection {
   --reflection-image: url('/images/projects/fuselab-bg-img.png');
-  --reflection-crop: calc(50% + var(--fragment-x) / 10) calc(50% + var(--fragment-y) / 10) / 110% 110%;
+  --reflection-crop:
+    calc(50% + var(--fragment-x) / 10 + var(--fragment-view-x) * 24%)
+    calc(50% + var(--fragment-y) / 10 + var(--fragment-view-y) * 20%) / 165% 155%;
   --facet-opacity: var(--fragment-reflection-opacity);
   background: var(--reflection-image) var(--reflection-crop) no-repeat;
   mask: var(--reflection-image) var(--reflection-crop) no-repeat luminance;
+  filter: brightness(var(--fragment-reflection-brightness));
   animation: contact-facet-light-in var(--contact-break-duration) ease both;
 }
 
@@ -96,7 +109,7 @@
 
 .contact {
   display: grid;
-  grid-template-rows: minmax(335px, 1fr) minmax(84px, 12.6%);
+  grid-template-rows: minmax(min-content, 1fr) minmax(84px, 12.6%);
   height: 100svh;
   overflow: auto;
   overscroll-behavior: contain;
@@ -115,13 +128,14 @@
   align-content: center;
   justify-items: center;
   gap: clamp(26px, 5svh, 52px);
+  min-block-size: 335px;
   padding: var(--header-height) var(--page-gutter) 16px;
   text-align: center;
   pointer-events: none;
 }
 
 .contact-title {
-  font-size: clamp(60px, min(7.2vw, 14.5svh), 146px);
+  font-size: calc(var(--hero-title-size) * .9);
   font-style: italic;
   font-weight: 550;
   line-height: 1.1;
@@ -216,7 +230,7 @@
   place-content: center;
   padding: 16px var(--page-gutter);
   border-top: 1px solid rgb(255 255 255 / .22);
-  font-size: clamp(14px, .94vw, 18px);
+  font-size: 12px;
   line-height: 1.55;
   text-align: center;
   word-break: keep-all;
@@ -250,12 +264,12 @@
 
 @media (width < 768px) {
   .contact-fragment { --fragment-scale: .72; }
-  .contact { grid-template-rows: minmax(470px, 1fr) minmax(78px, 12.6%); }
+  .contact { grid-template-rows: minmax(min-content, 1fr) minmax(78px, 12.6%); }
   .contact-main {
+    min-block-size: 470px;
     padding-top: calc(var(--header-height) + 12px);
   }
-  .contact-title { font-size: clamp(44px, 10vw, 72px); }
   .contact-details dl { gap: 9px; }
   .contact-links { margin-top: 14px; }
-  .contact-legal-panel { padding-block: 12px; font-size: 12px; }
+  .contact-legal-panel { padding-block: 12px; }
 }

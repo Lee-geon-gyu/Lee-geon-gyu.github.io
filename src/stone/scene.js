@@ -11,6 +11,7 @@ import {
   ShaderMaterial,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
   Vector4,
   WebGLRenderTarget,
@@ -28,14 +29,14 @@ import { coreFragment, coreVertex, diamondFragmentSurface, diamondFragmentVertex
 
 const stoneTurnSpeed = Math.PI * 2 / 48;
 const undockTurnSpeed = Math.PI * 2 / 13;
-const displayTurnSpeed = MathUtils.degToRad(66);
+const displayTurnSpeed = MathUtils.degToRad(26);
 const floatDuration = 10.5;
 const categoryResponse = 11;
 const front = new Vector3(0, 0, 1);
 const up = new Vector3(0, 1, 0);
 const key = new Vector3(-0.76, 0.65, 0.27).normalize();
 
-export function mountStone(container, { onReady, motion, headerGem }) {
+export function mountStone(container, { onReady, motion, parallax, headerGem }) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
@@ -126,6 +127,7 @@ export function mountStone(container, { onReady, motion, headerGem }) {
     uniforms: {
       uBrilliant: { value: brilliant },
       uReflection: { value: reflection },
+      uParallax: { value: new Vector2() },
       uDepthRange: { value: 1 },
       uSpread: { value: 0 },
       uGlintTime: { value: 0 },
@@ -170,6 +172,7 @@ export function mountStone(container, { onReady, motion, headerGem }) {
   let height;
   let sceneScale;
   let contactScale;
+  let endingParallaxGain;
   let frame;
   let lastTime;
   let yaw = 0;
@@ -194,7 +197,9 @@ export function mountStone(container, { onReady, motion, headerGem }) {
     height = container.clientHeight;
     const framing = measureStoneFrame(width, height);
     sceneScale = framing.scale;
-    contactScale = Number(getComputedStyle(container).getPropertyValue('--stone-contact-scale')) || 1;
+    const styles = getComputedStyle(container);
+    contactScale = Number(styles.getPropertyValue('--stone-contact-scale')) || 1;
+    endingParallaxGain = Number(styles.getPropertyValue('--ending-object-parallax')) || 1;
     shardMaterial.uniforms.uDepthRange.value = sceneScale * 1.45;
     rockMaterial.uniforms.uLightCenter.value.set(framing.x, framing.y, 0);
     rockMaterial.uniforms.uLightScale.value = sceneScale;
@@ -250,8 +255,12 @@ export function mountStone(container, { onReady, motion, headerGem }) {
   function updateDiamondShards(progress, seconds) {
     const pixelsPerSceneUnit = sceneScale * contactScale;
     const facetUnit = Math.min(width, height) / pixelsPerSceneUnit;
+    const viewX = parallax.current.x * endingParallaxGain;
+    const viewY = parallax.current.y * endingParallaxGain;
+    const viewDistance = MathUtils.clamp(width * .034, 16, 38) / pixelsPerSceneUnit;
     shardMaterial.uniforms.uSpread.value = progress;
     shardMaterial.uniforms.uGlintTime.value = seconds;
+    shardMaterial.uniforms.uParallax.value.set(viewX, viewY);
     shardGroup.position.copy(rockMaterial.uniforms.uLightCenter.value);
     shardGroup.scale.setScalar(sceneScale);
     floatingShards.forEach(({ mesh, origin, width: facetWidth, height: facetHeight, target, startScale }, index) => {
@@ -267,14 +276,18 @@ export function mountStone(container, { onReady, motion, headerGem }) {
       const thickness = Math.min(stretchX, stretchY) * .008;
       const turn = MathUtils.degToRad(target.turn) - shardYaw;
       const yawDelta = MathUtils.euclideanModulo(turn + Math.PI, 2 * Math.PI) - Math.PI;
+      const depthResponse = target.parallaxDepth;
+      // The stage follows the Epilogue diamond. Far pieces offset part of that movement.
+      const parallaxX = viewX * viewDistance * (depthResponse - 1);
+      const parallaxY = viewY * viewDistance * (depthResponse - 1) * .74;
       mesh.position.set(
-        MathUtils.lerp(origin.x, x + Math.cos(float * .76) * .06, spread),
-        MathUtils.lerp(origin.y, y + Math.sin(float) * .095, spread),
+        MathUtils.lerp(origin.x, x + parallaxX + Math.cos(float * .76) * .06, spread),
+        MathUtils.lerp(origin.y, y - parallaxY + Math.sin(float) * .095, spread),
         MathUtils.lerp(origin.z, target.depth * 1.45 + Math.cos(float) * .08, spread),
       );
       mesh.rotation.set(
-        spread * (MathUtils.degToRad(target.tilt) + Math.sin(float) * .11),
-        shardYaw + spread * (yawDelta + Math.cos(float * .87) * .13),
+        spread * (MathUtils.degToRad(target.tilt) + Math.sin(float) * .11 + viewY * .055 * depthResponse),
+        shardYaw + spread * (yawDelta + Math.cos(float * .87) * .13 - viewX * .075 * depthResponse),
         spread * (MathUtils.degToRad(-target.roll) + Math.sin(float * .83) * .09),
         'ZYX',
       );
