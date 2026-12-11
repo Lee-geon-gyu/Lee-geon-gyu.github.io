@@ -33,7 +33,7 @@ export function MenuOverlay({ label, closeLabel = '메뉴 닫기', artTitle, ren
     if (!dialog.current.open) {
       water.current.active = false;
       dialog.current.showModal();
-      dialog.current.scrollTop = 0;
+      reveal.current.scrollTop = 0;
       setOpen(true);
     }
     setClosing(false);

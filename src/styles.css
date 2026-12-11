@@ -102,6 +102,21 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   font-weight: 600;
 }
 
+.github-button .roll-button-label > span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.github-button-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+}
+
+.github-button .roll-button-label > span + span .github-button-icon { filter: brightness(0); }
+
 .portfolio[data-cursor-active]:not([data-intro="loading"], [data-intro="loader-out"]),
 .portfolio[data-cursor-active] dialog::backdrop { cursor: none; }
 
@@ -262,9 +277,12 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   font-weight: 500;
 }
 
-:is(.header-menu, .responsive-menu-nav) a {
+:is(.header-menu a, .responsive-menu-nav a, .credit-roll) {
   --roll-progress: 0;
   --roll-motion: 480ms cubic-bezier(.22, .75, .2, 1);
+}
+
+:is(.header-menu, .responsive-menu-nav) a {
   position: relative;
   display: inline-block;
 }
@@ -275,7 +293,18 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   transition: scale 320ms cubic-bezier(.22, .75, .2, 1);
 }
 
-.header-menu-label .roll-button-label > span + span { color: inherit; }
+:is(.header-menu-label, .credit-roll) .roll-button-label > span + span { color: inherit; }
+
+.credit-roll .roll-button-label { position: relative; }
+
+.credit-roll .roll-button-label::after {
+  position: absolute;
+  inset: auto 0 .1em;
+  height: 1px;
+  background: currentColor;
+  pointer-events: none;
+  content: '';
+}
 
 :is(.header-menu, .responsive-menu-nav) a::after {
   position: absolute;
@@ -293,10 +322,11 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   --menu-line-scale: 1;
 }
 
-:is(.header-menu, .responsive-menu-nav) a:focus-visible,
+:is(.header-menu a, .responsive-menu-nav a, .credit-roll):focus-visible,
 .responsive-menu-nav a[aria-current="location"] { --roll-progress: 1; }
 
 @media (hover: hover) {
+  .credit-roll:hover { --roll-progress: 1; }
   .wordmark:hover .wordmark-label { scale: 1.05; }
   :is(.header-menu, .responsive-menu-nav) a:hover {
     --menu-label-scale: .95;

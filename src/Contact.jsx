@@ -1,6 +1,6 @@
 import { AnimatedText } from './AnimatedText.jsx';
+import { GitHubButton } from './GitHubButton.jsx';
 import { LogoCredits } from './LogoCredits.jsx';
-import { RollButtonLabel } from './RollButtonLabel.jsx';
 import { compactContactFragmentX, contactFleckLayout, contactFragmentLayout } from './stone/contact-fragments.js';
 import './contact.css';
 
@@ -62,9 +62,7 @@ export function Contact({ revealed }) {
             </div>
           </dl>
           <div className="contact-mask" style={{ '--contact-row-order': 2 }}>
-            <a className="contact-github github-button contact-rise roll-button" href="https://github.com/Lee-geon-gyu">
-              <RollButtonLabel>GitHub</RollButtonLabel>
-            </a>
+            <GitHubButton className="contact-github contact-rise" />
           </div>
         </div>
       </div>

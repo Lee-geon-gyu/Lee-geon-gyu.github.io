@@ -1,14 +1,23 @@
 import { MenuOverlay } from './MenuOverlay.jsx';
+import { RollButtonLabel } from './RollButtonLabel.jsx';
 
 function CreditLink({ href, children }) {
-  return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
+  return (
+    <a className="credit-roll" href={href} target="_blank" rel="noreferrer">
+      {children.split(/(\s+)/).map((part, index) => part.trim() ? <RollButtonLabel key={index}>{part}</RollButtonLabel> : part)}
+    </a>
+  );
 }
 
 export function LogoCredits({ available }) {
   return (
     <MenuOverlay credits available={available} label="Logo Credits" closeLabel="Back to Contact"
       artTitle={<h2 className="responsive-menu-title">Logo Credits</h2>}
-      renderTrigger={props => <button className="contact-logo-credits" type="button" lang="en" {...props}>Logo Credits</button>}>
+      renderTrigger={props => (
+        <button className="contact-logo-credits credit-roll" type="button" lang="en" {...props}>
+          <RollButtonLabel>Logo Credits</RollButtonLabel>
+        </button>
+      )}>
       {() => (
         <ol className="logo-credits-list" role="list">
           <li><span>White Figma icon from the <CreditLink href="https://www.figma.com/using-the-figma-brand/">Figma brand assets</CreditLink>.</span></li>

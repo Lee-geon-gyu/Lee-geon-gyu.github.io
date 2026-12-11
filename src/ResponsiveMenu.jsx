@@ -1,8 +1,8 @@
 import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
 import { List } from '@phosphor-icons/react/dist/csr/List';
 import { Phone } from '@phosphor-icons/react/dist/csr/Phone';
+import { GitHubButton } from './GitHubButton.jsx';
 import { MenuOverlay } from './MenuOverlay.jsx';
-import { RollButtonLabel } from './RollButtonLabel.jsx';
 
 export function ResponsiveMenu({ subtitle, title, children }) {
   return (
@@ -25,9 +25,7 @@ export function ResponsiveMenu({ subtitle, title, children }) {
         <address className="responsive-menu-details">
           <p><Phone aria-hidden="true" /><span>010-8739-7139</span></p>
           <p><EnvelopeSimple aria-hidden="true" /><span>gungyu0203@naver.com</span></p>
-          <a className="responsive-menu-github github-button roll-button" href="https://github.com/Lee-geon-gyu">
-            <RollButtonLabel>GitHub</RollButtonLabel>
-          </a>
+          <GitHubButton className="responsive-menu-github" />
         </address>
       </>}
     </MenuOverlay>

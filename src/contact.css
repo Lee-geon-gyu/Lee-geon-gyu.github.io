@@ -231,8 +231,6 @@
   color: inherit;
   background: transparent;
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
   pointer-events: auto;
 }
 
