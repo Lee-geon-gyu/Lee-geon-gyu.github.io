@@ -93,6 +93,15 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   :is(a, button:enabled).roll-button:hover, .hero-scroll:enabled:hover > .roll-button { --roll-progress: 1; }
 }
 
+.github-button {
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: clamp(14px, 1.05vw, 20px);
+  font-weight: 600;
+}
+
 .portfolio[data-cursor-active]:not([data-intro="loading"], [data-intro="loader-out"]),
 .portfolio[data-cursor-active] dialog::backdrop { cursor: none; }
 

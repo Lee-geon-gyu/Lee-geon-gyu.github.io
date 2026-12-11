@@ -1,4 +1,5 @@
 import { AnimatedText } from './AnimatedText.jsx';
+import { LogoCredits } from './LogoCredits.jsx';
 import { RollButtonLabel } from './RollButtonLabel.jsx';
 import { compactContactFragmentX, contactFleckLayout, contactFragmentLayout } from './stone/contact-fragments.js';
 import './contact.css';
@@ -61,17 +62,19 @@ export function Contact({ revealed }) {
             </div>
           </dl>
           <div className="contact-mask" style={{ '--contact-row-order': 2 }}>
-            <nav className="contact-links contact-rise" aria-label="외부 프로필">
-              <a className="roll-button" href="https://github.com/Lee-geon-gyu"><RollButtonLabel>GitHub</RollButtonLabel></a>
-              <a className="roll-button" href="https://velog.io/@gungyu0203/posts"><RollButtonLabel>Velog</RollButtonLabel></a>
-            </nav>
+            <a className="contact-github github-button contact-rise roll-button" href="https://github.com/Lee-geon-gyu">
+              <RollButtonLabel>GitHub</RollButtonLabel>
+            </a>
           </div>
         </div>
       </div>
       <div className="contact-legal" inert={!revealed}>
         <div className="contact-legal-panel">
           <p>상업적 목적이 아닌 개인 포트폴리오용으로 제작된 사이트입니다.</p>
-          <p lang="en">© 2026 Lee geon-gyu Portfolio. All rights reserved.</p>
+          <div>
+            <span lang="en">© 2026 Lee geon-gyu Portfolio. All rights reserved.</span>{' '}
+            <LogoCredits available={revealed} />
+          </div>
         </div>
       </div>
     </footer>

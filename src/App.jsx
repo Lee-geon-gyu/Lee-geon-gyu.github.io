@@ -274,7 +274,7 @@ function Stone({ headerMark, headerGem, onReady, onIntroComplete, pose, motion, 
   </div>;
 }
 
-export function App({ projectPreview }) {
+export function App({ projectPreview, playLoader = !projectPreview }) {
   const portfolio = useRef(null);
   const parallax = useRef({ x: 0, y: 0 });
   useParallax(portfolio, parallax);
@@ -289,9 +289,10 @@ export function App({ projectPreview }) {
   const currentCategory = useRef(0);
   const currentProjectView = useRef('showcase');
   const stoneMotion = useRef({ pose: 'hero', turns: 0, fractureStart: null, reformStart: null, dockedAt: null });
+  const sceneReadyPhase = projectPreview ? 'hero' : playLoader ? 'loader-out' : 'falling';
   const onReady = useCallback(() => {
-    setIntro(phase => phase === 'loading' ? (projectPreview ? 'hero' : 'loader-out') : phase);
-  }, [projectPreview]);
+    setIntro(phase => phase === 'loading' ? sceneReadyPhase : phase);
+  }, [sceneReadyPhase]);
   const onLoaderExit = useCallback(() => {
     setIntro(phase => phase === 'loader-out' ? 'falling' : phase);
   }, []);
@@ -449,7 +450,7 @@ export function App({ projectPreview }) {
     <div ref={portfolio} className="portfolio" data-ready={navigationReady} data-intro={projectPreview ? undefined : intro}
       data-project-preview={Boolean(projectPreview)} data-active-section={sectionIds[active]} data-leaving-for-hero={leavingForHero}
       data-project-entry={projectEntry} data-journey-phase={journeyPhase} data-direct-arrival={directArrival} style={introSteps}>
-      {!projectPreview && intro !== 'hero' && (
+      {playLoader && intro !== 'hero' && (
         <PortfolioLoader ready={intro !== 'loading'} onExit={onLoaderExit} />
       )}
       <PortfolioCursor />

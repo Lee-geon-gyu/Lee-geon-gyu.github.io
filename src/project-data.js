@@ -98,14 +98,16 @@ export const projectCategories = [
     cover: vibeCover,
     projects: [
       {
-        name: '3D - Room',
+        name: 'BEYOND THE FRAME',
+        titleStyle: 'italic',
+        titleFontSize: 'clamp(28px, min(8vw, 12svh), 136px)',
         image: vibeCover.image,
         photoPosition: '63% 56%',
         tagline: 'A Portfolio Beyond the Screen.',
         metadata: {
           Period: '2026. 08 - 2026. 10',
           Unit: 'Personal',
-          Tools: 'Blender / React / Three.js / Vite',
+          Tools: 'Codex(GPT) / Blender / React(JavaScript) / Three.js / GLSL / Python / Web Audio API',
         },
         description: '스크롤을 넘어 직접 걸으며 발견하는 포트폴리오,\n디자인과 인터랙션을 하나로 연결한 3D 인터랙티브 갤러리입니다.',
         urls: [['Web View', 'https://lee-geon-gyu.github.io/3D-Room/']],
@@ -119,7 +121,7 @@ export const projectCategories = [
         metadata: {
           Period: '2026. 06 - 2026. 08',
           Unit: 'Personal',
-          Tools: 'Figma / Ps / React (TypeScript) / Codex',
+          Tools: 'Codex(GPT) / Figma / React(TypeScript) / React Router / GSAP / Three.js / Tailwind CSS',
         },
         description: 'DIVE는 정보를 더 깊이 탐색하고 한눈에 확인하는\n반응형 퍼블리싱 & 디자인 가이드 웹 플랫폼입니다.',
         urls: [['Web View', 'https://lee-geon-gyu.github.io/DIVE_Web_React_Ts/']],
@@ -152,28 +154,29 @@ export const projectCategories = [
     projects: [
       {
         name: 'POSTER',
-        ...fuselabBackground,
+        image: 'images/projects/Poster-bg-img.png',
+        photoPosition: '86% 50%',
         titleStyle: 'italic',
-        tagline: 'What Will You Reach For?',
+        tagline: 'A Campaign for a Smoke-Free Life.',
         metadata: {
           Period: '2025. 10 - 2025. 11',
           Unit: 'Personal',
           Tools: 'Adobe Photoshop',
         },
-        description: '손과 담배를 마주 놓아 선택의 순간을 그리고,\n흡연이 나와 가족에게 남기는 영향을 전하는 금연 포스터입니다.',
+        description: '금연을 위한 캠페인 포스터입니다.\n담배를 찾는 순간, 정말 필요한 건 도움의 손길이 아닐까요?',
         urls: [['Design View', new URL('./assets/artwork/anti-smoking-poster.pdf', import.meta.url).href]],
       },
       {
         name: 'INFOGRAPHIC',
-        ...fuselabBackground,
+        image: 'images/projects/Infographic-bg-img.png',
         titleStyle: 'italic',
-        tagline: 'See What Changes When You Quit.',
+        tagline: 'Revealing the Harms of Tobacco.',
         metadata: {
           Period: '2025. 11 - 2025. 12',
           Unit: 'Personal',
           Tools: 'Adobe Illustrator',
         },
-        description: '담배의 유해 성분과 간접흡연 위험을 한눈에 정리하고,\n금연 후 변화와 실천 방법을 차트와 아이콘으로 안내합니다.',
+        description: '담배의 유해 성분과 간접흡연 위험을 한눈에 정리하고,\n금연 후 변화와 실천 방법을 지표와 차트로 안내합니다.',
         urls: [['Design View', new URL('./assets/artwork/anti-smoking-infographic.pdf', import.meta.url).href]],
       },
     ],

@@ -196,27 +196,11 @@
 .contact-row dd { margin: 0; overflow-wrap: anywhere; }
 .contact-row dd a:hover { text-decoration: underline; }
 
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(10px, .95vw, 18px);
-  margin-top: clamp(14px, 2.5svh, 24px);
-  font-size: clamp(14px, 1.05vw, 20px);
-  font-weight: 600;
-}
-
-.contact-links a {
-  display: grid;
-  place-items: center;
-  min-width: clamp(90px, 8.1vw, 156px);
+.contact-github {
   min-height: clamp(38px, 5.5svh, 53px);
+  margin-top: clamp(14px, 2.5svh, 24px);
   padding: 4px 16px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
 }
-
-.contact-links a:first-child { min-width: clamp(90px, 8.65vw, 166px); }
 
 .contact-legal {
   display: grid;
@@ -239,6 +223,19 @@
 
 .contact-legal-panel > p:first-child { font-weight: 300; }
 
+.contact-logo-credits {
+  display: inline-block;
+  margin-inline-start: .5em;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  pointer-events: auto;
+}
+
 .contact[data-revealed="true"] .contact-legal-panel {
   animation: contact-legal-slide 570ms cubic-bezier(.23,.66,.28,1) 990ms both;
 }
@@ -248,28 +245,21 @@
 }
 
 @media (width <= 1440px) {
-  .contact-links a {
-    height: clamp(30px, 2.721354vw, 52.25px);
-    min-width: 0;
-    min-height: 0;
+  .contact-github {
+    min-height: clamp(30px, 2.721354vw, 52.25px);
     padding-block: 0;
-    aspect-ratio: 155.52 / 52.25;
-  }
-
-  .contact-links a:first-child {
-    min-width: 0;
-    aspect-ratio: 166 / 52.25;
   }
 }
 
 @media (width < 768px) {
   .contact-fragment { --fragment-scale: .72; }
-  .contact { grid-template-rows: minmax(min-content, 1fr) minmax(78px, 12.6%); }
+  .contact { grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 12.6%); }
+  .contact-legal { min-block-size: 78px; }
   .contact-main {
     min-block-size: 470px;
     padding-top: calc(var(--header-height) + 12px);
   }
   .contact-details dl { gap: 9px; }
-  .contact-links { margin-top: 14px; }
+  .contact-github { margin-top: 14px; }
   .contact-legal-panel { padding-block: 12px; }
 }

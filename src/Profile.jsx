@@ -3,6 +3,7 @@ import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
 import { Phone } from "@phosphor-icons/react/dist/csr/Phone";
 import { useLayoutEffect, useRef } from "react";
 import { ProfilePortrait } from "./ProfilePortrait.jsx";
+import { ProfileSkills } from "./ProfileSkills.jsx";
 import "./profile.css";
 
 const education = [
@@ -22,19 +23,6 @@ const licenses = [
   "ACP Illustrator",
   "컴퓨터활용능력 2급",
   "자동차운전면허 1종 보통",
-];
-
-const skills = [
-  ["Adobe Photoshop", "Adobe Illustrator", "Figma", "HTML 5", "CSS3", "SASS"],
-  ["React", "VS Code", "CodePen", "Swiper", "Javascript", "Typescript"],
-  [
-    "Codex(GPT)",
-    "Claude",
-    "GSAP",
-    "GitHub",
-    "Microsoft Excel",
-    "Microsoft PPT",
-  ],
 ];
 
 function ProfileGroup({ title, start, children }) {
@@ -154,19 +142,7 @@ export function Profile({ revealed, exiting }) {
             title={<>Skills <span className="profile-skills-ampersand">&amp;</span> Tools</>}
             start={licenseStart + licenses.length}
           >
-            <ul className="profile-skills" lang="en">
-              {skills.map((row, index) => (
-                <li key={row[0]} style={{ "--profile-row-step": index }}>
-                  <ul>
-                    {row.map((skill) => (
-                      <li key={skill}>
-                        <span className="profile-rise">{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+            <ProfileSkills enabled={revealed && !exiting} />
           </ProfileGroup>
         </div>
       </div>

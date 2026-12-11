@@ -6,9 +6,6 @@
   --loader-letter-duration: calc(930ms * var(--loader-time-scale));
   --loader-fill-delay: calc(var(--loader-letter-delay) + 2 * var(--loader-letter-stagger) + var(--loader-letter-duration) + 60ms * var(--loader-time-scale));
   --loader-fill-duration: calc(480ms * var(--loader-time-scale));
-  --loader-scan-delay: calc(160ms * var(--loader-time-scale));
-  --loader-scan-duration: calc(740ms * var(--loader-time-scale));
-  --loader-fold-delay: calc(var(--loader-scan-delay) + var(--loader-scan-duration));
   --loader-fold-duration: calc(500ms * var(--loader-time-scale));
   position: fixed;
   z-index: 20;
@@ -110,10 +107,6 @@
   animation: portfolio-loader-fill var(--loader-fill-duration) ease var(--loader-fill-delay) both;
 }
 
-.portfolio-loader-scan {
-  transform-box: view-box;
-}
-
 .portfolio-loader-subtitle {
   clip-path: inset(-.2em -.15em 0);
   color: var(--color-secondary);
@@ -128,19 +121,16 @@
 }
 
 .portfolio-loader[data-exiting="true"] {
-  animation: portfolio-loader-backdrop-out calc(400ms * var(--loader-time-scale)) ease calc(var(--loader-fold-delay) + 310ms * var(--loader-time-scale)) both;
-}
-
-.portfolio-loader[data-exiting="true"] .portfolio-loader-scan {
-  animation: portfolio-loader-scan var(--loader-scan-duration) linear var(--loader-scan-delay) both;
+  animation: portfolio-loader-backdrop-out calc(400ms * var(--loader-time-scale)) ease
+    calc(310ms * var(--loader-time-scale)) both;
 }
 
 .portfolio-loader[data-exiting="true"] .portfolio-loader-wordmark {
-  animation: portfolio-loader-fold var(--loader-fold-duration) cubic-bezier(.65, 0, .24, 1) var(--loader-fold-delay) both;
+  animation: portfolio-loader-fold var(--loader-fold-duration) cubic-bezier(.65, 0, .24, 1) both;
 }
 
 .portfolio-loader[data-exiting="true"] :is(.portfolio-loader-mark, .portfolio-loader-subtitle) {
-  animation: portfolio-loader-fade calc(300ms * var(--loader-time-scale)) ease var(--loader-fold-delay) both;
+  animation: portfolio-loader-fade calc(300ms * var(--loader-time-scale)) ease both;
 }
 
 @keyframes portfolio-loader-line-in {
@@ -164,10 +154,6 @@
 
 @keyframes portfolio-loader-fill {
   from { opacity: 0; }
-}
-
-@keyframes portfolio-loader-scan {
-  to { transform: translateX(110%); }
 }
 
 @keyframes portfolio-loader-fold {
