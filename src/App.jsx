@@ -5,6 +5,7 @@ import { Epilogue } from './Epilogue.jsx';
 import { epilogueTiming, fractureTiming, reformTiming } from './epilogue-motion.js';
 import { HeaderDiamond } from './HeaderDiamond.jsx';
 import { PortfolioCursor } from './PortfolioCursor.jsx';
+import { PortfolioLoader } from './PortfolioLoader.jsx';
 import { Profile } from './Profile.jsx';
 import { ProjectGallery, projectEntryTiming } from './ProjectGallery.jsx';
 import { projectCategories, projectCategoryOptions, projectWorks } from './project-data.js';
@@ -279,7 +280,7 @@ export function App({ projectPreview }) {
   useParallax(portfolio, parallax);
   const headerMark = useRef(null);
   const headerGem = useRef(null);
-  const [intro, setIntro] = useState('stars');
+  const [intro, setIntro] = useState('loading');
   const [selectedProjectItem, setSelectedProjectItem] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState(0);
   const [projectView, setProjectView] = useState('showcase');
@@ -288,9 +289,14 @@ export function App({ projectPreview }) {
   const currentCategory = useRef(0);
   const currentProjectView = useRef('showcase');
   const stoneMotion = useRef({ pose: 'hero', turns: 0, fractureStart: null, reformStart: null, dockedAt: null });
-  const onReady = useCallback(() => setIntro(projectPreview ? 'hero' : 'falling'), [projectPreview]);
+  const onReady = useCallback(() => {
+    setIntro(phase => phase === 'loading' ? (projectPreview ? 'hero' : 'loader-out') : phase);
+  }, [projectPreview]);
+  const onLoaderExit = useCallback(() => {
+    setIntro(phase => phase === 'loader-out' ? 'falling' : phase);
+  }, []);
   const onIntroComplete = useCallback(() => setIntro('hero'), []);
-  const ready = intro !== 'stars';
+  const ready = intro === 'falling' || intro === 'hero';
   const navigationReady = intro === 'hero' || Boolean(projectPreview);
   const projectUsesStone = projectPreview !== 'card';
   const projectItemCount = projectUsesStone ? projectWorks.length : projectCategories.length;
@@ -424,6 +430,8 @@ export function App({ projectPreview }) {
   if (projectEntry === 'centered') stonePose = 'detail-center';
   if (projectEntry === 'opening') stonePose = 'detail-rising';
   if (projectEntry === 'covered') stonePose = 'hidden';
+  // Prepare the first frame, then leave the stone idle while the loader covers it.
+  if (!ready && !projectPreview) stonePose = 'hidden';
 
   function openProjectCategory(index) {
     if (!categoryRevealed || currentProjectView.current !== 'categories') return;
@@ -441,6 +449,9 @@ export function App({ projectPreview }) {
     <div ref={portfolio} className="portfolio" data-ready={navigationReady} data-intro={projectPreview ? undefined : intro}
       data-project-preview={Boolean(projectPreview)} data-active-section={sectionIds[active]} data-leaving-for-hero={leavingForHero}
       data-project-entry={projectEntry} data-journey-phase={journeyPhase} data-direct-arrival={directArrival} style={introSteps}>
+      {!projectPreview && intro !== 'hero' && (
+        <PortfolioLoader ready={intro !== 'loading'} onExit={onLoaderExit} />
+      )}
       <PortfolioCursor />
       <Header active={active} goTo={navigateToSection} markRef={headerMark} gemRef={headerGem}
         mounted={headerGemMounted} landed={journeyPhase === 'landed'} />

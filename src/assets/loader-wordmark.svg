@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2163 1000" aria-hidden="true">
+  <!-- Geist Bold (700), with .045em tracking. The overlapping segment in G is trimmed for the stroke. -->
+  <defs>
+    <path id="loader-glyph-g" pathLength="1" d="M369.8 871Q267.4 871 194 823.9Q120.6 776.8 81.3 693.6Q42 610.4 42 501Q42 394 82.1 310Q122.2 226 197.6 177.5Q273 129 379 129Q471.2 129 534.5 159.7Q597.8 190.4 635.9 246.4Q674 302.4 689.4 378L531.6 385.2Q521 325.8 485.6 291.3Q450.2 256.8 380.2 256.8Q319 256.8 278.7 289Q238.4 321.2 218.5 376.2Q198.6 431.2 198.6 501Q198.6 571.8 218.1 626.4Q237.6 681 278.4 712.1Q319.2 743.2 382.6 743.2Q430 743.2 464.3 724.3Q498.6 705.4 518.5 672.1Q538.4 638.8 541.8 596.6H380.4V485.8H691.4V855H597.4L591.81 753.85Q580.64 775.67 563.1 794.4Q529.4 830.4 479.5 850.7Q429.6 871 369.8 871Z"/>
+    <path id="loader-glyph-y" pathLength="1" d="M1023 855V579.4L776.2 145H944.2L1099.6 431.4L1253.8 145H1421.8L1175.6 579.4V855Z"/>
+    <path id="loader-glyph-u" pathLength="1" d="M1811.2 871Q1721.93 871 1656.06 837.8Q1590.2 804.6 1554.4 743.32Q1518.6 682.03 1518.6 598.6V145H1670.6V598.6Q1670.6 667.69 1707 705.44Q1743.4 743.2 1811.2 743.2Q1879.2 743.2 1915.6 705.44Q1952 667.69 1952 598.6V145H2104V598.6Q2104 682.03 2068.2 743.32Q2032.4 804.6 1966.7 837.8Q1900.99 871 1811.2 871Z"/>
+    <clipPath id="loader-glyphs">
+      <use href="#loader-glyph-g"/><use href="#loader-glyph-y"/><use href="#loader-glyph-u"/>
+    </clipPath>
+    <linearGradient id="loader-scan-light">
+      <stop offset="0" stop-color="#b2c8e4" stop-opacity="0"/>
+      <stop offset="0.48" stop-color="#bfd5f1" stop-opacity="0.55"/>
+      <stop offset="0.80" stop-color="#f8fcff"/>
+      <stop offset="0.91" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="portfolio-loader-fill" clip-path="url(#loader-glyphs)">
+    <rect width="2163" height="1000" fill="#eceef2"/>
+    <rect class="portfolio-loader-scan" x="-216" width="216" height="1000" fill="url(#loader-scan-light)"/>
+  </g>
+  <g class="portfolio-loader-outline" fill="none" stroke="#e3e8ef" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#loader-glyph-g"/>
+    <use href="#loader-glyph-y"/>
+    <use href="#loader-glyph-u"/>
+  </g>
+</svg>

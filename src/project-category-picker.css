@@ -96,6 +96,12 @@
   .project-category-picker[data-revealed="true"] li[data-current="true"] > button:hover { --roll-progress: 1; }
 }
 
+.project-category-title .roll-button-label {
+  /* Keep the glyph overhang inside the mask without changing the title width. */
+  margin-inline: -.05em;
+  padding-inline: .05em;
+}
+
 .project-category-list .roll-button-label > span + span {
   color: inherit;
   -webkit-text-stroke: inherit;

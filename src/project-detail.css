@@ -116,6 +116,12 @@
   line-height: .9;
 }
 
+.project-detail-mark[data-title-style="italic"] {
+  font-family: var(--font-body);
+  font-style: italic;
+  letter-spacing: -.045em;
+}
+
 .project-detail-mark > span {
   display: flex;
   align-items: center;

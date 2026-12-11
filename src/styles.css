@@ -93,7 +93,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   :is(a, button:enabled).roll-button:hover, .hero-scroll:enabled:hover > .roll-button { --roll-progress: 1; }
 }
 
-.portfolio[data-cursor-active]:not([data-intro="stars"]),
+.portfolio[data-cursor-active]:not([data-intro="loading"], [data-intro="loader-out"]),
 .portfolio[data-cursor-active] dialog::backdrop { cursor: none; }
 
 .portfolio-cursor {
@@ -106,7 +106,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
   visibility: hidden;
 }
 
-.portfolio[data-cursor-active]:not([data-intro="stars"]) .portfolio-cursor { visibility: visible; }
+.portfolio[data-cursor-active]:not([data-intro="loading"], [data-intro="loader-out"]) .portfolio-cursor { visibility: visible; }
 .portfolio:has(dialog[open]) > .portfolio-cursor { visibility: hidden; }
 .portfolio:has(.responsive-menu[open]) .project-detail > .portfolio-cursor { visibility: hidden; }
 .portfolio-cursor[data-hover] { --cursor-scale: 1.3; }
@@ -333,7 +333,7 @@ a:focus-visible, .roll-button:focus-visible { outline: 1px solid currentColor; o
 }
 
 .stone-stage canvas { display: block; width: 100%; height: 100%; }
-.portfolio[data-intro="stars"] > .stone-stage { visibility: hidden; }
+.portfolio:is([data-intro="loading"], [data-intro="loader-out"]) > .stone-stage { visibility: hidden; }
 .portfolio[data-intro="falling"] > .stone-stage { animation: hero-stone-fall 1360ms both; }
 
 @keyframes hero-stone-fall {

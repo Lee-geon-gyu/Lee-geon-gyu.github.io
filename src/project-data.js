@@ -1,6 +1,7 @@
 const brandingCover = { image: 'images/categories/branding-portrait.png', tone: 'monochrome' };
 const redesignCover = { image: 'images/categories/redesign-building.png', tone: 'blue' };
 const vibeCover = { image: 'images/projects/3Droom-bg-img.png' };
+const fuselabBackground = { image: 'images/projects/fuselab-bg-img.png', photoPosition: '88% 53%' };
 
 const showFuselab = false;
 
@@ -39,8 +40,7 @@ export const projectCategories = [
       },
       ...(showFuselab ? [{
         name: 'fuse.lab',
-        image: 'images/projects/fuselab-bg-img.png',
-        photoPosition: '88% 53%',
+        ...fuselabBackground,
         tagline: 'Ideas into working products.',
         unitQualifier: '(Leader)',
         metadata: {
@@ -143,6 +143,38 @@ export const projectCategories = [
         },
         description: 'E1오렌지카드 웹사이트의 레이아웃과\n인터랙션을 분석하고 구현한 클론 코딩 프로젝트입니다.',
         urls: [['Web View', 'https://lee-geon-gyu.github.io/OC_Clone_Coding/']],
+      },
+    ],
+  },
+  {
+    name: 'ART WORK',
+    cover: fuselabBackground,
+    projects: [
+      {
+        name: 'POSTER',
+        ...fuselabBackground,
+        titleStyle: 'italic',
+        tagline: 'What Will You Reach For?',
+        metadata: {
+          Period: '2025. 10 - 2025. 11',
+          Unit: 'Personal',
+          Tools: 'Adobe Photoshop',
+        },
+        description: '손과 담배를 마주 놓아 선택의 순간을 그리고,\n흡연이 나와 가족에게 남기는 영향을 전하는 금연 포스터입니다.',
+        urls: [['Design View', new URL('./assets/artwork/anti-smoking-poster.pdf', import.meta.url).href]],
+      },
+      {
+        name: 'INFOGRAPHIC',
+        ...fuselabBackground,
+        titleStyle: 'italic',
+        tagline: 'See What Changes When You Quit.',
+        metadata: {
+          Period: '2025. 11 - 2025. 12',
+          Unit: 'Personal',
+          Tools: 'Adobe Illustrator',
+        },
+        description: '담배의 유해 성분과 간접흡연 위험을 한눈에 정리하고,\n금연 후 변화와 실천 방법을 차트와 아이콘으로 안내합니다.',
+        urls: [['Design View', new URL('./assets/artwork/anti-smoking-infographic.pdf', import.meta.url).href]],
       },
     ],
   },

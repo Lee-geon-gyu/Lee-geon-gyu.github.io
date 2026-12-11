@@ -33,7 +33,7 @@ function DetailText({ text, split }) {
 
 export function ProjectMark({ project, split = false }) {
   return (
-    <h3 className="project-detail-mark">
+    <h3 className="project-detail-mark" data-title-style={project.titleStyle}>
       <span>{project.mark ? <img src={assetBase + project.mark} alt={project.name} draggable={false} />
         : <DetailText text={project.name} split={split} />}</span>
     </h3>
