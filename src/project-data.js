@@ -164,7 +164,7 @@ export const projectCategories = [
           Tools: 'Adobe Photoshop',
         },
         description: '금연을 위한 캠페인 포스터입니다.\n담배를 찾는 순간, 정말 필요한 건 도움의 손길이 아닐까요?',
-        urls: [['Design View', new URL('./assets/artwork/anti-smoking-poster.pdf', import.meta.url).href]],
+        urls: [['Design View', `${new URL('./assets/artwork/anti-smoking-poster.pdf', import.meta.url).href}#zoom=170,290,85`]],
       },
       {
         name: 'INFOGRAPHIC',
@@ -177,7 +177,7 @@ export const projectCategories = [
           Tools: 'Adobe Illustrator',
         },
         description: '담배의 유해 성분과 간접흡연 위험을 한눈에 정리하고,\n금연 후 변화와 실천 방법을 지표와 차트로 안내합니다.',
-        urls: [['Design View', new URL('./assets/artwork/anti-smoking-infographic.pdf', import.meta.url).href]],
+        urls: [['Design View', `${new URL('./assets/artwork/anti-smoking-infographic.pdf', import.meta.url).href}#zoom=75,160,0`]],
       },
     ],
   },

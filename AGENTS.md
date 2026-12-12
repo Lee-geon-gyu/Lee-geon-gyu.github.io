@@ -22,7 +22,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Project는 한 화면에 작업물 하나를 보여준다. 로고가 오른쪽에서 중앙으로 오면 부제와 하단 정보가 차례로 아래에서 올라오고 버튼은 페이드 인한다. 하단 정보는 Period, Unit, Tools를 표시한다. fuse.lab의 Unit에는 팀원 수 뒤에 2px 작은 (Leader)를 붙인다. 정보 값의 글자색은 흰색 75%, 설명은 흰색 80%를 사용한다. 오른쪽 설명은 원래 문구를 두 줄로 나누고 아랫줄을 길게 배치한다. 다음 작업물로 가면 기존 로고는 왼쪽으로 사라지고 다음 로고가 오른쪽에서 들어온다. 사진은 원석 뒤에서 잔잔하게 일렁인다. 상세 텍스트는 데스크톱 최소 14px, 모바일 최소 12px을 사용한다.
 - Hero부터 Contact까지 같은 별빛 캔버스를 이어서 사용한다. 작업물 화면에서는 휠, 방향키, 마우스 드래그와 터치 스와이프로 현재 카테고리의 작업물을 탐색한다. E1 오렌지 카드를 포함해 작업물 목록 끝에서 더 이동하면 해당 카테고리 선택 화면으로 돌아간다.
 - Project는 BRANDING (SWEATIE, EAT-GO), REDESIGN (JW중외제약, CJ올리브영), VIBE CODING (BEYOND THE FRAME, DIVE), CLONE CODING (E1 오렌지 카드), ART WORK (POSTER, INFOGRAPHIC) 순으로 표시한다. 출시 후 `src/project-data.js`의 `showFuselab`을 `true`로 설정하면 fuse.lab이 BRANDING의 세 번째 작업물에 표시된다.
-- ART WORK는 각 상세에 포스터와 인포그래픽의 개별 배경을 사용하며 기존 작업물 탐색 방식으로 보여준다. 두 작품의 제목은 Geist 이탤릭으로 표시하고 Design View에서 작품별 PDF를 연다. BEYOND THE FRAME도 같은 Geist 이탤릭을 사용한다.
+- ART WORK는 각 상세에 포스터와 인포그래픽의 개별 배경을 사용하며 기존 작업물 탐색 방식으로 보여준다. 두 작품의 제목은 Geist 이탤릭으로 표시하고 Design View에서 작품별 PDF를 연다. POSTER의 PDF는 170% 확대 상태에서 액자 부분이 먼저 보이도록 연다. INFOGRAPHIC의 PDF는 75% 배율에서 인포그래픽 본문이 보이도록 연다. BEYOND THE FRAME도 같은 Geist 이탤릭을 사용한다.
 - 프로젝트의 Period는 `YYYY. MM - YYYY. MM` 형식으로 표시한다.
 - 프로젝트 배경은 `public/images/projects`의 작업물별 이미지를 사용한다. 데스크톱에서는 오른쪽 절반과 화면 높이 전체를 채운다. 모바일에서는 배경을 가로로 넓히고 각 이미지의 인물·사물에 맞춘 초점 위치를 유지한다. 정지 이미지와 WebGL 물결의 잘리는 범위는 동일하게 맞춘다.
 - BEYOND THE FRAME을 포함한 프로젝트 배경은 공통 물결 강도를 사용하며 마우스가 이미지 위를 지나갈 때 커서 주변이 일렁인다. WebGL에서 배경을 그릴 수 없을 때도 SVG 물결이 커서를 따라간다.
